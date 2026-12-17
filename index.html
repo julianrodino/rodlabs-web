@@ -66,14 +66,14 @@
   .logo-txt{display:flex;flex-direction:column;line-height:1}
   .logo-txt small{font-weight:400;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-top:.3rem;opacity:.85}
   @keyframes blink{50%{opacity:0}}
-  .menu{display:flex;gap:.2rem;padding:.35rem;border:1px solid var(--line-2);border-radius:999px;background:rgba(11,12,10,.55);backdrop-filter:blur(10px)}
+  .menu{display:flex;gap:.2rem;padding:.35rem;border:1px solid var(--line-2);border-radius:999px;background:rgba(11,12,10,.72)}
   .menu > a,.dd > button{font:inherit;font-size:.9rem;color:#C9CFC3;padding:.5rem 1rem;border-radius:999px;transition:.2s;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:.35rem;white-space:nowrap}
   .menu > a:hover,.dd > button:hover,.dd.open > button{color:var(--text);background:var(--ink-3)}
   .dd > button small{font-size:.55rem;transition:transform .2s}
   .dd.open > button small{transform:rotate(180deg)}
   /* Panel de Soluciones: anclado al header y centrado en la pantalla (no se corta) */
-  .dd-panel{position:fixed;top:76px;left:50%;width:min(1240px,92vw);transform:translate(-50%,-8px);background:var(--ink-2);border:1px solid var(--line-2);border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
-  .dd.open .dd-panel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .dd-panel{position:absolute;top:76px;left:50%;z-index:51;width:min(1240px,92vw);transform:translate(-50%,-8px);background:var(--ink-2);border:1px solid var(--line-2);border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+  .dd-panel.open{opacity:1;visibility:visible;transform:translate(-50%,0)}
   .dd-panel a{padding:1.1rem;border-radius:12px;transition:.2s;display:block}
   .dd-panel a:hover{background:var(--ink-3)}
   .dd-panel .i{color:var(--accent);font-size:1.1rem}
@@ -267,8 +267,7 @@
     .menu{display:none}
     .burger{display:block}
     .menu.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:76px;left:4vw;right:4vw;border-radius:18px;padding:.6rem;background:var(--ink-2)}
-    .menu.open .dd-panel{position:static;transform:none;width:auto;grid-template-columns:1fr 1fr;display:none;box-shadow:none;margin-top:6px;opacity:1;visibility:visible}
-    .menu.open .dd.open .dd-panel{display:grid}
+    .dd-panel{grid-template-columns:1fr 1fr;max-height:calc(100vh - 96px);overflow:auto}
     .split,.about-top,.contact,.mode-card,.tslider{grid-template-columns:1fr}
     .hero-main{min-height:auto}
     .pillars,.services{grid-template-columns:1fr}
@@ -278,7 +277,7 @@
   }
   @media (max-width:560px){
     .steps,.row2,.dna-tags,.kpis{grid-template-columns:1fr}
-    .menu.open .dd-panel{grid-template-columns:1fr}
+    .dd-panel{grid-template-columns:1fr}
     .logo{font-size:1rem}
     .bar{grid-template-columns:110px 1fr 46px;font-size:.72rem}
   }
@@ -295,12 +294,6 @@
     <nav class="menu" id="menu">
       <div class="dd">
         <button type="button" aria-expanded="false"><span data-i18n="nav_sol">Soluciones</span> <small>▼</small></button>
-        <div class="dd-panel">
-          <a href="#servicios"><span class="i">◈</span><b>Data Science</b><span data-i18n="dd_ds">Modelos predictivos y machine learning aplicados a tu negocio.</span></a>
-          <a href="#servicios"><span class="i">◎</span><b>Data Analytics</b><span data-i18n="dd_da">Dashboards y métricas que convierten datos en decisiones.</span></a>
-          <a href="#servicios"><span class="i">⬡</span><b>Data Engineering</b><span data-i18n="dd_de">Infraestructura de datos sólida, lista para escalar.</span></a>
-          <a href="#servicios"><span class="i">✦</span><b data-i18n="dd_ai_t">Inteligencia Artificial</b><span data-i18n="dd_ai">Sistemas que comprenden, razonan y aprenden de tus datos.</span></a>
-        </div>
       </div>
       <a href="#enfoque" data-i18n="nav_enf">Enfoque</a>
       <a href="#modelos" data-i18n="nav_how">Cómo trabajamos</a>
@@ -314,6 +307,12 @@
       <a href="#contacto" class="btn btn-primary nav-cta" data-i18n="cta_meet">Agendá una reunión</a>
       <button class="burger" id="burger" aria-label="Menú">☰</button>
     </div>
+  </div>
+  <div class="dd-panel" id="ddp">
+    <a href="#servicios"><span class="i">◈</span><b>Data Science</b><span data-i18n="dd_ds">Modelos predictivos y machine learning aplicados a tu negocio.</span></a>
+    <a href="#servicios"><span class="i">◎</span><b>Data Analytics</b><span data-i18n="dd_da">Dashboards y métricas que convierten datos en decisiones.</span></a>
+    <a href="#servicios"><span class="i">⬡</span><b>Data Engineering</b><span data-i18n="dd_de">Infraestructura de datos sólida, lista para escalar.</span></a>
+    <a href="#servicios"><span class="i">✦</span><b data-i18n="dd_ai_t">Inteligencia Artificial</b><span data-i18n="dd_ai">Sistemas que comprenden, razonan y aprenden de tus datos.</span></a>
   </div>
 </header>
 
@@ -733,14 +732,15 @@
 
   /* Menú mobile + Soluciones */
   const burger=document.getElementById('burger'),menu=document.getElementById('menu');
-  const closeDD=()=>document.querySelectorAll('.dd').forEach(d=>{d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')});
+  const ddp=document.getElementById('ddp');
+  const closeDD=()=>{ddp.classList.remove('open');document.querySelectorAll('.dd').forEach(d=>{d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')})};
   burger.addEventListener('click',()=>menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');closeDD()}));
+  document.querySelectorAll('#menu a, #ddp a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');closeDD()}));
   document.querySelectorAll('.dd > button').forEach(b=>b.addEventListener('click',e=>{
     e.stopPropagation();const d=b.parentElement,open=!d.classList.contains('open');closeDD();
-    d.classList.toggle('open',open);b.setAttribute('aria-expanded',open);
+    d.classList.toggle('open',open);ddp.classList.toggle('open',open);b.setAttribute('aria-expanded',open);if(open)menu.classList.remove('open');
   }));
-  document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
+  document.addEventListener('click',e=>{if(!e.target.closest('.dd, #ddp'))closeDD()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDD();menu.classList.remove('open')}});
   addEventListener('scroll',()=>{if(scrollY>120&&!menu.classList.contains('open'))closeDD()},{passive:true});
 
