@@ -146,7 +146,7 @@
   .kpi .up{color:var(--accent);font-size:.75rem}
   .bars{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.7rem}
   .bars small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
-  .bar{display:grid;grid-template-columns:150px 1fr 52px;align-items:center;gap:.7rem;font-size:.78rem}
+  .bar{display:grid;grid-template-columns:180px 1fr 52px;align-items:center;gap:.7rem;font-size:.78rem}
   .bar div{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
   .bar div i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;transition:width 2.8s cubic-bezier(.25,.8,.25,1)}
   .bar:nth-of-type(2) div i{transition-delay:.35s}
@@ -356,17 +356,17 @@
     <div class="term reveal">
       <div class="term-bar"><i></i><i></i><i></i>&nbsp; finance_dashboard — <span data-i18n="mon_live">consulta en vivo</span><span class="live">LIVE</span></div>
       <div class="term-body">
-        <div class="q">&gt; <b>SELECT</b> ingresos, ebitda, pasivo, activo <b>FROM</b> rodlabs.balance <b>WHERE</b> periodo = 'Q3'</div>
+        <div class="q">&gt; <b>SELECT</b> ingresos, ebitda, deuda_neta, roic <b>FROM</b> rodlabs.finanzas <b>WHERE</b> periodo = 'Q3'</div>
         <div class="kpis">
           <div class="kpi"><small data-i18n="mon_k1">Ingresos netos</small><b>$<span id="rev">0</span></b><span class="up" data-i18n="mon_rev">▲ +8.3% vs. trimestre anterior</span></div>
           <div class="kpi"><small data-i18n="mon_k2">Margen EBITDA</small><b><span id="ebitda">0.0</span>%</b><span class="up" data-i18n="mon_ebitda">▲ +2.1 pp interanual</span></div>
         </div>
         <div class="bars">
-          <small data-i18n="mon_roas">Indicadores del balance</small>
-          <div class="bar"><span data-i18n="mon_b2">Liquidez corriente</span><div><i data-w="72"></i></div><span>1.8x</span></div>
-          <div class="bar"><span data-i18n="mon_b1">Endeudamiento</span><div><i data-w="36"></i></div><span>0.72x</span></div>
-          <div class="bar"><span>ROE</span><div><i data-w="58"></i></div><span>17.6%</span></div>
-          <div class="bar"><span data-i18n="mon_b4">Margen neto</span><div><i data-w="46"></i></div><span>12.8%</span></div>
+          <small data-i18n="mon_roas">KPIs financieros</small>
+          <div class="bar"><span data-i18n="mon_b1">Deuda neta / EBITDA</span><div><i data-w="35"></i></div><span>1.4x</span></div>
+          <div class="bar"><span>ROIC</span><div><i data-w="61"></i></div><span>18.2%</span></div>
+          <div class="bar"><span data-i18n="mon_b2">Conversión de caja</span><div><i data-w="86"></i></div><span>86%</span></div>
+          <div class="bar"><span>Current ratio</span><div><i data-w="72"></i></div><span>1.8x</span></div>
         </div>
         <div class="term-foot"><span><span data-i18n="mon_upd">actualizado hace</span> <span id="ago">2</span>s <span class="cur"></span></span><span data-i18n="mon_demo">vista de ejemplo</span></div>
       </div>
@@ -600,7 +600,7 @@
       hero_p:'We make it speak. We unify your information, turn it into clear metrics and build the AI that helps you decide.',
       enf_eb:'Approach',enf_h2:'All your information, in one place.',enf_p:'We unify the data that today lives scattered across teams, spreadsheets and tools, and turn it into clear, consistent and up-to-date metrics for the whole team.',
       enf_c1:'A single source of truth for every team',enf_c2:'Real-time metrics, not late reports',enf_c3:'Infrastructure built to grow without rebuilding it',
-      mon_live:'live query',mon_k1:'Net revenue',mon_k2:'EBITDA margin',mon_rev:'▲ +8.3% vs. previous quarter',mon_ebitda:'▲ +2.1 pp year over year',mon_roas:'Balance sheet ratios',mon_b1:'Debt-to-equity',mon_b2:'Current ratio',mon_b4:'Net margin',mon_upd:'updated',mon_demo:'sample view',
+      mon_live:'live query',mon_k1:'Net revenue',mon_k2:'EBITDA margin',mon_rev:'▲ +8.3% vs. previous quarter',mon_ebitda:'▲ +2.1 pp year over year',mon_roas:'Financial KPIs',mon_b1:'Net debt / EBITDA',mon_b2:'Cash conversion',mon_upd:'updated',mon_demo:'sample view',
       pil_eb:'How we think',pil_h2:'We expand your business potential.',
       pil1_t:'We turn data into decisions',pil1_p:'We build reliable data foundations and surface the insights your team can actually act on.',
       pil2_t:'We design experiences',pil2_p:'We understand user behavior, reduce friction, and design products that drive retention and growth.',
@@ -632,7 +632,7 @@
       hero_p:'Nós fazemos eles falarem. Unificamos suas informações, transformamos tudo em métricas claras e construímos a AI que ajuda você a decidir.',
       enf_eb:'Abordagem',enf_h2:'Todas as suas informações, em um só lugar.',enf_p:'Unificamos os dados que hoje estão espalhados entre áreas, planilhas e ferramentas, e os transformamos em métricas claras, consistentes e atualizadas para toda a equipe.',
       enf_c1:'Uma única fonte de verdade para todas as áreas',enf_c2:'Métricas em tempo real, não relatórios atrasados',enf_c3:'Infraestrutura pensada para crescer sem precisar refazê-la',
-      mon_live:'consulta ao vivo',mon_k1:'Receita líquida',mon_k2:'Margem EBITDA',mon_rev:'▲ +8,3% vs. trimestre anterior',mon_ebitda:'▲ +2,1 pp interanual',mon_roas:'Indicadores do balanço',mon_b1:'Endividamento',mon_b2:'Liquidez corrente',mon_b4:'Margem líquida',mon_upd:'atualizado há',mon_demo:'visualização de exemplo',
+      mon_live:'consulta ao vivo',mon_k1:'Receita líquida',mon_k2:'Margem EBITDA',mon_rev:'▲ +8,3% vs. trimestre anterior',mon_ebitda:'▲ +2,1 pp interanual',mon_roas:'KPIs financeiros',mon_b1:'Dívida líquida / EBITDA',mon_b2:'Conversão de caixa',mon_upd:'atualizado há',mon_demo:'visualização de exemplo',
       pil_eb:'Como pensamos',pil_h2:'Expandimos o potencial do seu negócio.',
       pil1_t:'Transformamos dados em decisões',pil1_p:'Construímos bases de dados confiáveis e mostramos os insights nos quais sua equipe pode agir de verdade.',
       pil2_t:'Desenhamos experiências',pil2_p:'Entendemos o comportamento do usuário, reduzimos atritos e desenhamos produtos que impulsionam retenção e crescimento.',
