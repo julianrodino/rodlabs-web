@@ -115,6 +115,12 @@
   .scroll-cue i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--accent);animation:wheel 1.8s ease-in-out infinite}
   @keyframes wheel{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
 
+  /* Mapa LatAm en el hero */
+  .hmap{position:absolute;right:clamp(24px,4vw,72px);top:50%;transform:translateY(-50%);width:min(38%,500px);aspect-ratio:1/1.12;pointer-events:none;z-index:1}
+  .hmap svg{width:100%;height:100%;overflow:visible;display:block}
+  .hmap .lbl{font-family:var(--mono);font-size:3.6px;letter-spacing:.06em;fill:#F2F4EE}
+  .hmap .tag{fill:rgba(11,12,10,.55);stroke:rgba(255,255,255,.22);stroke-width:.25}
+  @media (min-width:981px){.hero-main > div:not(.hmap){max-width:56%}}
   .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--brand),var(--accent));z-index:60}
 
   /* Glow en tarjetas */
@@ -270,6 +276,8 @@
     .dd-panel{grid-template-columns:1fr 1fr;max-height:calc(100vh - 96px);overflow:auto}
     .split,.about-top,.contact,.mode-card,.tslider{grid-template-columns:1fr}
     .hero-main{min-height:auto;padding-bottom:96px}
+    .hmap{position:relative;right:auto;top:auto;transform:none;width:min(100%,420px);margin:0 auto -1rem;aspect-ratio:1/1.05}
+    .hmap .lbl{font-size:4.6px}
     .pillars,.services{grid-template-columns:1fr}
     .dna-tags{grid-template-columns:1fr 1fr}
     .fgrid{grid-template-columns:1fr 1fr}
@@ -334,6 +342,7 @@
           </div>
         </div>
       </div>
+      <div class="hmap" id="hmap" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -852,5 +861,30 @@
   setLang(start);auto();
 }
 </script>
+<script>
+/* Mapa LatAm: puntos + ciudades + conexiones */
+(()=>{
+  const box=document.getElementById('hmap');if(!box)return;
+  const P=[[-77,8.5],[-75.5,10.5],[-72,12],[-68,10.8],[-63,10.7],[-60,8.5],[-57,6],[-52,5],[-50,1.5],[-48,-1],[-44,-2.5],[-39,-3],[-35,-5.5],[-35,-9],[-38.5,-13],[-39,-17.5],[-41,-22],[-44,-23],[-48,-26],[-49,-28.5],[-51,-31],[-53,-34],[-56,-34.8],[-57.5,-38],[-62,-39],[-65,-41],[-63.5,-42.5],[-65.5,-45],[-67.5,-46.5],[-66,-48],[-69,-51],[-68.5,-53],[-67,-55],[-70,-55],[-73,-53],[-75,-50],[-74,-46],[-73.5,-42],[-73.5,-37],[-71.5,-32],[-71.5,-28],[-70.5,-23],[-70.3,-18.5],[-75,-15.5],[-77,-12],[-79.5,-7.5],[-81,-5],[-80.3,-2.5],[-80,1],[-78.8,1.8],[-77.5,4],[-77.4,7]];
+  const X=l=>(l+83)*2.05, Y=l=>(13-l)*2.05;
+  const poly=P.map(([a,b])=>[X(a),Y(b)]);
+  const inside=(x,y)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+  let dots='';const st=4.6;
+  for(let y=st/2;y<142;y+=st)for(let x=st/2;x<104;x+=st)if(inside(x,y))dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.05" fill="rgba(255,255,255,.28)"/>`;
+  // ciudad, lon, lat, lado de la etiqueta
+  const C=[['Bogotá',-74.1,4.7,'r'],['Lima',-77,-12,'l'],['São Paulo',-46.6,-23.5,'r'],['Santiago',-70.7,-33.4,'l'],['Buenos Aires',-58.4,-34.6,'r']].map(([n,a,b,s])=>[n,X(a),Y(b),s]);
+  const tag=([n,x,y,s])=>{const w=n.length*2.35+4,tx=s==='r'?x+4.5:x-4.5-w;return `<rect class="tag" x="${tx}" y="${y-3.6}" width="${w}" height="7.2" rx="3.6"/><text class="lbl" x="${tx+2}" y="${y+1.3}">${n}</text>`};
+  box.innerHTML=`<svg viewBox="-14 -6 132 150">${dots}<g id="arcs"></g>${C.map(c=>`<g><circle cx="${c[1]}" cy="${c[2]}" r="2.2" fill="#C8FF2E" style="filter:drop-shadow(0 0 3px #C8FF2E)"/><circle cx="${c[1]}" cy="${c[2]}" r="2.2" fill="none" stroke="#C8FF2E" stroke-width=".5"><animate attributeName="r" from="2.2" to="8" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="2.4s" repeatCount="indefinite"/></circle>${tag(c)}</g>`).join('')}</svg>`;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const g=box.querySelector('#arcs');let last=-1;
+  setInterval(()=>{if(document.hidden)return;
+    let i,j;do{i=Math.floor(Math.random()*C.length);j=Math.floor(Math.random()*C.length)}while(i===j||i*10+j===last);last=i*10+j;
+    const a=C[i],b=C[j],d=Math.hypot(a[1]-b[1],a[2]-b[2]),mx=(a[1]+b[1])/2-(b[2]-a[2])*.25,my=(a[2]+b[2])/2+(b[1]-a[1])*.25-d*.1;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${a[1]},${a[2]} Q${mx},${my} ${b[1]},${b[2]}`);p.setAttribute('fill','none');p.setAttribute('stroke','#C8FF2E');p.setAttribute('stroke-width','.7');p.setAttribute('stroke-linecap','round');
+    g.appendChild(p);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset 1.4s ease-out, opacity 1s 1.8s';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.strokeDashoffset=0;p.style.opacity=0}));setTimeout(()=>p.remove(),3000)},900);
+})();
+</script>
+
 </body>
 </html>
