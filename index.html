@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rodlabs — Data & AI Lab para Crecimiento y Producto</title>
+<meta name="claude:search" content="Sitio web de Rodlabs, un laboratorio de Data e IA para equipos de crecimiento y producto. Landing page en español con hero verde animado con red de datos, servicios de data engineering, analytics, data science e IA, modelos de trabajo, testimonios de clientes, blog y formulario de contacto. Estilo agencia tech oscuro con acentos lima." />
+<meta name="description" content="Rodlabs es un laboratorio de Data & AI: ingeniería de datos, analytics, data science e inteligencia artificial para equipos de crecimiento y producto." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0B0C0A;
+    --ink-2:#131512;
+    --ink-3:#1C1F1A;
+    --cream:#EFEFEA;
+    --cream-2:#E4E4DD;
+    --line:rgba(255,255,255,.10);
+    --line-2:rgba(255,255,255,.18);
+    --line-dark:rgba(0,0,0,.12);
+    --text:#F2F4EE;
+    --muted:#9DA597;
+    --muted-dark:#5E6458;
+    --accent:#C8FF2E;      /* lima eléctrico */
+    --accent-ink:#0B0C0A;
+    --brand:#0E7C5A;       /* verde esmeralda */
+    --brand-2:#0A5E44;
+    --violet:#8B7BFF;
+    --radius:20px;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+    --sans:"Space Grotesk", system-ui, sans-serif;
+    --grid-w:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+    --grid-d:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1240px,92vw);margin-inline:auto}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:.5rem}
+  .eyebrow::before{content:"//";color:var(--muted)}
+  h1,h2,h3{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+  h2{font-size:clamp(1.9rem,4vw,3.3rem);margin:.9rem 0 1rem}
+  h3{font-size:1.15rem}
+  p.lead{color:var(--muted);font-size:1.1rem;max-width:56ch}
+  section{padding:120px 0;position:relative}
+
+  /* Secciones claras (estilo crema) */
+  .light{background:var(--cream);color:var(--ink);background-image:var(--grid-d);background-size:40px 40px}
+  .light .eyebrow{color:var(--brand)}
+  .light .eyebrow::before{color:var(--muted-dark)}
+  .light p.lead{color:var(--muted-dark)}
+  .dark-grid{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;padding:1rem 1.5rem;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .2s, background .2s, color .2s, border-color .2s;white-space:nowrap;background:none;color:inherit}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent)}
+  .btn-ghost{border-color:var(--line-2)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .light .btn-ghost{border-color:var(--line-dark)}
+  .light .btn-ghost:hover{border-color:var(--ink);color:var(--ink);background:rgba(0,0,0,.04)}
+  .btn .arr{transition:transform .2s}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  /* Nav */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(11,12,10,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:1rem}
+  .logo{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+  .logo-mark{width:28px;height:28px;position:relative;flex:none}
+  .logo-mark i{position:absolute;left:0;right:0;height:9px;border-radius:3px;background:var(--accent)}
+  .logo-mark i:nth-child(1){top:0;opacity:.45}
+  .logo-mark i:nth-child(2){top:9.5px;opacity:.75}
+  .logo-mark i:nth-child(3){top:19px}
+  .logo .cursor{color:var(--accent);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .menu{display:flex;gap:.2rem;padding:.35rem;border:1px solid var(--line-2);border-radius:999px;background:rgba(11,12,10,.55);backdrop-filter:blur(10px)}
+  .menu > a,.menu .dd > button{font:inherit;font-size:.9rem;color:#C9CFC3;padding:.5rem 1rem;border-radius:999px;transition:.2s;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:.35rem}
+  .menu > a:hover,.menu .dd > button:hover,.menu .dd.open > button{color:var(--text);background:var(--ink-3)}
+  .dd{position:relative}
+  .dd > button small{font-size:.55rem;transition:transform .2s}
+  .dd.open > button small{transform:rotate(180deg)}
+  .dd-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);width:min(760px,90vw);background:var(--ink-2);border:1px solid var(--line-2);border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+  .dd.open .dd-panel{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+  .dd-panel a{padding:1rem;border-radius:12px;transition:.2s;display:block}
+  .dd-panel a:hover{background:var(--ink-3)}
+  .dd-panel .i{color:var(--accent);font-size:1.1rem}
+  .dd-panel b{display:block;font-family:var(--mono);font-weight:500;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin:.7rem 0 .35rem}
+  .dd-panel span{color:var(--muted);font-size:.82rem;line-height:1.4;display:block}
+  .nav-right{display:flex;align-items:center;gap:.8rem}
+  .lang{font-family:var(--mono);font-size:.75rem;color:#C9CFC3;display:flex;gap:.4rem}
+  .lang b{color:var(--text);font-weight:500}
+  .burger{display:none;background:none;border:1px solid var(--line-2);color:var(--text);width:42px;height:42px;border-radius:12px;font-size:1.2rem;cursor:pointer}
+
+  /* Hero: pantalla completa, un solo panel con red de datos animada */
+  .hero{background:var(--brand);background-image:var(--grid-w);background-size:40px 40px;min-height:100vh;padding:112px 0 40px;display:flex;align-items:stretch;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 75% 45%,rgba(200,255,46,.18),transparent 70%);pointer-events:none;animation:breathe 8s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.45}}
+  .hero .wrap{display:flex;position:relative;z-index:1}
+  .frame{border:1px solid rgba(255,255,255,.35);border-radius:var(--radius);position:relative;overflow:hidden}
+  .hero-main{flex:1;padding:clamp(32px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;gap:4rem;min-height:calc(100vh - 152px)}
+  #net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero-main > *{position:relative;z-index:1}
+  .tag{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;border:1px solid rgba(255,255,255,.55);padding:.32rem .65rem;border-radius:6px;background:rgba(255,255,255,.06)}
+  .hero h1{font-size:clamp(2.8rem,7.4vw,7.2rem);margin-top:2.4rem;line-height:.98;letter-spacing:-.02em}
+  .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+  .hero h1 .ln > span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero h1 .ln:nth-child(2) > span{animation-delay:.12s}
+  .hero h1 .ln:nth-child(3) > span{animation-delay:.24s}
+  @keyframes rise{to{transform:none}}
+  .rot{color:var(--accent);position:relative}
+  .rot::after{content:"";display:inline-block;width:.08em;height:.85em;background:var(--accent);margin-left:.06em;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+  .hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;opacity:0;animation:fadeup 1s .5s forwards}
+  @keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .hero-bottom p{max-width:36ch;font-size:1.2rem;color:rgba(255,255,255,.9);margin-bottom:1.8rem}
+  .hero-ctas{display:flex;gap:.6rem;flex-wrap:wrap}
+  .hero-ctas .btn-ghost{border-color:rgba(255,255,255,.55)}
+  .hero-ctas .btn-ghost:hover{border-color:var(--accent)}
+  .scroll-cue{display:flex;align-items:center;gap:.8rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:rgba(255,255,255,.8)}
+  .scroll-cue i{width:26px;height:42px;border:1.5px solid rgba(255,255,255,.6);border-radius:14px;position:relative}
+  .scroll-cue i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--accent);animation:wheel 1.8s ease-in-out infinite}
+  @keyframes wheel{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+  /* Barra de progreso de scroll */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--brand),var(--accent));z-index:60}
+
+  /* Glow que sigue al cursor en tarjetas */
+  .glow{position:relative;overflow:hidden}
+  .glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(200,255,46,.16),transparent 45%)}
+  .glow:hover::before{opacity:1}
+  .light .glow::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(14,124,90,.14),transparent 45%)}
+  .glow > *{position:relative}
+
+  /* Qué hacemos */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .checks{list-style:none;margin:1.8rem 0 2.2rem;display:grid;gap:.9rem}
+  .checks li{display:flex;gap:.8rem;align-items:flex-start}
+  .checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:7px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+  .term{background:var(--ink-2);color:var(--text);border:1px solid var(--ink-3);border-radius:var(--radius);overflow:hidden;box-shadow:0 40px 90px -40px rgba(14,124,90,.7)}
+  .term-bar{display:flex;align-items:center;gap:.45rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+  .term-bar i{width:10px;height:10px;border-radius:50%;background:#3a3d37}
+  .term-bar i:first-child{background:#FF6B5B}.term-bar i:nth-child(2){background:#FFC23D}.term-bar i:nth-child(3){background:var(--accent)}
+  .term-bar .live{margin-left:auto;color:var(--accent);display:flex;align-items:center;gap:.4rem}
+  .term-bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .term-body{padding:1.4rem;font-family:var(--mono);font-size:.85rem}
+  .q{color:var(--muted);margin-bottom:1.2rem}
+  .q b{color:var(--violet);font-weight:500}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .kpi{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:1rem}
+  .kpi small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+  .kpi b{display:block;font-size:1.6rem;font-weight:500;margin:.3rem 0 .1rem}
+  .kpi .up{color:var(--accent);font-size:.75rem}
+  .bars{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.7rem}
+  .bars small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+  .bar{display:grid;grid-template-columns:70px 1fr 44px;align-items:center;gap:.7rem;font-size:.78rem}
+  .bar div{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bar div i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .term-foot{margin-top:1rem;color:var(--muted);font-size:.75rem}
+  .term-foot .cur{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink 1s steps(1) infinite}
+
+  /* Pilares */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+  .pillar{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem;transition:.3s}
+  .pillar:hover{border-color:rgba(200,255,46,.45);transform:translateY(-4px)}
+  .pillar .ico{width:48px;height:48px;border-radius:12px;background:rgba(200,255,46,.12);color:var(--accent);display:grid;place-items:center;font-size:1.3rem;margin-bottom:1.4rem}
+  .pillar p{color:var(--muted);margin-top:.7rem}
+
+  /* Servicios */
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
+  .service{position:relative;background:#fff;border:1px solid var(--line-dark);border-radius:var(--radius);padding:2.3rem;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}
+  .service:hover{border-color:var(--brand);transform:translateY(-4px);box-shadow:0 30px 60px -35px rgba(14,124,90,.55)}
+  .service .num{font-family:var(--mono);color:var(--brand);font-size:.82rem;letter-spacing:.04em}
+  .service h3{font-size:1.6rem;margin:.8rem 0 .7rem}
+  .service p{color:var(--muted-dark);max-width:46ch}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+  .chip{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line-2);border-radius:999px;padding:.3rem .7rem;color:#C9CFC3}
+  .light .chip{border-color:var(--line-dark);color:var(--ink)}
+  .stack-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:36px}
+  .stack-row small{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);margin-right:.6rem}
+
+  /* Cómo trabajamos */
+  .toggle{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:5px;margin-top:1.5rem;background:var(--ink)}
+  .toggle button{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;background:none;border:0;color:var(--muted);padding:.7rem 1.2rem;border-radius:999px;cursor:pointer;transition:.2s}
+  .toggle button.on{background:var(--accent);color:var(--accent-ink)}
+  .mode{display:none;margin-top:44px}
+  .mode.on{display:block;animation:fade .5s}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}}
+  .mode-card{border:1px solid var(--line-2);border-radius:var(--radius);background:var(--ink-2);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .mode-card .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:s}
+  .step{border:1px solid var(--line);border-radius:14px;padding:1.4rem;background:var(--ink)}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--accent);font-size:.85rem}
+  .step h3{margin:.8rem 0 .4rem;font-size:.98rem}
+  .step p{color:var(--muted);font-size:.9rem}
+  .roles{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:24px;align-items:center}
+  .roles small{font-family:var(--mono);color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-right:.4rem}
+
+  /* Nosotros */
+  .about-top{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end}
+  .quote-big{font-family:var(--mono);font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.2;text-transform:uppercase}
+  .quote-big span{color:var(--brand)}
+  .facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+  .facts span{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-dark);border-radius:6px;padding:.35rem .6rem}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+  .value{background:#fff;border:1px solid var(--line-dark);border-radius:var(--radius);padding:2rem}
+  .value .k{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+  .value p{margin-top:.9rem;color:var(--muted-dark)}
+  .dna-tags{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .dna-tag{border:1px solid var(--line-dark);border-radius:14px;padding:1.2rem;background:rgba(255,255,255,.55)}
+  .dna-tag b{font-family:var(--mono);font-weight:500;display:block;margin-bottom:.3rem;font-size:.9rem}
+  .dna-tag small{color:var(--muted-dark)}
+
+  /* Testimonios (slider) */
+  .tslider{margin-top:56px;display:grid;grid-template-columns:1fr 280px;gap:16px}
+  .tmain{background:var(--ink-2);border:1px solid var(--line-2);border-radius:var(--radius);padding:clamp(28px,4vw,56px);min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;position:relative;overflow:hidden}
+  .tmain::before{content:"“";position:absolute;right:28px;top:-40px;font-family:var(--mono);font-size:16rem;color:rgba(200,255,46,.08);line-height:1}
+  .tmain .n{font-family:var(--mono);color:var(--accent);font-size:.85rem}
+  .tquote{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.4;max-width:52ch;transition:opacity .35s,transform .35s}
+  .tquote.out{opacity:0;transform:translateY(8px)}
+  .who{display:flex;align-items:center;gap:.9rem;transition:opacity .35s}
+  .who.out{opacity:0}
+  .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--violet));display:grid;place-items:center;font-family:var(--mono);font-size:1rem;font-weight:700}
+  .who b{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+  .who small{display:block;color:var(--muted);font-size:.85rem}
+  .tlist{display:grid;gap:8px;align-content:start}
+  .tlist button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;display:flex;gap:.8rem;align-items:center;transition:.2s;background:var(--ink-2)}
+  .tlist button:hover{border-color:var(--line-2)}
+  .tlist button.on{border-color:var(--accent);background:rgba(200,255,46,.06)}
+  .tlist button i{font-style:normal;font-family:var(--mono);color:var(--muted);font-size:.75rem}
+  .tlist button.on i{color:var(--accent)}
+  .tlist button span{font-size:.9rem}
+  .tlist button small{display:block;color:var(--muted);font-size:.75rem}
+  .tnav{display:flex;gap:.5rem}
+  .tnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--text);cursor:pointer;font-size:1rem;transition:.2s}
+  .tnav button:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* Blog */
+  .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+  .post{border:1px solid var(--line-dark);border-radius:var(--radius);overflow:hidden;background:#fff;transition:.3s;display:flex;flex-direction:column}
+  .post:hover{transform:translateY(-4px);box-shadow:0 30px 60px -35px rgba(0,0,0,.35)}
+  .cover{height:190px;position:relative;background-image:var(--grid-w);background-size:24px 24px}
+  .cover.c1{background-color:var(--brand)}
+  .cover.c2{background-color:#3B2F99}
+  .cover.c3{background-color:#1C1F1A}
+  .cover span{position:absolute;bottom:1rem;left:1.2rem;font-family:var(--mono);font-size:2.6rem;color:rgba(255,255,255,.92)}
+  .post-body{padding:1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+  .meta{font-family:var(--mono);font-size:.72rem;color:var(--muted-dark);text-transform:uppercase;letter-spacing:.08em}
+  .meta b{color:var(--brand);font-weight:500}
+  .post h3{font-size:1.05rem;line-height:1.25}
+  .post p{color:var(--muted-dark);font-size:.92rem;flex:1}
+  .post .more{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-top:.6rem}
+
+  /* CTA caminos */
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+  .path{border-radius:var(--radius);padding:2.6rem;display:flex;flex-direction:column;gap:1.4rem;justify-content:space-between;min-height:260px}
+  .path.a{background:var(--accent);color:var(--accent-ink)}
+  .path.a .btn{background:var(--ink);color:var(--text)}
+  .path.b{background:var(--ink-2);border:1px solid var(--line-2)}
+  .path h3{font-size:1.6rem}
+  .path p{opacity:.8}
+
+  /* Contacto */
+  .contact{display:grid;grid-template-columns:1fr 1fr}
+  .contact-main{background:var(--brand);padding:clamp(28px,4vw,56px);background-image:var(--grid-w);background-size:40px 40px}
+  .contact-main h2{font-size:clamp(2.2rem,5vw,4rem)}
+  .contact-main p{color:rgba(255,255,255,.88);max-width:40ch;margin-bottom:2rem}
+  .contact-links{display:grid;gap:.6rem;margin-top:2rem;font-family:var(--mono);font-size:.9rem}
+  .contact-links a:hover{color:var(--accent)}
+  form{background:var(--ink-2);padding:clamp(24px,3.5vw,48px);display:grid;gap:1rem}
+  label{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);display:grid;gap:.45rem}
+  input,textarea,select{font:inherit;font-family:var(--sans);font-size:1rem;text-transform:none;letter-spacing:0;color:var(--text);background:var(--ink);border:1px solid var(--line-2);border-radius:12px;padding:.85rem 1rem;outline:none;transition:.2s}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+  textarea{min-height:110px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-ok{display:none;color:var(--accent);font-family:var(--mono);font-size:.85rem}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:80px 0 30px}
+  .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+  .fgrid h4{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:500;margin-bottom:1rem}
+  .fgrid ul{list-style:none;display:grid;gap:.55rem}
+  .fgrid a{color:#C9CFC3;font-size:.95rem}
+  .fgrid a:hover{color:var(--accent)}
+  .status{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-top:1.2rem}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+  .socials{display:flex;gap:.6rem;margin-top:1.2rem}
+  .socials a{width:40px;height:40px;border:1px solid var(--line-2);border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem}
+  .socials a:hover{border-color:var(--accent);color:var(--accent)}
+  .wordmark{font-family:var(--mono);font-weight:700;font-size:clamp(4rem,17vw,15rem);line-height:.85;letter-spacing:-.06em;margin-top:70px;
+    background:linear-gradient(180deg,rgba(200,255,46,.9),rgba(200,255,46,.05));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+  .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:22px;margin-top:20px}
+  .legal div{display:flex;gap:1.2rem}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+
+  /* Responsive */
+  @media (max-width:980px){
+    .menu,.lang{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:76px;left:4vw;right:4vw;border-radius:18px;padding:.6rem;background:var(--ink-2)}
+    .menu.open .dd-panel{position:static;transform:none;opacity:1;pointer-events:auto;width:auto;grid-template-columns:1fr 1fr;display:none;box-shadow:none;margin-top:6px}
+    .menu.open .dd.open .dd-panel{display:grid}
+    .split,.about-top,.contact,.paths,.mode-card,.tslider{grid-template-columns:1fr}
+    .hero-main{min-height:auto}
+    .pillars,.bgrid,.values,.services{grid-template-columns:1fr}
+    .dna-tags{grid-template-columns:1fr 1fr}
+    .fgrid{grid-template-columns:1fr 1fr}
+    section{padding:84px 0}
+  }
+  @media (max-width:560px){
+    .steps,.row2,.dna-tags,.kpis{grid-template-columns:1fr}
+    .nav-right .btn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="progress" id="progress"></div>
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Rodlabs"><span class="logo-mark"><i></i><i></i><i></i></span>Rodlabs<span class="cursor">_</span></a>
+    <nav class="menu" id="menu">
+      <div class="dd">
+        <button type="button" aria-expanded="false">Soluciones <small>▼</small></button>
+        <div class="dd-panel">
+          <a href="#servicios"><span class="i">⬡</span><b>Data Engineering</b><span>Pipelines, warehouse y modelado que hacen tus datos confiables.</span></a>
+          <a href="#servicios"><span class="i">◎</span><b>Analytics &amp; Insights</b><span>Dashboards, KPIs y reporting que convierten datos en decisiones.</span></a>
+          <a href="#servicios"><span class="i">◈</span><b>Data Science</b><span>Modelos predictivos y ML aplicados a tu negocio.</span></a>
+          <a href="#servicios"><span class="i">✦</span><b>IA &amp; Agentes</b><span>IA aplicada, construida sobre tu propio stack de datos.</span></a>
+        </div>
+      </div>
+      <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#testimonios">Clientes</a>
+      <a href="#blog">Blog</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang"><b>ES</b>/<span>EN</span>/<span>PT</span></div>
+      <a href="#contacto" class="btn btn-primary">Agendá una reunión</a>
+      <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="frame hero-main">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div>
+        <span class="tag">HOLA_</span>
+        <h1><span class="ln"><span>Data &amp; AI Lab</span></span><span class="ln"><span>para <span class="rot" id="rot">crecimiento</span></span></span><span class="ln"><span>y producto</span></span></h1>
+      </div>
+      <div class="hero-bottom">
+        <div>
+          <p>Convertimos tus datos en tu mayor ventaja: decisiones más rápidas, mejores productos y crecimiento medible.</p>
+          <div class="hero-ctas">
+            <a href="#contacto" class="btn btn-primary magnetic">Construyamos <span class="arr">→</span></a>
+            <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+          </div>
+        </div>
+        <a href="#enfoque" class="scroll-cue"><i></i>SCROLL</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ HACEMOS -->
+<section id="enfoque" class="light">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Qué hacemos</span>
+      <h2>Muchas empresas se ahogan en datos. Nuestros clientes deciden con ellos.</h2>
+      <p class="lead">Tomamos datos dispersos y poco confiables y los convertimos en una base única en la que todo tu equipo puede confiar, para decidir más rápido y con más seguridad.</p>
+      <ul class="checks">
+        <li>Una sola fuente de verdad para toda la empresa</li>
+        <li>Calidad de datos monitoreada, en la que realmente podés confiar</li>
+        <li>Decisiones en minutos, no en días</li>
+      </ul>
+      <a href="#como-trabajamos" class="btn btn-ghost">Ver cómo funciona <span class="arr">→</span></a>
+    </div>
+    <div class="term reveal">
+      <div class="term-bar"><i></i><i></i><i></i>&nbsp; unified_data — consulta en vivo<span class="live">LIVE</span></div>
+      <div class="term-body">
+        <div class="q">&gt; <b>SELECT</b> revenue, roas <b>FROM</b> rodlabs.growth <b>WHERE</b> week = current</div>
+        <div class="kpis">
+          <div class="kpi"><small>Revenue</small><b>$<span id="rev">0</span></b><span class="up">▲ +18.4% vs. semana pasada</span></div>
+          <div class="kpi"><small>Time to insight</small><b>&lt; 1 min</b><span class="up">antes: 3 días</span></div>
+        </div>
+        <div class="bars">
+          <small>ROAS semanal por canal</small>
+          <div class="bar"><span>Meta</span><div><i data-w="84"></i></div><span>4.2x</span></div>
+          <div class="bar"><span>Google</span><div><i data-w="76"></i></div><span>3.8x</span></div>
+          <div class="bar"><span>TikTok</span><div><i data-w="58"></i></div><span>2.9x</span></div>
+        </div>
+        <div class="term-foot">último insight generado hace <span id="ago">2</span>s <span class="cur"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="dark-grid">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Nuestro enfoque</span>
+      <h2>Expandimos el potencial de tu negocio.</h2>
+      <p class="lead">Tres capas que trabajan juntas para que tus datos se conviertan en crecimiento.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal glow">
+        <div class="ico">◆</div>
+        <h3>Datos → Decisiones</h3>
+        <p>Construimos bases de datos confiables y mostramos los insights sobre los que tu equipo puede actuar.</p>
+      </div>
+      <div class="pillar reveal glow">
+        <div class="ico">◎</div>
+        <h3>Diseño de experiencias</h3>
+        <p>Entendemos el comportamiento del usuario, reducimos fricción y diseñamos productos que impulsan retención y crecimiento.</p>
+      </div>
+      <div class="pillar reveal glow">
+        <div class="ico">✦</div>
+        <h3>Capa transversal de IA</h3>
+        <p>Integramos IA en todo el producto para pasar del reporte reactivo a la decisión predictiva y automatizada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="light">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Lo que hacemos</span>
+      <h2>Cuatro disciplinas, un mismo objetivo.</h2>
+      <p class="lead">Cubrimos todo el ciclo de vida del dato: desde la infraestructura que lo captura hasta la inteligencia que lo convierte en ventaja.</p>
+    </div>
+    <div class="services">
+      <article class="service reveal glow">
+        <div>
+          <span class="num">01 / DATA ENGINEERING</span>
+          <h3>Infraestructura de datos</h3>
+          <p>Construimos bases sólidas y eficientes para recolectar, transformar y almacenar datos, listas para escalar.</p>
+        </div>
+        <div class="chips"><span class="chip">ETL / ELT</span><span class="chip">Lakehouse</span><span class="chip">Migraciones</span><span class="chip">Data Quality</span></div>
+      </article>
+      <article class="service reveal glow">
+        <div>
+          <span class="num">02 / DATA ANALYTICS</span>
+          <h3>Analytics &amp; Insights</h3>
+          <p>Con visualización y métodos estadísticos extraemos información valiosa de datos en bruto, para decisiones informadas y mejores resultados.</p>
+        </div>
+        <div class="chips"><span class="chip">Dashboards</span><span class="chip">Attribution</span><span class="chip">KPI frameworks</span><span class="chip">Product Analytics</span></div>
+      </article>
+      <article class="service reveal glow">
+        <div>
+          <span class="num">03 / DATA SCIENCE</span>
+          <h3>Modelos predictivos</h3>
+          <p>Transformamos tus datos en conocimiento accionable con análisis estadístico, modelado predictivo y machine learning aplicado a tu negocio.</p>
+        </div>
+        <div class="chips"><span class="chip">Churn</span><span class="chip">LTV</span><span class="chip">Forecasting</span><span class="chip">Segmentación</span></div>
+      </article>
+      <article class="service reveal glow">
+        <div>
+          <span class="num">04 / INTELIGENCIA ARTIFICIAL</span>
+          <h3>AI &amp; Agentes</h3>
+          <p>Creamos sistemas capaces de comprender, razonar y aprender de tus datos: asistentes, agentes multi-paso y automatizaciones.</p>
+        </div>
+        <div class="chips"><span class="chip">LLMs</span><span class="chip">Multi-Agent</span><span class="chip">RAG</span><span class="chip">Automatización</span></div>
+      </article>
+    </div>
+    <div class="stack-row reveal">
+      <small>Nuestro stack</small>
+      <span class="chip">BigQuery</span><span class="chip">Snowflake</span><span class="chip">dbt</span><span class="chip">Airflow</span><span class="chip">Python</span><span class="chip">Looker Studio</span><span class="chip">Power BI</span><span class="chip">GA4</span><span class="chip">Meta Ads</span><span class="chip">Google Ads</span><span class="chip">Vertex AI</span>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section id="como-trabajamos" class="dark-grid">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2>Dos formas de trabajar juntos.</h2>
+      <p class="lead">Elegí el modelo que mejor se adapta a tu equipo y a tus objetivos.</p>
+      <div class="toggle" role="tablist">
+        <button class="on" data-mode="squad">Squads</button>
+        <button data-mode="adhoc">Ad-hoc</button>
+      </div>
+    </div>
+
+    <div class="mode on" id="mode-squad">
+      <div class="mode-card">
+        <div>
+          <span class="kicker">Rodlabs Squads · Embebidos · Ciclos trimestrales</span>
+          <h3 style="font-size:clamp(1.5rem,2.6vw,2.2rem);margin:1rem 0">Un equipo de datos que piensa con vos.</h3>
+          <p class="lead">Estrategia, roadmap y ejecución. Nos sumamos a tu equipo y trabajamos a la par cada trimestre, no solo cuando algo se rompe.</p>
+          <div class="roles"><small>El squad</small><span class="chip">Data Engineer</span><span class="chip">Growth Analyst</span><span class="chip">Data Scientist</span><span class="chip">AI Engineer</span></div>
+          <a href="#contacto" class="btn btn-ghost" style="margin-top:2rem">Conocé los Squads <span class="arr">→</span></a>
+        </div>
+        <div class="steps">
+          <div class="step"><h3>Planificación</h3><p>Definimos OKRs y roadmap del trimestre.</p></div>
+          <div class="step"><h3>Sprints</h3><p>Entregas cada dos semanas con demo.</p></div>
+          <div class="step"><h3>Medición</h3><p>Medimos impacto en métricas de negocio.</p></div>
+          <div class="step"><h3>Iteración</h3><p>Retro y ajuste para el próximo ciclo.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mode" id="mode-adhoc">
+      <div class="mode-card">
+        <div>
+          <span class="kicker">Proyecto puntual · Alcance cerrado</span>
+          <h3 style="font-size:clamp(1.5rem,2.6vw,2.2rem);margin:1rem 0">Un problema concreto, resuelto de punta a punta.</h3>
+          <p class="lead">Ideal cuando ya sabés qué necesitás: entramos, construimos y te dejamos el equipo autónomo.</p>
+          <a href="#contacto" class="btn btn-ghost" style="margin-top:2rem">Contanos tu proyecto <span class="arr">→</span></a>
+        </div>
+        <div class="steps">
+          <div class="step"><h3>Auditoría de datos</h3><p>Diagnosticamos tu stack, fuentes y calidad de datos.</p></div>
+          <div class="step"><h3>Setup de pipelines</h3><p>Construimos la infraestructura y los modelos necesarios.</p></div>
+          <div class="step"><h3>Entrega de dashboards</h3><p>Reporting e insights listos para usar por tu equipo.</p></div>
+          <div class="step"><h3>Handover</h3><p>Documentación y capacitación para que seas autónomo.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="light">
+  <div class="wrap">
+    <div class="about-top">
+      <div class="reveal">
+        <span class="eyebrow">Nuestro ADN</span>
+        <p class="quote-big" style="margin-top:1rem">Los datos solos no cambian los resultados. <span>Las decisiones sí.</span></p>
+      </div>
+      <div class="reveal">
+        <p class="lead">Un modelo de churn no retiene a un cliente y un dashboard no genera ingresos por sí solo. Trabajamos como una extensión de tu equipo, uniendo datos, producto y crecimiento para convertir insights en resultados reales.</p>
+        <div class="facts"><span>Data &amp; AI Lab</span><span>Buenos Aires, AR</span><span>Clientes en LatAm</span></div>
+      </div>
+    </div>
+    <div class="values">
+      <div class="value reveal glow"><span class="k">Misión</span><p>Construir la infraestructura de datos y la inteligencia que los equipos en crecimiento realmente necesitan, no lo que está de moda vender.</p></div>
+      <div class="value reveal glow"><span class="k">Cómo trabajamos</span><p>Como una extensión de tu equipo, no como un proveedor. Nos involucramos en cómo operás antes de tocar una sola línea de código.</p></div>
+      <div class="value reveal glow"><span class="k">En qué creemos</span><p>El buen trabajo de datos es invisible cuando funciona. Medimos el éxito por cuánto confiás en tus números.</p></div>
+    </div>
+    <div class="dna-tags">
+      <div class="dna-tag reveal"><b>De reactivo a proactivo</b><small>Anticipamos en lugar de reportar.</small></div>
+      <div class="dna-tag reveal"><b>Interdisciplinario</b><small>Ingeniería, análisis, IA y producto.</small></div>
+      <div class="dna-tag reveal"><b>Guiado por el negocio</b><small>Cada proyecto empieza por un KPI.</small></div>
+      <div class="dna-tag reveal"><b>Partnership hands-on</b><small>Nos ensuciamos las manos con vos.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS (fuente: hidatai.com) -->
+<section id="testimonios" class="dark-grid">
+  <div class="wrap">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem">
+      <div>
+        <span class="eyebrow">Lo que dicen</span>
+        <h2>Resultados, no teoría.</h2>
+        <p class="lead">No lo decimos nosotros. Lo dicen nuestros clientes.</p>
+      </div>
+      <div class="tnav"><button id="t-prev" aria-label="Testimonio anterior">←</button><button id="t-next" aria-label="Testimonio siguiente">→</button></div>
+    </div>
+    <div class="tslider reveal">
+      <div class="tmain">
+        <span class="n" id="t-n">01</span>
+        <p class="tquote" id="t-quote"></p>
+        <div class="who" id="t-who"><div class="avatar" id="t-av"></div><div><b id="t-name"></b><small id="t-role"></small></div></div>
+      </div>
+      <div class="tlist" id="t-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="light">
+  <div class="wrap">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem">
+      <div><span class="eyebrow">Blog</span><h2>Ideas que se ejecutan.</h2></div>
+      <a href="#" class="btn btn-ghost">Ver todos los posts <span class="arr">→</span></a>
+    </div>
+    <div class="bgrid">
+      <a href="#" class="post reveal glow">
+        <div class="cover c1"><span>{ }</span></div>
+        <div class="post-body"><div class="meta"><b>Casos</b> · Dic 2026</div><h3>Cómo construir un warehouse de marketing moderno</h3><p>Del caos de planillas a una única fuente de verdad.</p><span class="more">Leer más →</span></div>
+      </a>
+      <a href="#" class="post reveal glow">
+        <div class="cover c2"><span>AI</span></div>
+        <div class="post-body"><div class="meta"><b>IA</b> · Nov 2026</div><h3>¿Qué es un sistema multi-agente?</h3><p>Cuándo conviene usar agentes y cómo diseñarlos.</p><span class="more">Leer más →</span></div>
+      </a>
+      <a href="#" class="post reveal glow">
+        <div class="cover c3"><span>%</span></div>
+        <div class="post-body"><div class="meta"><b>Analytics</b> · Oct 2026</div><h3>Predecir churn antes de que pase</h3><p>Un framework práctico para equipos de producto.</p><span class="more">Leer más →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CAMINOS -->
+<section class="dark-grid">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="eyebrow">Trabajemos juntos</span>
+      <h2>¿Listo para que tu empresa sea AI-driven?</h2>
+    </div>
+    <div class="paths">
+      <div class="path a reveal glow">
+        <div><h3>Sé lo que necesito</h3><p style="margin-top:.6rem">Contanos el desafío y armamos la solución juntos.</p></div>
+        <a href="#contacto" class="btn" style="align-self:flex-start">Hablemos <span class="arr">→</span></a>
+      </div>
+      <div class="path b reveal glow">
+        <div><h3>Quiero encontrar mis gaps primero</h3><p style="margin-top:.6rem;color:var(--muted)">Hacemos un diagnóstico de tu stack de datos.</p></div>
+        <a href="#contacto" class="btn btn-ghost" data-topic="diagnostico" style="align-self:flex-start">Diagnosticar mi stack <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="padding-top:0">
+  <div class="wrap">
+    <div class="frame contact" style="border-color:var(--line-2)">
+      <div class="contact-main">
+        <span class="tag">EMPECEMOS_</span>
+        <h2 style="margin-top:1.4rem">Escalemos juntos.</h2>
+        <p>Contanos tu desafío y diseñamos juntos la solución. Sin vueltas, con foco en el impacto real para tu negocio.</p>
+        <div class="contact-links">
+          <a href="mailto:hola@rodlabs.com.ar">✉ hola@rodlabs.com.ar</a>
+          <a href="#">☎ +00 0000 0000</a>
+        </div>
+      </div>
+      <form id="form">
+        <div class="row2">
+          <label>Nombre<input required name="nombre" placeholder="Tu nombre" /></label>
+          <label>Empresa<input name="empresa" placeholder="Tu empresa" /></label>
+        </div>
+        <label>Email<input required type="email" name="email" placeholder="vos@empresa.com" /></label>
+        <label>¿Qué necesitás?
+          <select name="tema" id="tema">
+            <option value="infra">Infraestructura de datos</option>
+            <option value="analytics">Analytics &amp; Insights</option>
+            <option value="ds">Data Science</option>
+            <option value="ai">IA &amp; Agentes</option>
+            <option value="squad">Un Squad para mi equipo</option>
+            <option value="diagnostico">Diagnóstico de mi stack</option>
+          </select>
+        </label>
+        <label>Mensaje<textarea name="mensaje" placeholder="Contanos brevemente tu desafío"></textarea></label>
+        <button class="btn btn-primary" type="submit" style="justify-self:start">Agendar reunión <span class="arr">→</span></button>
+        <div class="form-ok" id="ok">✓ ¡Gracias! Te contactamos en menos de 24 h.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark"><i></i><i></i><i></i></span>Rodlabs<span class="cursor">_</span></a>
+        <p style="color:var(--muted);margin-top:1rem;max-width:32ch">Data &amp; AI Lab para equipos de crecimiento y producto.</p>
+        <div class="status">Listos para crecer</div>
+        <div class="socials"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="X">x</a></div>
+      </div>
+      <div><h4>Soluciones</h4><ul><li><a href="#servicios">Data Engineering</a></li><li><a href="#servicios">Analytics &amp; Insights</a></li><li><a href="#servicios">Data Science</a></li><li><a href="#servicios">IA &amp; Agentes</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#como-trabajamos">Cómo trabajamos</a></li><li><a href="#testimonios">Clientes</a></li><li><a href="#blog">Blog</a></li><li><a href="#">Carreras</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:hola@rodlabs.com.ar">hola@rodlabs.com.ar</a></li><li><a href="#contacto">Agendar reunión</a></li></ul></div>
+    </div>
+    <div class="wordmark">Rodlabs_</div>
+    <div class="legal">
+      <span>© <span id="year"></span> Rodlabs — Todos los derechos reservados</span>
+      <div><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header: fondo al hacer scroll
+  const header=document.getElementById('top');
+  const onScroll=()=>header.classList.toggle('scrolled',scrollY>20);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Menú mobile + dropdown Soluciones
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'))}));
+  document.querySelectorAll('.dd > button').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();const d=b.parentElement;d.classList.toggle('open');b.setAttribute('aria-expanded',d.classList.contains('open'));
+  }));
+  document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'))});
+
+  // Reveal + animaciones al entrar en viewport
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
+    io.unobserve(e.target);
+  }),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Contadores
+  function count(el,to,dur=1600){
+    const dec=+el.dataset.dec||0,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',t0=performance.now();
+    (function f(t){const p=Math.min((t-t0)/dur,1),v=to*(1-Math.pow(1-p,3));
+      el.textContent=pre+v.toFixed(dec)+suf; if(p<1) requestAnimationFrame(f);})(t0);
+  }
+  const rev=document.getElementById('rev');
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){
+    const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1800,1);
+      rev.textContent=Math.round(248930*(1-Math.pow(1-p,3))).toLocaleString('es-AR');if(p<1)requestAnimationFrame(f);})(t0);o.disconnect();}}).observe(rev);
+
+  // "último insight hace Xs"
+  let s=2;const ago=document.getElementById('ago');
+  setInterval(()=>{s=s>=9?1:s+1;ago.textContent=s},1000);
+
+  // Toggle modos de trabajo
+  document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.mode').forEach(m=>m.classList.toggle('on',m.id==='mode-'+b.dataset.mode));
+  }));
+
+  // Testimonios (tomados de hidatai.com; sin nombres de empresa)
+  const T=[
+    {n:'Yari',r:'CEO',q:'Ordenaron nuestros datos de punta a punta. Antes cada área manejaba su propia versión de la verdad, y hoy todo el equipo toma decisiones con la misma información, actualizada y confiable.'},
+    {n:'Walter',r:'CEO',q:'Nos armaron dashboards que por fin hablan el mismo idioma que el negocio. Dejamos de perder horas cruzando planillas a mano y ahora tenemos una sola fuente de verdad para seguir la operación día a día.'},
+    {n:'Gonzalo',r:'CEO',q:'Se metieron en el detalle de cómo operamos y construyeron una infraestructura de datos sólida, pensada para acompañar nuestro crecimiento en los próximos años sin necesidad de rehacerla.'},
+    {n:'Ricardo',r:'CEO',q:'Pasamos de reportes que llegaban tarde y ya obsoletos a métricas en tiempo real que realmente usamos para operar. El equipo de Rodlabs se tomó el trabajo de entender nuestro negocio antes de tocar una sola línea de código, y eso se nota en el resultado.'},
+    {n:'Ramiro',r:'CMO',q:'Nos ayudaron a ordenar y unificar información que antes estaba dispersa entre distintas áreas. Hoy tenemos métricas claras y consistentes que usamos todo el equipo para tomar mejores decisiones.'}
+  ];
+  const tq=document.getElementById('t-quote'),tw=document.getElementById('t-who'),tl=document.getElementById('t-list');
+  tl.innerHTML=T.map((t,i)=>`<button data-i="${i}"><i>0${i+1}</i><div><span>${t.n}</span><small>${t.r}</small></div></button>`).join('');
+  let ti=0,timer;
+  function showT(i,anim=true){
+    ti=(i+T.length)%T.length;const t=T[ti];
+    const apply=()=>{tq.textContent='“'+t.q+'”';document.getElementById('t-name').textContent=t.n;document.getElementById('t-role').textContent=t.r;
+      document.getElementById('t-av').textContent=t.n[0];document.getElementById('t-n').textContent='0'+(ti+1)+' / 0'+T.length;
+      tq.classList.remove('out');tw.classList.remove('out');};
+    tl.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===ti));
+    if(!anim) return apply();
+    tq.classList.add('out');tw.classList.add('out');setTimeout(apply,300);
+  }
+  function auto(){clearInterval(timer);timer=setInterval(()=>showT(ti+1),7000)}
+  document.getElementById('t-prev').onclick=()=>{showT(ti-1);auto()};
+  document.getElementById('t-next').onclick=()=>{showT(ti+1);auto()};
+  tl.querySelectorAll('button').forEach(b=>b.onclick=()=>{showT(+b.dataset.i);auto()});
+  showT(0,false);auto();
+
+  // CTA diagnóstico preselecciona el tema
+  document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>document.getElementById('tema').value=a.dataset.topic));
+
+  // Formulario (demo: sin backend)
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset();});
+
+
+  // ===== Motion =====
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Palabra rotativa en el título (efecto tipeo)
+  (function(){
+    const el=document.getElementById('rot'),words=['crecimiento','marketing','ventas','growth'];let w=0;
+    if(reduce) return;
+    async function cycle(){
+      await new Promise(r=>setTimeout(r,2600));
+      const cur=words[w];for(let i=cur.length;i>=0;i--){el.textContent=cur.slice(0,i);await new Promise(r=>setTimeout(r,40))}
+      w=(w+1)%words.length;const nx=words[w];
+      for(let i=1;i<=nx.length;i++){el.textContent=nx.slice(0,i);await new Promise(r=>setTimeout(r,70))}
+      cycle();
+    }
+    cycle();
+  })();
+
+  // Red de datos animada en el hero (reacciona al mouse)
+  (function(){
+    const c=document.getElementById('net'),x=c.getContext('2d');let W,H,P=[],pulses=[],mouse={x:-999,y:-999};
+    const dpr=Math.min(devicePixelRatio||1,2);
+    function size(){const r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+      const n=Math.round(Math.min(90,W*H/14000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.8}));}
+    size();addEventListener('resize',size);
+    c.parentElement.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+    c.parentElement.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-999});
+    const D=150;
+    function frame(){
+      x.clearRect(0,0,W,H);
+      for(const p of P){
+        p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        const dx=p.x-mouse.x,dy=p.y-mouse.y,dm=Math.hypot(dx,dy);
+        if(dm<140){p.x+=dx/dm*1.2;p.y+=dy/dm*1.2}
+      }
+      for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+        const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<D){x.strokeStyle=`rgba(200,255,46,${(1-d/D)*.42})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+          if(Math.random()<.0009&&pulses.length<25)pulses.push({a,b,t:0});}
+      }
+      for(const p of P){x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+      pulses=pulses.filter(q=>(q.t+=.02)<1);
+      for(const q of pulses){const px=q.a.x+(q.b.x-q.a.x)*q.t,py=q.a.y+(q.b.y-q.a.y)*q.t;
+        x.fillStyle='#C8FF2E';x.shadowColor='#C8FF2E';x.shadowBlur=12;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0}
+      if(mouse.x>0){const g=x.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,180);g.addColorStop(0,'rgba(200,255,46,.12)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H)}
+      requestAnimationFrame(frame);
+    }
+    if(!reduce) frame();
+  })();
+
+  // Barra de progreso de scroll
+  const prog=document.getElementById('progress');
+  addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
+
+  // Glow que sigue el cursor
+  document.querySelectorAll('.glow').forEach(el=>el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
+  }));
+
+  // Botones magnéticos
+  if(!reduce) document.querySelectorAll('.magnetic, .btn-primary').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+
+  // Reveal escalonado dentro de cada grilla
+  document.querySelectorAll('.pillars,.services,.values,.dna-tags,.bgrid,.paths').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i*.1)+'s')));
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
