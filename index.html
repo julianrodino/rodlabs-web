@@ -3,39 +3,29 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rodlabs — Data & AI Lab para Crecimiento y Producto</title>
-<meta name="claude:search" content="Sitio web de Rodlabs, un laboratorio de Data e IA para equipos de crecimiento y producto. Landing page en español con hero verde animado con red de datos, servicios de data engineering, analytics, data science e IA, modelos de trabajo, testimonios de clientes, blog y formulario de contacto. Estilo agencia tech oscuro con acentos lima." />
-<meta name="description" content="Rodlabs es un laboratorio de Data & AI: ingeniería de datos, analytics, data science e inteligencia artificial para equipos de crecimiento y producto." />
+<title>Rodlabs — AI Builders · Data & Automatización</title>
+<meta name="claude:search" content="Sitio web de Rodlabs, AI builders de datos y automatización. Landing page en español, inglés y portugués con hero verde animado con red de datos, enfoque, servicios de data science, analytics, data engineering e IA, modelos de trabajo, testimonios de clientes y formulario de contacto. Estilo agencia tech oscuro con acentos lima." />
+<meta name="description" content="Rodlabs convierte tus datos en tu mayor ventaja: data science, data analytics, data engineering e inteligencia artificial para decisiones, productos y crecimiento medible." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --ink:#0B0C0A;
-    --ink-2:#131512;
-    --ink-3:#1C1F1A;
+    --ink:#0B0C0A;--ink-2:#131512;--ink-3:#1C1F1A;
     --cream:#EFEFEA;
-    --cream-2:#E4E4DD;
-    --line:rgba(255,255,255,.10);
-    --line-2:rgba(255,255,255,.18);
-    --line-dark:rgba(0,0,0,.12);
-    --text:#F2F4EE;
-    --muted:#9DA597;
-    --muted-dark:#5E6458;
-    --accent:#C8FF2E;      /* lima eléctrico */
-    --accent-ink:#0B0C0A;
-    --brand:#0E7C5A;       /* verde esmeralda */
-    --brand-2:#0A5E44;
-    --violet:#8B7BFF;
+    --line:rgba(255,255,255,.10);--line-2:rgba(255,255,255,.18);--line-dark:rgba(0,0,0,.12);
+    --text:#F2F4EE;--muted:#9DA597;--muted-dark:#5E6458;
+    --accent:#C8FF2E;--accent-ink:#0B0C0A;
+    --brand:#0E7C5A;--violet:#8B7BFF;
     --radius:20px;
     --mono:"JetBrains Mono", ui-monospace, monospace;
     --sans:"Space Grotesk", system-ui, sans-serif;
     --grid-w:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
     --grid-d:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
   a{color:inherit;text-decoration:none}
   .wrap{width:min(1240px,92vw);margin-inline:auto}
   .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:.5rem}
@@ -43,30 +33,28 @@
   h1,h2,h3{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
   h2{font-size:clamp(1.9rem,4vw,3.3rem);margin:.9rem 0 1rem}
   h3{font-size:1.15rem}
-  p.lead{color:var(--muted);font-size:1.1rem;max-width:56ch}
+  p.lead{color:var(--muted);font-size:1.1rem;max-width:58ch}
   section{padding:120px 0;position:relative}
-
-  /* Secciones claras (estilo crema) */
   .light{background:var(--cream);color:var(--ink);background-image:var(--grid-d);background-size:40px 40px}
   .light .eyebrow{color:var(--brand)}
   .light .eyebrow::before{color:var(--muted-dark)}
   .light p.lead{color:var(--muted-dark)}
   .dark-grid{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px}
 
-  /* Buttons */
+  /* Botones */
   .btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;padding:1rem 1.5rem;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .2s, background .2s, color .2s, border-color .2s;white-space:nowrap;background:none;color:inherit}
   .btn-primary{background:var(--accent);color:var(--accent-ink)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent)}
+  .btn-primary:hover{box-shadow:0 10px 30px -10px var(--accent)}
   .btn-ghost{border-color:var(--line-2)}
   .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
   .light .btn-ghost{border-color:var(--line-dark)}
-  .light .btn-ghost:hover{border-color:var(--ink);color:var(--ink);background:rgba(0,0,0,.04)}
   .btn .arr{transition:transform .2s}
   .btn:hover .arr{transform:translateX(4px)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
   /* Nav */
   header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-  header.scrolled{background:rgba(11,12,10,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+  header.scrolled{background:rgba(11,12,10,.85);backdrop-filter:blur(14px);border-color:var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:1rem}
   .logo{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
   .logo-mark{width:28px;height:28px;position:relative;flex:none}
@@ -77,24 +65,26 @@
   .logo .cursor{color:var(--accent);animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
   .menu{display:flex;gap:.2rem;padding:.35rem;border:1px solid var(--line-2);border-radius:999px;background:rgba(11,12,10,.55);backdrop-filter:blur(10px)}
-  .menu > a,.menu .dd > button{font:inherit;font-size:.9rem;color:#C9CFC3;padding:.5rem 1rem;border-radius:999px;transition:.2s;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:.35rem}
-  .menu > a:hover,.menu .dd > button:hover,.menu .dd.open > button{color:var(--text);background:var(--ink-3)}
-  .dd{position:relative}
+  .menu > a,.dd > button{font:inherit;font-size:.9rem;color:#C9CFC3;padding:.5rem 1rem;border-radius:999px;transition:.2s;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:.35rem;white-space:nowrap}
+  .menu > a:hover,.dd > button:hover,.dd.open > button{color:var(--text);background:var(--ink-3)}
   .dd > button small{font-size:.55rem;transition:transform .2s}
   .dd.open > button small{transform:rotate(180deg)}
-  .dd-panel{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);width:min(760px,90vw);background:var(--ink-2);border:1px solid var(--line-2);border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
-  .dd.open .dd-panel{opacity:1;pointer-events:auto;transform:translateX(-50%)}
-  .dd-panel a{padding:1rem;border-radius:12px;transition:.2s;display:block}
+  /* Panel de Soluciones: anclado al header y centrado en la pantalla (no se corta) */
+  .dd-panel{position:fixed;top:76px;left:50%;width:min(1240px,92vw);transform:translate(-50%,-8px);background:var(--ink-2);border:1px solid var(--line-2);border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+  .dd.open .dd-panel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .dd-panel a{padding:1.1rem;border-radius:12px;transition:.2s;display:block}
   .dd-panel a:hover{background:var(--ink-3)}
   .dd-panel .i{color:var(--accent);font-size:1.1rem}
-  .dd-panel b{display:block;font-family:var(--mono);font-weight:500;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin:.7rem 0 .35rem}
-  .dd-panel span{color:var(--muted);font-size:.82rem;line-height:1.4;display:block}
+  .dd-panel b{display:block;font-family:var(--mono);font-weight:500;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin:.7rem 0 .35rem}
+  .dd-panel span{color:var(--muted);font-size:.85rem;line-height:1.45;display:block}
   .nav-right{display:flex;align-items:center;gap:.8rem}
-  .lang{font-family:var(--mono);font-size:.75rem;color:#C9CFC3;display:flex;gap:.4rem}
-  .lang b{color:var(--text);font-weight:500}
+  .lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line-2);border-radius:999px;background:rgba(11,12,10,.55)}
+  .lang button{font-family:var(--mono);font-size:.72rem;color:#C9CFC3;background:none;border:0;border-radius:999px;padding:.4rem .6rem;cursor:pointer;transition:.2s}
+  .lang button:hover{color:var(--text)}
+  .lang button.on{background:var(--accent);color:var(--accent-ink)}
   .burger{display:none;background:none;border:1px solid var(--line-2);color:var(--text);width:42px;height:42px;border-radius:12px;font-size:1.2rem;cursor:pointer}
 
-  /* Hero: pantalla completa, un solo panel con red de datos animada */
+  /* Hero */
   .hero{background:var(--brand);background-image:var(--grid-w);background-size:40px 40px;min-height:100vh;padding:112px 0 40px;display:flex;align-items:stretch;overflow:hidden}
   .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 75% 45%,rgba(200,255,46,.18),transparent 70%);pointer-events:none;animation:breathe 8s ease-in-out infinite}
   @keyframes breathe{50%{opacity:.45}}
@@ -103,18 +93,15 @@
   .hero-main{flex:1;padding:clamp(32px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;gap:4rem;min-height:calc(100vh - 152px)}
   #net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
   .hero-main > *{position:relative;z-index:1}
-  .tag{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;border:1px solid rgba(255,255,255,.55);padding:.32rem .65rem;border-radius:6px;background:rgba(255,255,255,.06)}
-  .hero h1{font-size:clamp(2.8rem,7.4vw,7.2rem);margin-top:2.4rem;line-height:.98;letter-spacing:-.02em}
+  .kicker{font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);opacity:0;animation:fadeup 1s .1s forwards}
+  .hero h1{font-size:clamp(2.6rem,7vw,6.8rem);margin-top:1.6rem;line-height:.98;letter-spacing:-.02em;max-width:14ch}
   .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
   .hero h1 .ln > span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
-  .hero h1 .ln:nth-child(2) > span{animation-delay:.12s}
-  .hero h1 .ln:nth-child(3) > span{animation-delay:.24s}
+  .hero h1 .ln:nth-child(2) > span{animation-delay:.14s;color:var(--accent)}
   @keyframes rise{to{transform:none}}
-  .rot{color:var(--accent);position:relative}
-  .rot::after{content:"";display:inline-block;width:.08em;height:.85em;background:var(--accent);margin-left:.06em;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
   .hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;opacity:0;animation:fadeup 1s .5s forwards}
   @keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  .hero-bottom p{max-width:36ch;font-size:1.2rem;color:rgba(255,255,255,.9);margin-bottom:1.8rem}
+  .hero-bottom p{max-width:40ch;font-size:1.2rem;color:rgba(255,255,255,.9);margin-bottom:1.8rem}
   .hero-ctas{display:flex;gap:.6rem;flex-wrap:wrap}
   .hero-ctas .btn-ghost{border-color:rgba(255,255,255,.55)}
   .hero-ctas .btn-ghost:hover{border-color:var(--accent)}
@@ -123,18 +110,16 @@
   .scroll-cue i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--accent);animation:wheel 1.8s ease-in-out infinite}
   @keyframes wheel{60%{transform:translateY(12px);opacity:0}100%{opacity:0}}
 
-  /* Barra de progreso de scroll */
   .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--brand),var(--accent));z-index:60}
 
-  /* Glow que sigue al cursor en tarjetas */
+  /* Glow en tarjetas */
   .glow{position:relative;overflow:hidden}
-  .glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
-    background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(200,255,46,.16),transparent 45%)}
+  .glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(200,255,46,.16),transparent 45%)}
   .glow:hover::before{opacity:1}
   .light .glow::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(14,124,90,.14),transparent 45%)}
   .glow > *{position:relative}
 
-  /* Qué hacemos */
+  /* Enfoque */
   .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
   .checks{list-style:none;margin:1.8rem 0 2.2rem;display:grid;gap:.9rem}
   .checks li{display:flex;gap:.8rem;align-items:flex-start}
@@ -146,43 +131,40 @@
   .term-bar .live{margin-left:auto;color:var(--accent);display:flex;align-items:center;gap:.4rem}
   .term-bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
   @keyframes pulse{50%{opacity:.25}}
-  .term-body{padding:1.4rem;font-family:var(--mono);font-size:.85rem}
-  .q{color:var(--muted);margin-bottom:1.2rem}
-  .q b{color:var(--violet);font-weight:500}
-  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .term-body{padding:1.4rem;font-family:var(--mono);font-size:.85rem;display:grid;gap:12px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .kpi{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:1rem}
   .kpi small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
-  .kpi b{display:block;font-size:1.6rem;font-weight:500;margin:.3rem 0 .1rem}
-  .kpi .up{color:var(--accent);font-size:.75rem}
-  .bars{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.7rem}
-  .bars small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
-  .bar{display:grid;grid-template-columns:70px 1fr 44px;align-items:center;gap:.7rem;font-size:.78rem}
-  .bar div{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-  .bar div i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-  .term-foot{margin-top:1rem;color:var(--muted);font-size:.75rem}
+  .kpi b{display:block;font-size:1.6rem;font-weight:500;margin-top:.3rem}
+  .sources{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:.4rem 1rem}
+  .src{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.8rem}
+  .src:last-child{border-bottom:0}
+  .src .ok{color:var(--accent)}
+  .src .t{color:var(--muted)}
+  .src .bar{width:90px;height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .src .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .term-foot{color:var(--muted);font-size:.75rem;display:flex;justify-content:space-between}
   .term-foot .cur{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink 1s steps(1) infinite}
 
   /* Pilares */
-  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
-  .pillar{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem;transition:.3s}
+  .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+  .pillar{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem;transition:border-color .3s,transform .3s}
   .pillar:hover{border-color:rgba(200,255,46,.45);transform:translateY(-4px)}
   .pillar .ico{width:48px;height:48px;border-radius:12px;background:rgba(200,255,46,.12);color:var(--accent);display:grid;place-items:center;font-size:1.3rem;margin-bottom:1.4rem}
   .pillar p{color:var(--muted);margin-top:.7rem}
 
   /* Servicios */
-  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
-  .service{position:relative;background:#fff;border:1px solid var(--line-dark);border-radius:var(--radius);padding:2.3rem;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}
+  .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px}
+  .service{background:#fff;border:1px solid var(--line-dark);border-radius:var(--radius);padding:2.3rem;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,transform .3s,box-shadow .3s}
   .service:hover{border-color:var(--brand);transform:translateY(-4px);box-shadow:0 30px 60px -35px rgba(14,124,90,.55)}
   .service .num{font-family:var(--mono);color:var(--brand);font-size:.82rem;letter-spacing:.04em}
   .service h3{font-size:1.6rem;margin:.8rem 0 .7rem}
-  .service p{color:var(--muted-dark);max-width:46ch}
+  .service p{color:var(--muted-dark);max-width:48ch}
   .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
   .chip{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line-2);border-radius:999px;padding:.3rem .7rem;color:#C9CFC3}
   .light .chip{border-color:var(--line-dark);color:var(--ink)}
-  .stack-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:36px}
-  .stack-row small{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);margin-right:.6rem}
 
-  /* Cómo trabajamos */
+  /* Modelos */
   .toggle{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:5px;margin-top:1.5rem;background:var(--ink)}
   .toggle button{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;background:none;border:0;color:var(--muted);padding:.7rem 1.2rem;border-radius:999px;cursor:pointer;transition:.2s}
   .toggle button.on{background:var(--accent);color:var(--accent-ink)}
@@ -190,36 +172,29 @@
   .mode.on{display:block;animation:fade .5s}
   @keyframes fade{from{opacity:0;transform:translateY(10px)}}
   .mode-card{border:1px solid var(--line-2);border-radius:var(--radius);background:var(--ink-2);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-  .mode-card .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  .mode-card h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin-bottom:1rem}
   .steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:s}
   .step{border:1px solid var(--line);border-radius:14px;padding:1.4rem;background:var(--ink)}
   .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--accent);font-size:.85rem}
-  .step h3{margin:.8rem 0 .4rem;font-size:.98rem}
+  .step h4{font-family:var(--mono);font-weight:500;text-transform:uppercase;margin:.8rem 0 .4rem;font-size:.95rem}
   .step p{color:var(--muted);font-size:.9rem}
-  .roles{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:24px;align-items:center}
-  .roles small{font-family:var(--mono);color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-right:.4rem}
 
   /* Nosotros */
   .about-top{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end}
-  .quote-big{font-family:var(--mono);font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.2;text-transform:uppercase}
-  .quote-big span{color:var(--brand)}
-  .facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
-  .facts span{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-dark);border-radius:6px;padding:.35rem .6rem}
-  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
-  .value{background:#fff;border:1px solid var(--line-dark);border-radius:var(--radius);padding:2rem}
-  .value .k{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
-  .value p{margin-top:.9rem;color:var(--muted-dark)}
-  .dna-tags{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-  .dna-tag{border:1px solid var(--line-dark);border-radius:14px;padding:1.2rem;background:rgba(255,255,255,.55)}
-  .dna-tag b{font-family:var(--mono);font-weight:500;display:block;margin-bottom:.3rem;font-size:.9rem}
-  .dna-tag small{color:var(--muted-dark)}
+  .quote-big{font-family:var(--mono);font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.15;text-transform:uppercase;margin-top:1rem}
+  .dna-tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px}
+  .dna-tag{border:1px solid var(--line-dark);border-radius:16px;padding:1.6rem;background:#fff}
+  .dna-tag .ico{color:var(--brand);font-size:1.2rem}
+  .dna-tag b{font-family:var(--mono);font-weight:500;display:block;margin:.9rem 0 .4rem;font-size:.92rem;text-transform:uppercase}
+  .dna-tag small{color:var(--muted-dark);font-size:.92rem}
 
-  /* Testimonios (slider) */
-  .tslider{margin-top:56px;display:grid;grid-template-columns:1fr 280px;gap:16px}
+  /* Testimonios */
+  .thead{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem}
+  .tslider{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}
   .tmain{background:var(--ink-2);border:1px solid var(--line-2);border-radius:var(--radius);padding:clamp(28px,4vw,56px);min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;position:relative;overflow:hidden}
   .tmain::before{content:"“";position:absolute;right:28px;top:-40px;font-family:var(--mono);font-size:16rem;color:rgba(200,255,46,.08);line-height:1}
   .tmain .n{font-family:var(--mono);color:var(--accent);font-size:.85rem}
-  .tquote{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.4;max-width:52ch;transition:opacity .35s,transform .35s}
+  .tquote{font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.45;max-width:54ch;transition:opacity .35s,transform .35s}
   .tquote.out{opacity:0;transform:translateY(8px)}
   .who{display:flex;align-items:center;gap:.9rem;transition:opacity .35s}
   .who.out{opacity:0}
@@ -229,71 +204,42 @@
   .tlist{display:grid;gap:8px;align-content:start}
   .tlist button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;display:flex;gap:.8rem;align-items:center;transition:.2s;background:var(--ink-2)}
   .tlist button:hover{border-color:var(--line-2)}
+  .tlist button:focus-visible{outline:2px solid var(--accent)}
   .tlist button.on{border-color:var(--accent);background:rgba(200,255,46,.06)}
   .tlist button i{font-style:normal;font-family:var(--mono);color:var(--muted);font-size:.75rem}
   .tlist button.on i{color:var(--accent)}
-  .tlist button span{font-size:.9rem}
+  .tlist button span{font-size:.92rem}
   .tlist button small{display:block;color:var(--muted);font-size:.75rem}
   .tnav{display:flex;gap:.5rem}
   .tnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--text);cursor:pointer;font-size:1rem;transition:.2s}
   .tnav button:hover{border-color:var(--accent);color:var(--accent)}
 
-  /* Blog */
-  .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
-  .post{border:1px solid var(--line-dark);border-radius:var(--radius);overflow:hidden;background:#fff;transition:.3s;display:flex;flex-direction:column}
-  .post:hover{transform:translateY(-4px);box-shadow:0 30px 60px -35px rgba(0,0,0,.35)}
-  .cover{height:190px;position:relative;background-image:var(--grid-w);background-size:24px 24px}
-  .cover.c1{background-color:var(--brand)}
-  .cover.c2{background-color:#3B2F99}
-  .cover.c3{background-color:#1C1F1A}
-  .cover span{position:absolute;bottom:1rem;left:1.2rem;font-family:var(--mono);font-size:2.6rem;color:rgba(255,255,255,.92)}
-  .post-body{padding:1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
-  .meta{font-family:var(--mono);font-size:.72rem;color:var(--muted-dark);text-transform:uppercase;letter-spacing:.08em}
-  .meta b{color:var(--brand);font-weight:500}
-  .post h3{font-size:1.05rem;line-height:1.25}
-  .post p{color:var(--muted-dark);font-size:.92rem;flex:1}
-  .post .more{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-top:.6rem}
-
-  /* CTA caminos */
-  .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
-  .path{border-radius:var(--radius);padding:2.6rem;display:flex;flex-direction:column;gap:1.4rem;justify-content:space-between;min-height:260px}
-  .path.a{background:var(--accent);color:var(--accent-ink)}
-  .path.a .btn{background:var(--ink);color:var(--text)}
-  .path.b{background:var(--ink-2);border:1px solid var(--line-2)}
-  .path h3{font-size:1.6rem}
-  .path p{opacity:.8}
-
   /* Contacto */
   .contact{display:grid;grid-template-columns:1fr 1fr}
-  .contact-main{background:var(--brand);padding:clamp(28px,4vw,56px);background-image:var(--grid-w);background-size:40px 40px}
-  .contact-main h2{font-size:clamp(2.2rem,5vw,4rem)}
-  .contact-main p{color:rgba(255,255,255,.88);max-width:40ch;margin-bottom:2rem}
-  .contact-links{display:grid;gap:.6rem;margin-top:2rem;font-family:var(--mono);font-size:.9rem}
+  .contact-main{background:var(--brand);padding:clamp(28px,4vw,56px);background-image:var(--grid-w);background-size:40px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+  .contact-main h2{font-size:clamp(2rem,4.2vw,3.4rem)}
+  .contact-main p{color:rgba(255,255,255,.88);max-width:42ch}
+  .contact-links{display:grid;gap:.8rem;font-family:var(--mono);font-size:1rem}
+  .contact-links a{display:flex;gap:.7rem;align-items:center}
   .contact-links a:hover{color:var(--accent)}
+  .contact-links span{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;flex:none}
   form{background:var(--ink-2);padding:clamp(24px,3.5vw,48px);display:grid;gap:1rem}
   label{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);display:grid;gap:.45rem}
   input,textarea,select{font:inherit;font-family:var(--sans);font-size:1rem;text-transform:none;letter-spacing:0;color:var(--text);background:var(--ink);border:1px solid var(--line-2);border-radius:12px;padding:.85rem 1rem;outline:none;transition:.2s}
   input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-  textarea{min-height:110px;resize:vertical}
+  textarea{min-height:120px;resize:vertical}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
   .form-ok{display:none;color:var(--accent);font-family:var(--mono);font-size:.85rem}
 
   /* Footer */
   footer{border-top:1px solid var(--line);padding:80px 0 30px}
-  .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+  .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:40px}
   .fgrid h4{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:500;margin-bottom:1rem}
   .fgrid ul{list-style:none;display:grid;gap:.55rem}
   .fgrid a{color:#C9CFC3;font-size:.95rem}
   .fgrid a:hover{color:var(--accent)}
-  .status{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-top:1.2rem}
-  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
-  .socials{display:flex;gap:.6rem;margin-top:1.2rem}
-  .socials a{width:40px;height:40px;border:1px solid var(--line-2);border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem}
-  .socials a:hover{border-color:var(--accent);color:var(--accent)}
-  .wordmark{font-family:var(--mono);font-weight:700;font-size:clamp(4rem,17vw,15rem);line-height:.85;letter-spacing:-.06em;margin-top:70px;
-    background:linear-gradient(180deg,rgba(200,255,46,.9),rgba(200,255,46,.05));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
-  .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:22px;margin-top:20px}
-  .legal div{display:flex;gap:1.2rem}
+  .wordmark{font-family:var(--mono);font-weight:700;font-size:clamp(4rem,17vw,15rem);line-height:.85;letter-spacing:-.06em;margin-top:70px;background:linear-gradient(180deg,rgba(200,255,46,.9),rgba(200,255,46,.05));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+  .legal{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:22px;margin-top:20px}
 
   /* Reveal */
   .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
@@ -304,51 +250,60 @@
   }
 
   /* Responsive */
+  @media (max-width:1180px){
+    .menu > a,.dd > button{padding:.5rem .75rem}
+    .nav-cta{display:none}
+  }
   @media (max-width:980px){
-    .menu,.lang{display:none}
+    .menu{display:none}
     .burger{display:block}
     .menu.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:76px;left:4vw;right:4vw;border-radius:18px;padding:.6rem;background:var(--ink-2)}
-    .menu.open .dd-panel{position:static;transform:none;opacity:1;pointer-events:auto;width:auto;grid-template-columns:1fr 1fr;display:none;box-shadow:none;margin-top:6px}
+    .menu.open .dd-panel{position:static;transform:none;width:auto;grid-template-columns:1fr 1fr;display:none;box-shadow:none;margin-top:6px;opacity:1;visibility:visible}
     .menu.open .dd.open .dd-panel{display:grid}
-    .split,.about-top,.contact,.paths,.mode-card,.tslider{grid-template-columns:1fr}
+    .split,.about-top,.contact,.mode-card,.tslider{grid-template-columns:1fr}
     .hero-main{min-height:auto}
-    .pillars,.bgrid,.values,.services{grid-template-columns:1fr}
+    .pillars,.services{grid-template-columns:1fr}
     .dna-tags{grid-template-columns:1fr 1fr}
     .fgrid{grid-template-columns:1fr 1fr}
     section{padding:84px 0}
   }
   @media (max-width:560px){
     .steps,.row2,.dna-tags,.kpis{grid-template-columns:1fr}
-    .nav-right .btn{display:none}
+    .menu.open .dd-panel{grid-template-columns:1fr}
+    .logo{font-size:1rem}
+    .src .bar{display:none}
   }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <div class="progress" id="progress"></div>
+
+<!-- NAV -->
 <header id="top">
   <div class="wrap nav">
     <a href="#" class="logo" aria-label="Rodlabs"><span class="logo-mark"><i></i><i></i><i></i></span>Rodlabs<span class="cursor">_</span></a>
     <nav class="menu" id="menu">
       <div class="dd">
-        <button type="button" aria-expanded="false">Soluciones <small>▼</small></button>
+        <button type="button" aria-expanded="false"><span data-i18n="nav_sol">Soluciones</span> <small>▼</small></button>
         <div class="dd-panel">
-          <a href="#servicios"><span class="i">⬡</span><b>Data Engineering</b><span>Pipelines, warehouse y modelado que hacen tus datos confiables.</span></a>
-          <a href="#servicios"><span class="i">◎</span><b>Analytics &amp; Insights</b><span>Dashboards, KPIs y reporting que convierten datos en decisiones.</span></a>
-          <a href="#servicios"><span class="i">◈</span><b>Data Science</b><span>Modelos predictivos y ML aplicados a tu negocio.</span></a>
-          <a href="#servicios"><span class="i">✦</span><b>IA &amp; Agentes</b><span>IA aplicada, construida sobre tu propio stack de datos.</span></a>
+          <a href="#servicios"><span class="i">◈</span><b>Data Science</b><span data-i18n="dd_ds">Modelos predictivos y machine learning aplicados a tu negocio.</span></a>
+          <a href="#servicios"><span class="i">◎</span><b>Data Analytics</b><span data-i18n="dd_da">Dashboards y métricas que convierten datos en decisiones.</span></a>
+          <a href="#servicios"><span class="i">⬡</span><b>Data Engineering</b><span data-i18n="dd_de">Infraestructura de datos sólida, lista para escalar.</span></a>
+          <a href="#servicios"><span class="i">✦</span><b data-i18n="dd_ai_t">Inteligencia Artificial</b><span data-i18n="dd_ai">Sistemas que comprenden, razonan y aprenden de tus datos.</span></a>
         </div>
       </div>
-      <a href="#como-trabajamos">Cómo trabajamos</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#testimonios">Clientes</a>
-      <a href="#blog">Blog</a>
+      <a href="#enfoque" data-i18n="nav_enf">Enfoque</a>
+      <a href="#modelos" data-i18n="nav_how">Cómo trabajamos</a>
+      <a href="#nosotros" data-i18n="nav_us">Nosotros</a>
+      <a href="#testimonios" data-i18n="nav_cli">Clientes</a>
     </nav>
     <div class="nav-right">
-      <div class="lang"><b>ES</b>/<span>EN</span>/<span>PT</span></div>
-      <a href="#contacto" class="btn btn-primary">Agendá una reunión</a>
-      <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button>
+      </div>
+      <a href="#contacto" class="btn btn-primary nav-cta" data-i18n="cta_meet">Agendá una reunión</a>
+      <button class="burger" id="burger" aria-label="Menú">☰</button>
     </div>
   </div>
 </header>
@@ -359,15 +314,15 @@
     <div class="frame hero-main">
       <canvas id="net" aria-hidden="true"></canvas>
       <div>
-        <span class="tag">HOLA_</span>
-        <h1><span class="ln"><span>Data &amp; AI Lab</span></span><span class="ln"><span>para <span class="rot" id="rot">crecimiento</span></span></span><span class="ln"><span>y producto</span></span></h1>
+        <p class="kicker" data-i18n="hero_kicker">AI Builders · Data &amp; Automatización</p>
+        <h1><span class="ln"><span data-i18n="hero_h1a">Convertí tus datos en</span></span><span class="ln"><span data-i18n="hero_h1b">tu mayor ventaja</span></span></h1>
       </div>
       <div class="hero-bottom">
         <div>
-          <p>Convertimos tus datos en tu mayor ventaja: decisiones más rápidas, mejores productos y crecimiento medible.</p>
+          <p data-i18n="hero_p">Convertimos tu información en decisiones, productos y crecimiento medible. Liberá todo el potencial de tus datos y gestioná tu negocio de forma más inteligente.</p>
           <div class="hero-ctas">
-            <a href="#contacto" class="btn btn-primary magnetic">Construyamos <span class="arr">→</span></a>
-            <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+            <a href="#contacto" class="btn btn-primary magnetic"><span data-i18n="cta_meet">Agendá una reunión</span> <span class="arr">→</span></a>
+            <a href="#servicios" class="btn btn-ghost" data-i18n="cta_serv">Ver servicios</a>
           </div>
         </div>
         <a href="#enfoque" class="scroll-cue"><i></i>SCROLL</a>
@@ -376,35 +331,29 @@
   </div>
 </section>
 
-<!-- QUÉ HACEMOS -->
+<!-- ENFOQUE -->
 <section id="enfoque" class="light">
   <div class="wrap split">
     <div class="reveal">
-      <span class="eyebrow">Qué hacemos</span>
-      <h2>Muchas empresas se ahogan en datos. Nuestros clientes deciden con ellos.</h2>
-      <p class="lead">Tomamos datos dispersos y poco confiables y los convertimos en una base única en la que todo tu equipo puede confiar, para decidir más rápido y con más seguridad.</p>
+      <span class="eyebrow" data-i18n="enf_eb">Enfoque</span>
+      <h2 data-i18n="enf_h2">Toda tu información, en un solo lugar.</h2>
+      <p class="lead" data-i18n="enf_p">Unificamos los datos que hoy viven dispersos entre áreas, planillas y herramientas, y los convertimos en métricas claras, consistentes y actualizadas para todo el equipo.</p>
       <ul class="checks">
-        <li>Una sola fuente de verdad para toda la empresa</li>
-        <li>Calidad de datos monitoreada, en la que realmente podés confiar</li>
-        <li>Decisiones en minutos, no en días</li>
+        <li data-i18n="enf_c1">Una sola fuente de verdad para todas las áreas</li>
+        <li data-i18n="enf_c2">Métricas en tiempo real, no reportes atrasados</li>
+        <li data-i18n="enf_c3">Infraestructura pensada para crecer sin rehacerla</li>
       </ul>
-      <a href="#como-trabajamos" class="btn btn-ghost">Ver cómo funciona <span class="arr">→</span></a>
+      <a href="#servicios" class="btn btn-ghost"><span data-i18n="cta_serv">Ver servicios</span> <span class="arr">→</span></a>
     </div>
-    <div class="term reveal">
-      <div class="term-bar"><i></i><i></i><i></i>&nbsp; unified_data — consulta en vivo<span class="live">LIVE</span></div>
+    <div class="term reveal" aria-label="Vista de ejemplo de un monitor de datos">
+      <div class="term-bar"><i></i><i></i><i></i>&nbsp; rodlabs · data_monitor<span class="live">LIVE</span></div>
       <div class="term-body">
-        <div class="q">&gt; <b>SELECT</b> revenue, roas <b>FROM</b> rodlabs.growth <b>WHERE</b> week = current</div>
         <div class="kpis">
-          <div class="kpi"><small>Revenue</small><b>$<span id="rev">0</span></b><span class="up">▲ +18.4% vs. semana pasada</span></div>
-          <div class="kpi"><small>Time to insight</small><b>&lt; 1 min</b><span class="up">antes: 3 días</span></div>
+          <div class="kpi"><small data-i18n="mon_k1">Fuentes conectadas</small><b><span id="srcs">0</span>/5</b></div>
+          <div class="kpi"><small data-i18n="mon_k2">Calidad de datos</small><b><span id="dq">0</span>%</b></div>
         </div>
-        <div class="bars">
-          <small>ROAS semanal por canal</small>
-          <div class="bar"><span>Meta</span><div><i data-w="84"></i></div><span>4.2x</span></div>
-          <div class="bar"><span>Google</span><div><i data-w="76"></i></div><span>3.8x</span></div>
-          <div class="bar"><span>TikTok</span><div><i data-w="58"></i></div><span>2.9x</span></div>
-        </div>
-        <div class="term-foot">último insight generado hace <span id="ago">2</span>s <span class="cur"></span></div>
+        <div class="sources" id="sources"></div>
+        <div class="term-foot"><span><span data-i18n="mon_upd">sincronizado hace</span> <span id="ago">2</span>s <span class="cur"></span></span><span data-i18n="mon_demo">vista de ejemplo</span></div>
       </div>
     </div>
   </div>
@@ -414,25 +363,24 @@
 <section class="dark-grid">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">Nuestro enfoque</span>
-      <h2>Expandimos el potencial de tu negocio.</h2>
-      <p class="lead">Tres capas que trabajan juntas para que tus datos se conviertan en crecimiento.</p>
+      <span class="eyebrow" data-i18n="pil_eb">Cómo pensamos</span>
+      <h2 data-i18n="pil_h2">Expandimos el potencial de tu negocio.</h2>
     </div>
     <div class="pillars">
       <div class="pillar reveal glow">
         <div class="ico">◆</div>
-        <h3>Datos → Decisiones</h3>
-        <p>Construimos bases de datos confiables y mostramos los insights sobre los que tu equipo puede actuar.</p>
+        <h3 data-i18n="pil1_t">Convertimos datos en decisiones</h3>
+        <p data-i18n="pil1_p">Construimos bases de datos confiables y mostramos los insights sobre los que tu equipo puede actuar.</p>
       </div>
       <div class="pillar reveal glow">
         <div class="ico">◎</div>
-        <h3>Diseño de experiencias</h3>
-        <p>Entendemos el comportamiento del usuario, reducimos fricción y diseñamos productos que impulsan retención y crecimiento.</p>
+        <h3 data-i18n="pil2_t">Diseñamos experiencias</h3>
+        <p data-i18n="pil2_p">Entendemos el comportamiento del usuario, reducimos fricción y diseñamos productos que impulsan retención y crecimiento.</p>
       </div>
       <div class="pillar reveal glow">
         <div class="ico">✦</div>
-        <h3>Capa transversal de IA</h3>
-        <p>Integramos IA en todo el producto para pasar del reporte reactivo a la decisión predictiva y automatizada.</p>
+        <h3 data-i18n="pil3_t">Capa de IA transversal</h3>
+        <p data-i18n="pil3_p">Integramos IA en todo el producto para pasar del reporte reactivo a la decisión predictiva y automatizada.</p>
       </div>
     </div>
   </div>
@@ -442,95 +390,86 @@
 <section id="servicios" class="light">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">Lo que hacemos</span>
-      <h2>Cuatro disciplinas, un mismo objetivo.</h2>
-      <p class="lead">Cubrimos todo el ciclo de vida del dato: desde la infraestructura que lo captura hasta la inteligencia que lo convierte en ventaja.</p>
+      <span class="eyebrow" data-i18n="srv_eb">Lo que hacemos</span>
+      <h2 data-i18n="srv_h2">Cuatro disciplinas, un mismo objetivo: tus datos trabajando para vos.</h2>
+      <p class="lead" data-i18n="srv_p">Cubrimos todo el ciclo de vida del dato, desde la infraestructura que lo captura hasta la inteligencia que lo convierte en ventaja.</p>
     </div>
     <div class="services">
       <article class="service reveal glow">
         <div>
-          <span class="num">01 / DATA ENGINEERING</span>
-          <h3>Infraestructura de datos</h3>
-          <p>Construimos bases sólidas y eficientes para recolectar, transformar y almacenar datos, listas para escalar.</p>
+          <span class="num">01 / DATA SCIENCE</span>
+          <h3>Data Science</h3>
+          <p data-i18n="srv1_p">Transformamos tus datos en conocimiento accionable mediante análisis estadístico, modelado predictivo y aprendizaje automático aplicado a tu realidad de negocio.</p>
         </div>
-        <div class="chips"><span class="chip">ETL / ELT</span><span class="chip">Lakehouse</span><span class="chip">Migraciones</span><span class="chip">Data Quality</span></div>
+        <div class="chips"><span class="chip">Forecasting</span><span class="chip">Churn</span><span class="chip">LTV</span><span class="chip" data-i18n="chip_seg">Segmentación</span></div>
       </article>
       <article class="service reveal glow">
         <div>
           <span class="num">02 / DATA ANALYTICS</span>
-          <h3>Analytics &amp; Insights</h3>
-          <p>Con visualización y métodos estadísticos extraemos información valiosa de datos en bruto, para decisiones informadas y mejores resultados.</p>
+          <h3>Data Analytics</h3>
+          <p data-i18n="srv2_p">Con visualización de datos y métodos estadísticos extraemos información valiosa de datos en bruto, habilitando decisiones informadas y mejores resultados.</p>
         </div>
-        <div class="chips"><span class="chip">Dashboards</span><span class="chip">Attribution</span><span class="chip">KPI frameworks</span><span class="chip">Product Analytics</span></div>
+        <div class="chips"><span class="chip">Dashboards</span><span class="chip">KPIs</span><span class="chip">Reporting</span><span class="chip">Product Analytics</span></div>
       </article>
       <article class="service reveal glow">
         <div>
-          <span class="num">03 / DATA SCIENCE</span>
-          <h3>Modelos predictivos</h3>
-          <p>Transformamos tus datos en conocimiento accionable con análisis estadístico, modelado predictivo y machine learning aplicado a tu negocio.</p>
+          <span class="num">03 / DATA ENGINEERING</span>
+          <h3>Data Engineering</h3>
+          <p data-i18n="srv3_p">Construimos bases sólidas y eficientes para la recolección, transformación y almacenamiento de datos, listas para escalar.</p>
         </div>
-        <div class="chips"><span class="chip">Churn</span><span class="chip">LTV</span><span class="chip">Forecasting</span><span class="chip">Segmentación</span></div>
+        <div class="chips"><span class="chip">Pipelines</span><span class="chip">Data Warehouse</span><span class="chip" data-i18n="chip_mig">Migraciones</span><span class="chip">Data Quality</span></div>
       </article>
       <article class="service reveal glow">
         <div>
-          <span class="num">04 / INTELIGENCIA ARTIFICIAL</span>
-          <h3>AI &amp; Agentes</h3>
-          <p>Creamos sistemas capaces de comprender, razonar y aprender de tus datos: asistentes, agentes multi-paso y automatizaciones.</p>
+          <span class="num" data-i18n="srv4_n">04 / INTELIGENCIA ARTIFICIAL</span>
+          <h3 data-i18n="dd_ai_t">Inteligencia Artificial</h3>
+          <p data-i18n="srv4_p">Aprovechamos algoritmos de IA y machine learning avanzado para crear sistemas capaces de comprender, razonar y aprender de tus datos.</p>
         </div>
-        <div class="chips"><span class="chip">LLMs</span><span class="chip">Multi-Agent</span><span class="chip">RAG</span><span class="chip">Automatización</span></div>
+        <div class="chips"><span class="chip">LLMs</span><span class="chip" data-i18n="chip_ag">Agentes</span><span class="chip">RAG</span><span class="chip" data-i18n="chip_auto">Automatización</span></div>
       </article>
-    </div>
-    <div class="stack-row reveal">
-      <small>Nuestro stack</small>
-      <span class="chip">BigQuery</span><span class="chip">Snowflake</span><span class="chip">dbt</span><span class="chip">Airflow</span><span class="chip">Python</span><span class="chip">Looker Studio</span><span class="chip">Power BI</span><span class="chip">GA4</span><span class="chip">Meta Ads</span><span class="chip">Google Ads</span><span class="chip">Vertex AI</span>
     </div>
   </div>
 </section>
 
 <!-- CÓMO TRABAJAMOS -->
-<section id="como-trabajamos" class="dark-grid">
+<section id="modelos" class="dark-grid">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">Cómo trabajamos</span>
-      <h2>Dos formas de trabajar juntos.</h2>
-      <p class="lead">Elegí el modelo que mejor se adapta a tu equipo y a tus objetivos.</p>
+      <span class="eyebrow" data-i18n="nav_how">Cómo trabajamos</span>
+      <h2 data-i18n="mod_h2">Nos adaptamos a tu momento.</h2>
+      <p class="lead" data-i18n="mod_p">Podemos sumarnos a tu equipo de forma continua o resolver un proyecto puntual de punta a punta.</p>
       <div class="toggle" role="tablist">
-        <button class="on" data-mode="squad">Squads</button>
-        <button data-mode="adhoc">Ad-hoc</button>
+        <button class="on" data-mode="team" data-i18n="mod_t1">Equipo dedicado</button>
+        <button data-mode="project" data-i18n="mod_t2">Proyecto puntual</button>
       </div>
     </div>
-
-    <div class="mode on" id="mode-squad">
+    <div class="mode on" id="mode-team">
       <div class="mode-card">
         <div>
-          <span class="kicker">Rodlabs Squads · Embebidos · Ciclos trimestrales</span>
-          <h3 style="font-size:clamp(1.5rem,2.6vw,2.2rem);margin:1rem 0">Un equipo de datos que piensa con vos.</h3>
-          <p class="lead">Estrategia, roadmap y ejecución. Nos sumamos a tu equipo y trabajamos a la par cada trimestre, no solo cuando algo se rompe.</p>
-          <div class="roles"><small>El squad</small><span class="chip">Data Engineer</span><span class="chip">Growth Analyst</span><span class="chip">Data Scientist</span><span class="chip">AI Engineer</span></div>
-          <a href="#contacto" class="btn btn-ghost" style="margin-top:2rem">Conocé los Squads <span class="arr">→</span></a>
+          <h3 data-i18n="mod1_h">Una extensión de tu equipo.</h3>
+          <p class="lead" data-i18n="mod1_p">Trabajamos a la par tuyo de forma continua, con objetivos claros y entregas frecuentes, uniendo datos, producto y crecimiento.</p>
+          <a href="#contacto" class="btn btn-ghost" style="margin-top:2rem"><span data-i18n="cta_talk">Hablemos</span> <span class="arr">→</span></a>
         </div>
         <div class="steps">
-          <div class="step"><h3>Planificación</h3><p>Definimos OKRs y roadmap del trimestre.</p></div>
-          <div class="step"><h3>Sprints</h3><p>Entregas cada dos semanas con demo.</p></div>
-          <div class="step"><h3>Medición</h3><p>Medimos impacto en métricas de negocio.</p></div>
-          <div class="step"><h3>Iteración</h3><p>Retro y ajuste para el próximo ciclo.</p></div>
+          <div class="step"><h4 data-i18n="m1s1_t">Objetivos</h4><p data-i18n="m1s1_p">Definimos juntos las métricas de negocio a mover.</p></div>
+          <div class="step"><h4 data-i18n="m1s2_t">Entregas</h4><p data-i18n="m1s2_p">Avances concretos cada pocas semanas.</p></div>
+          <div class="step"><h4 data-i18n="m1s3_t">Medición</h4><p data-i18n="m1s3_p">Seguimos el impacto real de cada cambio.</p></div>
+          <div class="step"><h4 data-i18n="m1s4_t">Mejora continua</h4><p data-i18n="m1s4_p">Ajustamos prioridades según los resultados.</p></div>
         </div>
       </div>
     </div>
-
-    <div class="mode" id="mode-adhoc">
+    <div class="mode" id="mode-project">
       <div class="mode-card">
         <div>
-          <span class="kicker">Proyecto puntual · Alcance cerrado</span>
-          <h3 style="font-size:clamp(1.5rem,2.6vw,2.2rem);margin:1rem 0">Un problema concreto, resuelto de punta a punta.</h3>
-          <p class="lead">Ideal cuando ya sabés qué necesitás: entramos, construimos y te dejamos el equipo autónomo.</p>
-          <a href="#contacto" class="btn btn-ghost" style="margin-top:2rem">Contanos tu proyecto <span class="arr">→</span></a>
+          <h3 data-i18n="mod2_h">Un desafío concreto, resuelto.</h3>
+          <p class="lead" data-i18n="mod2_p">Ideal cuando ya sabés qué necesitás: entendemos tu negocio, construimos la solución y dejamos a tu equipo autónomo.</p>
+          <a href="#contacto" class="btn btn-ghost" style="margin-top:2rem"><span data-i18n="cta_talk">Hablemos</span> <span class="arr">→</span></a>
         </div>
         <div class="steps">
-          <div class="step"><h3>Auditoría de datos</h3><p>Diagnosticamos tu stack, fuentes y calidad de datos.</p></div>
-          <div class="step"><h3>Setup de pipelines</h3><p>Construimos la infraestructura y los modelos necesarios.</p></div>
-          <div class="step"><h3>Entrega de dashboards</h3><p>Reporting e insights listos para usar por tu equipo.</p></div>
-          <div class="step"><h3>Handover</h3><p>Documentación y capacitación para que seas autónomo.</p></div>
+          <div class="step"><h4 data-i18n="m2s1_t">Diagnóstico</h4><p data-i18n="m2s1_p">Entendemos cómo operás y dónde están tus datos.</p></div>
+          <div class="step"><h4 data-i18n="m2s2_t">Construcción</h4><p data-i18n="m2s2_p">Armamos la infraestructura, modelos o dashboards.</p></div>
+          <div class="step"><h4 data-i18n="m2s3_t">Puesta en marcha</h4><p data-i18n="m2s3_p">Lo dejamos funcionando con tus datos reales.</p></div>
+          <div class="step"><h4 data-i18n="m2s4_t">Traspaso</h4><p data-i18n="m2s4_p">Documentación y capacitación para tu equipo.</p></div>
         </div>
       </div>
     </div>
@@ -542,24 +481,18 @@
   <div class="wrap">
     <div class="about-top">
       <div class="reveal">
-        <span class="eyebrow">Nuestro ADN</span>
-        <p class="quote-big" style="margin-top:1rem">Los datos solos no cambian los resultados. <span>Las decisiones sí.</span></p>
+        <span class="eyebrow" data-i18n="dna_eb">Nuestro ADN</span>
+        <p class="quote-big" data-i18n="dna_h">Los datos solos no cambian los resultados.</p>
       </div>
       <div class="reveal">
-        <p class="lead">Un modelo de churn no retiene a un cliente y un dashboard no genera ingresos por sí solo. Trabajamos como una extensión de tu equipo, uniendo datos, producto y crecimiento para convertir insights en resultados reales.</p>
-        <div class="facts"><span>Data &amp; AI Lab</span><span>Buenos Aires, AR</span><span>Clientes en LatAm</span></div>
+        <p class="lead" data-i18n="dna_p">Un modelo de churn no retiene a un cliente y un dashboard no genera ingresos por sí solo. Trabajamos como una extensión de tu equipo, uniendo datos, producto y crecimiento para convertir insights en resultados reales.</p>
       </div>
     </div>
-    <div class="values">
-      <div class="value reveal glow"><span class="k">Misión</span><p>Construir la infraestructura de datos y la inteligencia que los equipos en crecimiento realmente necesitan, no lo que está de moda vender.</p></div>
-      <div class="value reveal glow"><span class="k">Cómo trabajamos</span><p>Como una extensión de tu equipo, no como un proveedor. Nos involucramos en cómo operás antes de tocar una sola línea de código.</p></div>
-      <div class="value reveal glow"><span class="k">En qué creemos</span><p>El buen trabajo de datos es invisible cuando funciona. Medimos el éxito por cuánto confiás en tus números.</p></div>
-    </div>
     <div class="dna-tags">
-      <div class="dna-tag reveal"><b>De reactivo a proactivo</b><small>Anticipamos en lugar de reportar.</small></div>
-      <div class="dna-tag reveal"><b>Interdisciplinario</b><small>Ingeniería, análisis, IA y producto.</small></div>
-      <div class="dna-tag reveal"><b>Guiado por el negocio</b><small>Cada proyecto empieza por un KPI.</small></div>
-      <div class="dna-tag reveal"><b>Partnership hands-on</b><small>Nos ensuciamos las manos con vos.</small></div>
+      <div class="dna-tag reveal glow"><span class="ico">↗</span><b data-i18n="dna1_t">De reactivo a proactivo</b><small data-i18n="dna1_p">Anticipamos en lugar de solo reportar.</small></div>
+      <div class="dna-tag reveal glow"><span class="ico">◇</span><b data-i18n="dna2_t">Interdisciplinario por diseño</b><small data-i18n="dna2_p">Ingeniería, análisis, IA y producto en un mismo equipo.</small></div>
+      <div class="dna-tag reveal glow"><span class="ico">◎</span><b data-i18n="dna3_t">Guiado por el negocio</b><small data-i18n="dna3_p">Cada proyecto empieza por un resultado a mover.</small></div>
+      <div class="dna-tag reveal glow"><span class="ico">✦</span><b data-i18n="dna4_t">Partnership hands-on</b><small data-i18n="dna4_p">Nos involucramos en el detalle de cómo operás.</small></div>
     </div>
   </div>
 </section>
@@ -567,17 +500,16 @@
 <!-- TESTIMONIOS (fuente: hidatai.com) -->
 <section id="testimonios" class="dark-grid">
   <div class="wrap">
-    <div class="reveal" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem">
+    <div class="thead reveal">
       <div>
-        <span class="eyebrow">Lo que dicen</span>
-        <h2>Resultados, no teoría.</h2>
-        <p class="lead">No lo decimos nosotros. Lo dicen nuestros clientes.</p>
+        <span class="eyebrow" data-i18n="tst_eb">Lo que dicen</span>
+        <h2 data-i18n="tst_h2">Resultados, no teoría.</h2>
       </div>
-      <div class="tnav"><button id="t-prev" aria-label="Testimonio anterior">←</button><button id="t-next" aria-label="Testimonio siguiente">→</button></div>
+      <div class="tnav"><button id="t-prev" aria-label="←">←</button><button id="t-next" aria-label="→">→</button></div>
     </div>
     <div class="tslider reveal">
       <div class="tmain">
-        <span class="n" id="t-n">01</span>
+        <span class="n" id="t-n">01 / 05</span>
         <p class="tquote" id="t-quote"></p>
         <div class="who" id="t-who"><div class="avatar" id="t-av"></div><div><b id="t-name"></b><small id="t-role"></small></div></div>
       </div>
@@ -586,82 +518,39 @@
   </div>
 </section>
 
-<!-- BLOG -->
-<section id="blog" class="light">
-  <div class="wrap">
-    <div class="reveal" style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem">
-      <div><span class="eyebrow">Blog</span><h2>Ideas que se ejecutan.</h2></div>
-      <a href="#" class="btn btn-ghost">Ver todos los posts <span class="arr">→</span></a>
-    </div>
-    <div class="bgrid">
-      <a href="#" class="post reveal glow">
-        <div class="cover c1"><span>{ }</span></div>
-        <div class="post-body"><div class="meta"><b>Casos</b> · Dic 2026</div><h3>Cómo construir un warehouse de marketing moderno</h3><p>Del caos de planillas a una única fuente de verdad.</p><span class="more">Leer más →</span></div>
-      </a>
-      <a href="#" class="post reveal glow">
-        <div class="cover c2"><span>AI</span></div>
-        <div class="post-body"><div class="meta"><b>IA</b> · Nov 2026</div><h3>¿Qué es un sistema multi-agente?</h3><p>Cuándo conviene usar agentes y cómo diseñarlos.</p><span class="more">Leer más →</span></div>
-      </a>
-      <a href="#" class="post reveal glow">
-        <div class="cover c3"><span>%</span></div>
-        <div class="post-body"><div class="meta"><b>Analytics</b> · Oct 2026</div><h3>Predecir churn antes de que pase</h3><p>Un framework práctico para equipos de producto.</p><span class="more">Leer más →</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- CAMINOS -->
-<section class="dark-grid">
-  <div class="wrap">
-    <div class="reveal" style="text-align:center">
-      <span class="eyebrow">Trabajemos juntos</span>
-      <h2>¿Listo para que tu empresa sea AI-driven?</h2>
-    </div>
-    <div class="paths">
-      <div class="path a reveal glow">
-        <div><h3>Sé lo que necesito</h3><p style="margin-top:.6rem">Contanos el desafío y armamos la solución juntos.</p></div>
-        <a href="#contacto" class="btn" style="align-self:flex-start">Hablemos <span class="arr">→</span></a>
-      </div>
-      <div class="path b reveal glow">
-        <div><h3>Quiero encontrar mis gaps primero</h3><p style="margin-top:.6rem;color:var(--muted)">Hacemos un diagnóstico de tu stack de datos.</p></div>
-        <a href="#contacto" class="btn btn-ghost" data-topic="diagnostico" style="align-self:flex-start">Diagnosticar mi stack <span class="arr">→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
+<!-- CONTACTO (datos de hidatai.com) -->
 <section id="contacto" style="padding-top:0">
   <div class="wrap">
-    <div class="frame contact" style="border-color:var(--line-2)">
+    <div class="frame contact reveal" style="border-color:var(--line-2)">
       <div class="contact-main">
-        <span class="tag">EMPECEMOS_</span>
-        <h2 style="margin-top:1.4rem">Escalemos juntos.</h2>
-        <p>Contanos tu desafío y diseñamos juntos la solución. Sin vueltas, con foco en el impacto real para tu negocio.</p>
+        <div>
+          <span class="eyebrow" style="color:#fff" data-i18n="ct_eb">Empecemos</span>
+          <h2 style="margin-top:1rem" data-i18n="ct_h2">¿Listo para que tu empresa sea data-driven?</h2>
+          <p data-i18n="ct_p">Contanos tu desafío y diseñamos juntos la solución. Sin vueltas, con foco en el impacto real para tu negocio.</p>
+        </div>
         <div class="contact-links">
-          <a href="mailto:hola@rodlabs.com.ar">✉ hola@rodlabs.com.ar</a>
-          <a href="#">☎ +00 0000 0000</a>
+          <a href="mailto:info@hidatai.com"><span>✉</span>info@hidatai.com</a>
+          <a href="tel:+5491136337877"><span>☎</span>+54 9 11 3633-7877</a>
         </div>
       </div>
       <form id="form">
         <div class="row2">
-          <label>Nombre<input required name="nombre" placeholder="Tu nombre" /></label>
-          <label>Empresa<input name="empresa" placeholder="Tu empresa" /></label>
+          <label><span data-i18n="f_name">Nombre</span><input required id="f-nombre" name="nombre" /></label>
+          <label><span data-i18n="f_comp">Empresa</span><input id="f-empresa" name="empresa" /></label>
         </div>
-        <label>Email<input required type="email" name="email" placeholder="vos@empresa.com" /></label>
-        <label>¿Qué necesitás?
+        <label>Email<input required type="email" id="f-email" name="email" /></label>
+        <label><span data-i18n="f_need">¿Qué necesitás?</span>
           <select name="tema" id="tema">
-            <option value="infra">Infraestructura de datos</option>
-            <option value="analytics">Analytics &amp; Insights</option>
-            <option value="ds">Data Science</option>
-            <option value="ai">IA &amp; Agentes</option>
-            <option value="squad">Un Squad para mi equipo</option>
-            <option value="diagnostico">Diagnóstico de mi stack</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Data Analytics">Data Analytics</option>
+            <option value="Data Engineering">Data Engineering</option>
+            <option value="IA" data-i18n="dd_ai_t">Inteligencia Artificial</option>
+            <option value="Otro" data-i18n="f_other">Otro / No estoy seguro</option>
           </select>
         </label>
-        <label>Mensaje<textarea name="mensaje" placeholder="Contanos brevemente tu desafío"></textarea></label>
-        <button class="btn btn-primary" type="submit" style="justify-self:start">Agendar reunión <span class="arr">→</span></button>
-        <div class="form-ok" id="ok">✓ ¡Gracias! Te contactamos en menos de 24 h.</div>
+        <label><span data-i18n="f_msg">Mensaje</span><textarea id="f-mensaje" name="mensaje"></textarea></label>
+        <button class="btn btn-primary" type="submit" style="justify-self:start"><span data-i18n="f_send">Enviar mensaje</span> <span class="arr">→</span></button>
+        <div class="form-ok" id="ok" data-i18n="f_ok">✓ Abrimos tu correo con el mensaje listo para enviar.</div>
       </form>
     </div>
   </div>
@@ -673,168 +562,275 @@
     <div class="fgrid">
       <div>
         <a href="#" class="logo"><span class="logo-mark"><i></i><i></i><i></i></span>Rodlabs<span class="cursor">_</span></a>
-        <p style="color:var(--muted);margin-top:1rem;max-width:32ch">Data &amp; AI Lab para equipos de crecimiento y producto.</p>
-        <div class="status">Listos para crecer</div>
-        <div class="socials"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="X">x</a></div>
+        <p style="color:var(--muted);margin-top:1rem;max-width:32ch" data-i18n="ft_p">Tu socio en soluciones de datos para elevar tu negocio.</p>
       </div>
-      <div><h4>Soluciones</h4><ul><li><a href="#servicios">Data Engineering</a></li><li><a href="#servicios">Analytics &amp; Insights</a></li><li><a href="#servicios">Data Science</a></li><li><a href="#servicios">IA &amp; Agentes</a></li></ul></div>
-      <div><h4>Empresa</h4><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#como-trabajamos">Cómo trabajamos</a></li><li><a href="#testimonios">Clientes</a></li><li><a href="#blog">Blog</a></li><li><a href="#">Carreras</a></li></ul></div>
-      <div><h4>Contacto</h4><ul><li><a href="mailto:hola@rodlabs.com.ar">hola@rodlabs.com.ar</a></li><li><a href="#contacto">Agendar reunión</a></li></ul></div>
+      <div><h4 data-i18n="nav_sol">Soluciones</h4><ul><li><a href="#servicios">Data Science</a></li><li><a href="#servicios">Data Analytics</a></li><li><a href="#servicios">Data Engineering</a></li><li><a href="#servicios" data-i18n="dd_ai_t">Inteligencia Artificial</a></li></ul></div>
+      <div><h4 data-i18n="ft_nav">Navegación</h4><ul><li><a href="#enfoque" data-i18n="nav_enf">Enfoque</a></li><li><a href="#modelos" data-i18n="nav_how">Cómo trabajamos</a></li><li><a href="#nosotros" data-i18n="nav_us">Nosotros</a></li><li><a href="#testimonios" data-i18n="nav_cli">Clientes</a></li></ul></div>
+      <div><h4 data-i18n="ft_ct">Contacto</h4><ul><li><a href="mailto:info@hidatai.com">info@hidatai.com</a></li><li><a href="tel:+5491136337877">+54 9 11 3633-7877</a></li></ul></div>
     </div>
     <div class="wordmark">Rodlabs_</div>
-    <div class="legal">
-      <span>© <span id="year"></span> Rodlabs — Todos los derechos reservados</span>
-      <div><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a></div>
-    </div>
+    <div class="legal">© <span id="year"></span> Rodlabs — <span data-i18n="ft_rights">Todos los derechos reservados</span></div>
   </div>
 </footer>
 
 <script>
-  // Header: fondo al hacer scroll
+{
+  /* ===== Traducciones (el español se toma del HTML) ===== */
+  const D={
+    en:{
+      nav_sol:'Solutions',nav_enf:'Approach',nav_how:'How we work',nav_us:'About us',nav_cli:'Clients',
+      dd_ds:'Predictive models and machine learning applied to your business.',dd_da:'Dashboards and metrics that turn data into decisions.',dd_de:'Solid data infrastructure, ready to scale.',dd_ai_t:'Artificial Intelligence',dd_ai:'Systems that understand, reason and learn from your data.',
+      cta_meet:'Schedule a meeting',cta_serv:'View services',cta_talk:"Let's talk",
+      hero_kicker:'AI Builders · Data & Automation',hero_h1a:'Turn your data into',hero_h1b:'your biggest advantage',
+      hero_p:'We turn your information into decisions, products and measurable growth. Unlock the full potential of your data and run your business smarter.',
+      enf_eb:'Approach',enf_h2:'All your information, in one place.',enf_p:'We unify the data that today lives scattered across teams, spreadsheets and tools, and turn it into clear, consistent and up-to-date metrics for the whole team.',
+      enf_c1:'A single source of truth for every team',enf_c2:'Real-time metrics, not late reports',enf_c3:'Infrastructure built to grow without rebuilding it',
+      mon_k1:'Connected sources',mon_k2:'Data quality',mon_upd:'synced',mon_demo:'sample view',
+      pil_eb:'How we think',pil_h2:'We expand your business potential.',
+      pil1_t:'We turn data into decisions',pil1_p:'We build reliable data foundations and surface the insights your team can actually act on.',
+      pil2_t:'We design experiences',pil2_p:'We understand user behavior, reduce friction, and design products that drive retention and growth.',
+      pil3_t:'Transversal AI layer',pil3_p:'We embed AI across the product to move from reactive reporting to predictive, automated decisions.',
+      srv_eb:'What we do',srv_h2:'Four disciplines, one goal: your data working for you.',srv_p:'We cover the entire data lifecycle, from the infrastructure that captures it to the intelligence that turns it into an advantage.',
+      srv1_p:'We turn your data into actionable knowledge through statistical analysis, predictive modeling and machine learning applied to your business reality.',
+      srv2_p:'Using data visualization and statistical methods, we extract valuable insights from raw data, enabling informed decisions and better outcomes.',
+      srv3_p:'We build solid, efficient foundations for collecting, transforming and storing data, ready to scale.',
+      srv4_n:'04 / ARTIFICIAL INTELLIGENCE',srv4_p:'We leverage AI algorithms and advanced machine learning to build systems that can understand, reason and learn from your data.',
+      chip_seg:'Segmentation',chip_mig:'Migrations',chip_ag:'Agents',chip_auto:'Automation',
+      mod_h2:'We adapt to where you are.',mod_p:'We can join your team on an ongoing basis or deliver a specific project end to end.',mod_t1:'Dedicated team',mod_t2:'Specific project',
+      mod1_h:'An extension of your team.',mod1_p:'We work alongside you on an ongoing basis, with clear goals and frequent deliveries, uniting data, product and growth.',
+      m1s1_t:'Goals',m1s1_p:'We define together the business metrics to move.',m1s2_t:'Deliveries',m1s2_p:'Concrete progress every few weeks.',m1s3_t:'Measurement',m1s3_p:'We track the real impact of every change.',m1s4_t:'Continuous improvement',m1s4_p:'We adjust priorities based on results.',
+      mod2_h:'A concrete challenge, solved.',mod2_p:'Ideal when you already know what you need: we understand your business, build the solution and leave your team autonomous.',
+      m2s1_t:'Assessment',m2s1_p:'We learn how you operate and where your data lives.',m2s2_t:'Build',m2s2_p:'We set up the infrastructure, models or dashboards.',m2s3_t:'Go live',m2s3_p:'We leave it running on your real data.',m2s4_t:'Handover',m2s4_p:'Documentation and training for your team.',
+      dna_eb:'Our DNA',dna_h:"Data alone doesn't change outcomes.",dna_p:"A churn model won't retain a customer, and a dashboard won't drive revenue on its own. We work as an extension of your team, uniting data, product and growth to turn insights into real results.",
+      dna1_t:'From reactive to proactive',dna1_p:'We anticipate instead of just reporting.',dna2_t:'Interdisciplinary by design',dna2_p:'Engineering, analytics, AI and product in one team.',dna3_t:'Business-led',dna3_p:'Every project starts with an outcome to move.',dna4_t:'Hands-on partnership',dna4_p:'We get into the details of how you operate.',
+      tst_eb:'What they say',tst_h2:'Results, not theory.',
+      ct_eb:"Let's start",ct_h2:'Ready to make your company data-driven?',ct_p:"Tell us your challenge and we'll design the solution together. No fuss, focused on real impact for your business.",
+      f_name:'Name',f_comp:'Company',f_need:'What do you need?',f_other:'Other / Not sure',f_msg:'Message',f_send:'Send message',f_ok:'✓ We opened your email with the message ready to send.',
+      ft_p:'Your partner in data solutions to take your business further.',ft_nav:'Navigation',ft_ct:'Contact',ft_rights:'All rights reserved',
+      _title:'Rodlabs — AI Builders · Data & Automation',_ph:{'f-nombre':'Your name','f-empresa':'Your company','f-email':'you@company.com','f-mensaje':'Briefly tell us your challenge'}
+    },
+    pt:{
+      nav_sol:'Soluções',nav_enf:'Abordagem',nav_how:'Como trabalhamos',nav_us:'Sobre nós',nav_cli:'Clientes',
+      dd_ds:'Modelos preditivos e machine learning aplicados ao seu negócio.',dd_da:'Dashboards e métricas que transformam dados em decisões.',dd_de:'Infraestrutura de dados sólida, pronta para escalar.',dd_ai_t:'Inteligência Artificial',dd_ai:'Sistemas que compreendem, raciocinam e aprendem com os seus dados.',
+      cta_meet:'Agende uma reunião',cta_serv:'Ver serviços',cta_talk:'Vamos conversar',
+      hero_kicker:'AI Builders · Dados & Automação',hero_h1a:'Transforme seus dados em',hero_h1b:'sua maior vantagem',
+      hero_p:'Transformamos suas informações em decisões, produtos e crescimento mensurável. Libere todo o potencial dos seus dados e gerencie seu negócio de forma mais inteligente.',
+      enf_eb:'Abordagem',enf_h2:'Todas as suas informações, em um só lugar.',enf_p:'Unificamos os dados que hoje estão espalhados entre áreas, planilhas e ferramentas, e os transformamos em métricas claras, consistentes e atualizadas para toda a equipe.',
+      enf_c1:'Uma única fonte de verdade para todas as áreas',enf_c2:'Métricas em tempo real, não relatórios atrasados',enf_c3:'Infraestrutura pensada para crescer sem precisar refazê-la',
+      mon_k1:'Fontes conectadas',mon_k2:'Qualidade dos dados',mon_upd:'sincronizado há',mon_demo:'visualização de exemplo',
+      pil_eb:'Como pensamos',pil_h2:'Expandimos o potencial do seu negócio.',
+      pil1_t:'Transformamos dados em decisões',pil1_p:'Construímos bases de dados confiáveis e mostramos os insights nos quais sua equipe pode agir de verdade.',
+      pil2_t:'Desenhamos experiências',pil2_p:'Entendemos o comportamento do usuário, reduzimos atritos e desenhamos produtos que impulsionam retenção e crescimento.',
+      pil3_t:'Camada de IA transversal',pil3_p:'Integramos IA em todo o produto para passar de relatórios reativos a decisões preditivas e automatizadas.',
+      srv_eb:'O que fazemos',srv_h2:'Quatro disciplinas, um mesmo objetivo: seus dados trabalhando para você.',srv_p:'Cobrimos todo o ciclo de vida do dado, desde a infraestrutura que o captura até a inteligência que o transforma em vantagem.',
+      srv1_p:'Transformamos seus dados em conhecimento acionável por meio de análise estatística, modelagem preditiva e aprendizado de máquina aplicados à realidade do seu negócio.',
+      srv2_p:'Com visualização de dados e métodos estatísticos, extraímos informações valiosas de dados brutos, possibilitando decisões informadas e melhores resultados.',
+      srv3_p:'Construímos bases sólidas e eficientes para coletar, transformar e armazenar dados, prontas para escalar.',
+      srv4_n:'04 / INTELIGÊNCIA ARTIFICIAL',srv4_p:'Aproveitamos algoritmos de IA e aprendizado de máquina avançado para criar sistemas capazes de compreender, raciocinar e aprender com os seus dados.',
+      chip_seg:'Segmentação',chip_mig:'Migrações',chip_ag:'Agentes',chip_auto:'Automação',
+      mod_h2:'Nos adaptamos ao seu momento.',mod_p:'Podemos nos juntar à sua equipe de forma contínua ou resolver um projeto pontual de ponta a ponta.',mod_t1:'Equipe dedicada',mod_t2:'Projeto pontual',
+      mod1_h:'Uma extensão da sua equipe.',mod1_p:'Trabalhamos lado a lado com você de forma contínua, com objetivos claros e entregas frequentes, unindo dados, produto e crescimento.',
+      m1s1_t:'Objetivos',m1s1_p:'Definimos juntos as métricas de negócio a mover.',m1s2_t:'Entregas',m1s2_p:'Avanços concretos a cada poucas semanas.',m1s3_t:'Medição',m1s3_p:'Acompanhamos o impacto real de cada mudança.',m1s4_t:'Melhoria contínua',m1s4_p:'Ajustamos prioridades conforme os resultados.',
+      mod2_h:'Um desafio concreto, resolvido.',mod2_p:'Ideal quando você já sabe o que precisa: entendemos seu negócio, construímos a solução e deixamos sua equipe autônoma.',
+      m2s1_t:'Diagnóstico',m2s1_p:'Entendemos como você opera e onde estão seus dados.',m2s2_t:'Construção',m2s2_p:'Montamos a infraestrutura, modelos ou dashboards.',m2s3_t:'Implantação',m2s3_p:'Deixamos tudo funcionando com seus dados reais.',m2s4_t:'Transferência',m2s4_p:'Documentação e capacitação para sua equipe.',
+      dna_eb:'Nosso DNA',dna_h:'Dados sozinhos não mudam resultados.',dna_p:'Um modelo de churn não retém um cliente, e um dashboard não gera receita sozinho. Trabalhamos como uma extensão da sua equipe, unindo dados, produto e crescimento para transformar insights em resultados reais.',
+      dna1_t:'De reativo a proativo',dna1_p:'Antecipamos em vez de apenas reportar.',dna2_t:'Interdisciplinar por design',dna2_p:'Engenharia, análise, IA e produto em uma só equipe.',dna3_t:'Guiado pelo negócio',dna3_p:'Cada projeto começa por um resultado a mover.',dna4_t:'Parceria prática',dna4_p:'Entramos nos detalhes de como você opera.',
+      tst_eb:'O que dizem',tst_h2:'Resultados, não teoria.',
+      ct_eb:'Vamos começar',ct_h2:'Pronto para tornar sua empresa orientada por dados?',ct_p:'Conte para nós seu desafio e desenhamos a solução juntos. Sem rodeios, com foco no impacto real para o seu negócio.',
+      f_name:'Nome',f_comp:'Empresa',f_need:'Do que você precisa?',f_other:'Outro / Não tenho certeza',f_msg:'Mensagem',f_send:'Enviar mensagem',f_ok:'✓ Abrimos seu e-mail com a mensagem pronta para enviar.',
+      ft_p:'Seu parceiro em soluções de dados para elevar o seu negócio.',ft_nav:'Navegação',ft_ct:'Contato',ft_rights:'Todos os direitos reservados',
+      _title:'Rodlabs — AI Builders · Dados & Automação',_ph:{'f-nombre':'Seu nome','f-empresa':'Sua empresa','f-email':'voce@empresa.com','f-mensaje':'Conte brevemente seu desafio'}
+    }
+  };
+  const ES={_ph:{'f-nombre':'Tu nombre','f-empresa':'Tu empresa','f-email':'vos@empresa.com','f-mensaje':'Contanos brevemente tu desafío'},_title:document.title};
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ES[el.dataset.i18n]??=el.innerHTML});
+  D.es=ES;
+
+  /* Testimonios de hidatai.com (sin nombres de empresa) */
+  const T={
+    es:[
+      {n:'Yari',r:'CEO',q:'Ordenaron nuestros datos de punta a punta. Antes cada área manejaba su propia versión de la verdad, y hoy todo el equipo toma decisiones con la misma información, actualizada y confiable.'},
+      {n:'Walter',r:'CEO',q:'Nos armaron dashboards que por fin hablan el mismo idioma que el negocio. Dejamos de perder horas cruzando planillas a mano y ahora tenemos una sola fuente de verdad para seguir la operación día a día.'},
+      {n:'Gonzalo',r:'CEO',q:'Se metieron en el detalle de cómo operamos y construyeron una infraestructura de datos sólida, pensada para acompañar nuestro crecimiento en los próximos años sin necesidad de rehacerla.'},
+      {n:'Ricardo',r:'CEO',q:'Pasamos de reportes que llegaban tarde y ya obsoletos a métricas en tiempo real que realmente usamos para operar. El equipo de Rodlabs se tomó el trabajo de entender nuestro negocio antes de tocar una sola línea de código, y eso se nota en el resultado.'},
+      {n:'Ramiro',r:'CMO',q:'Nos ayudaron a ordenar y unificar información que antes estaba dispersa entre distintas áreas. Hoy tenemos métricas claras y consistentes que usamos todo el equipo para tomar mejores decisiones.'}
+    ],
+    en:[
+      {n:'Yari',r:'CEO',q:'They got our data in order end-to-end. Before, every area kept its own version of the truth — today the whole team makes decisions with the same, up-to-date, reliable information.'},
+      {n:'Walter',r:'CEO',q:'They built us dashboards that finally speak the same language as the business. We stopped losing hours cross-referencing spreadsheets by hand, and now we have a single source of truth to track the operation day to day.'},
+      {n:'Gonzalo',r:'CEO',q:'They dug into the details of how we operate and built a solid data infrastructure designed to support our growth for years to come without needing to rebuild it.'},
+      {n:'Ricardo',r:'CEO',q:"We went from reports that arrived late and already outdated to real-time metrics we actually use to run the business. Rodlabs' team took the time to understand our business before writing a single line of code, and it shows in the result."},
+      {n:'Ramiro',r:'CMO',q:'They helped us organize and unify information that used to be scattered across different areas. Today we have clear, consistent metrics that the whole team uses to make better decisions.'}
+    ],
+    pt:[
+      {n:'Yari',r:'CEO',q:'Organizaram nossos dados de ponta a ponta. Antes, cada área tinha a sua própria versão da verdade; hoje toda a equipe toma decisões com as mesmas informações, atualizadas e confiáveis.'},
+      {n:'Walter',r:'CEO',q:'Criaram dashboards que finalmente falam a mesma língua do negócio. Deixamos de perder horas cruzando planilhas à mão e agora temos uma única fonte de verdade para acompanhar a operação no dia a dia.'},
+      {n:'Gonzalo',r:'CEO',q:'Entraram nos detalhes de como operamos e construíram uma infraestrutura de dados sólida, pensada para acompanhar nosso crescimento nos próximos anos sem precisar refazê-la.'},
+      {n:'Ricardo',r:'CEO',q:'Passamos de relatórios que chegavam atrasados e já desatualizados a métricas em tempo real que realmente usamos para gerir o negócio. A equipe da Rodlabs se dedicou a entender nosso negócio antes de escrever uma única linha de código, e isso se nota no resultado.'},
+      {n:'Ramiro',r:'CMO',q:'Nos ajudaram a organizar e unificar informações que antes estavam espalhadas entre diferentes áreas. Hoje temos métricas claras e consistentes que toda a equipe usa para tomar decisões melhores.'}
+    ]
+  };
+
+  /* Fuentes del monitor de ejemplo */
+  const SRC={es:['Ventas','CRM','Marketing','Finanzas','Operaciones'],en:['Sales','CRM','Marketing','Finance','Operations'],pt:['Vendas','CRM','Marketing','Finanças','Operações']};
+  const W=[96,88,92,99,84];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lang='es';
+
+  function renderSources(){
+    const box=document.getElementById('sources');
+    const filled=box.dataset.filled==='1';
+    box.innerHTML=SRC[lang].map((s,i)=>`<div class="src"><span><span class="ok">✓</span> ${s}</span><span class="bar"><i style="width:${filled?W[i]:0}%" data-w="${W[i]}"></i></span><span class="t">${W[i]}%</span></div>`).join('');
+  }
+
+  function setLang(l){
+    if(!D[l]) l='es';
+    lang=l;
+    const d=D[l];
+    document.documentElement.lang=l;
+    document.title=d._title;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n]??ES[el.dataset.i18n];if(v!=null) el.innerHTML=v});
+    Object.entries(d._ph).forEach(([id,v])=>{const e=document.getElementById(id);if(e) e.placeholder=v});
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+    try{localStorage.setItem('rodlabs-lang',l)}catch(e){}
+    renderSources();
+    showT(ti,false);renderTList();
+  }
+
+  /* Header */
   const header=document.getElementById('top');
-  const onScroll=()=>header.classList.toggle('scrolled',scrollY>20);
+  const prog=document.getElementById('progress');
+  function onScroll(){
+    header.classList.toggle('scrolled',scrollY>20);
+    const h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;
+  }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  // Menú mobile + dropdown Soluciones
+  /* Menú mobile + Soluciones */
   const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  const closeDD=()=>document.querySelectorAll('.dd').forEach(d=>{d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')});
   burger.addEventListener('click',()=>menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'))}));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');closeDD()}));
   document.querySelectorAll('.dd > button').forEach(b=>b.addEventListener('click',e=>{
-    e.stopPropagation();const d=b.parentElement;d.classList.toggle('open');b.setAttribute('aria-expanded',d.classList.contains('open'));
+    e.stopPropagation();const d=b.parentElement,open=!d.classList.contains('open');closeDD();
+    d.classList.toggle('open',open);b.setAttribute('aria-expanded',open);
   }));
-  document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'))});
+  document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDD();menu.classList.remove('open')}});
+  addEventListener('scroll',()=>{if(scrollY>120&&!menu.classList.contains('open'))closeDD()},{passive:true});
 
-  // Reveal + animaciones al entrar en viewport
+  /* Idioma */
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+  /* Reveal */
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting) return;
     e.target.classList.add('in');
-    e.target.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
+    if(e.target.querySelector('#sources')){
+      const box=document.getElementById('sources');box.dataset.filled='1';
+      box.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
+      countUp(document.getElementById('srcs'),5,1200,0);countUp(document.getElementById('dq'),98.7,1600,1);
+    }
     io.unobserve(e.target);
   }),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.querySelectorAll('.pillars,.services,.dna-tags').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i*.1)+'s')));
 
-  // Contadores
-  function count(el,to,dur=1600){
-    const dec=+el.dataset.dec||0,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',t0=performance.now();
-    (function f(t){const p=Math.min((t-t0)/dur,1),v=to*(1-Math.pow(1-p,3));
-      el.textContent=pre+v.toFixed(dec)+suf; if(p<1) requestAnimationFrame(f);})(t0);
+  function countUp(el,to,dur,dec){
+    const t0=performance.now();
+    (function f(t){const p=Math.min((t-t0)/dur,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)})(t0);
   }
-  const rev=document.getElementById('rev');
-  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){
-    const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1800,1);
-      rev.textContent=Math.round(248930*(1-Math.pow(1-p,3))).toLocaleString('es-AR');if(p<1)requestAnimationFrame(f);})(t0);o.disconnect();}}).observe(rev);
 
-  // "último insight hace Xs"
   let s=2;const ago=document.getElementById('ago');
   setInterval(()=>{s=s>=9?1:s+1;ago.textContent=s},1000);
 
-  // Toggle modos de trabajo
+  /* Modelos de trabajo */
   document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on',x===b));
     document.querySelectorAll('.mode').forEach(m=>m.classList.toggle('on',m.id==='mode-'+b.dataset.mode));
   }));
 
-  // Testimonios (tomados de hidatai.com; sin nombres de empresa)
-  const T=[
-    {n:'Yari',r:'CEO',q:'Ordenaron nuestros datos de punta a punta. Antes cada área manejaba su propia versión de la verdad, y hoy todo el equipo toma decisiones con la misma información, actualizada y confiable.'},
-    {n:'Walter',r:'CEO',q:'Nos armaron dashboards que por fin hablan el mismo idioma que el negocio. Dejamos de perder horas cruzando planillas a mano y ahora tenemos una sola fuente de verdad para seguir la operación día a día.'},
-    {n:'Gonzalo',r:'CEO',q:'Se metieron en el detalle de cómo operamos y construyeron una infraestructura de datos sólida, pensada para acompañar nuestro crecimiento en los próximos años sin necesidad de rehacerla.'},
-    {n:'Ricardo',r:'CEO',q:'Pasamos de reportes que llegaban tarde y ya obsoletos a métricas en tiempo real que realmente usamos para operar. El equipo de Rodlabs se tomó el trabajo de entender nuestro negocio antes de tocar una sola línea de código, y eso se nota en el resultado.'},
-    {n:'Ramiro',r:'CMO',q:'Nos ayudaron a ordenar y unificar información que antes estaba dispersa entre distintas áreas. Hoy tenemos métricas claras y consistentes que usamos todo el equipo para tomar mejores decisiones.'}
-  ];
+  /* Testimonios */
   const tq=document.getElementById('t-quote'),tw=document.getElementById('t-who'),tl=document.getElementById('t-list');
-  tl.innerHTML=T.map((t,i)=>`<button data-i="${i}"><i>0${i+1}</i><div><span>${t.n}</span><small>${t.r}</small></div></button>`).join('');
   let ti=0,timer;
+  function renderTList(){
+    tl.innerHTML=T[lang].map((t,i)=>`<button type="button" data-i="${i}" class="${i===ti?'on':''}"><i>0${i+1}</i><div><span>${t.n}</span><small>${t.r}</small></div></button>`).join('');
+    tl.querySelectorAll('button').forEach(b=>b.onclick=()=>{showT(+b.dataset.i);auto()});
+  }
   function showT(i,anim=true){
-    ti=(i+T.length)%T.length;const t=T[ti];
+    const L=T[lang];ti=(i+L.length)%L.length;const t=L[ti];
     const apply=()=>{tq.textContent='“'+t.q+'”';document.getElementById('t-name').textContent=t.n;document.getElementById('t-role').textContent=t.r;
-      document.getElementById('t-av').textContent=t.n[0];document.getElementById('t-n').textContent='0'+(ti+1)+' / 0'+T.length;
-      tq.classList.remove('out');tw.classList.remove('out');};
+      document.getElementById('t-av').textContent=t.n[0];document.getElementById('t-n').textContent='0'+(ti+1)+' / 0'+L.length;
+      tq.classList.remove('out');tw.classList.remove('out')};
     tl.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===ti));
     if(!anim) return apply();
     tq.classList.add('out');tw.classList.add('out');setTimeout(apply,300);
   }
-  function auto(){clearInterval(timer);timer=setInterval(()=>showT(ti+1),7000)}
+  function auto(){clearInterval(timer);if(!reduce)timer=setInterval(()=>showT(ti+1),7000)}
   document.getElementById('t-prev').onclick=()=>{showT(ti-1);auto()};
   document.getElementById('t-next').onclick=()=>{showT(ti+1);auto()};
-  tl.querySelectorAll('button').forEach(b=>b.onclick=()=>{showT(+b.dataset.i);auto()});
-  showT(0,false);auto();
 
-  // CTA diagnóstico preselecciona el tema
-  document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>document.getElementById('tema').value=a.dataset.topic));
+  /* Formulario: abre el correo con el mensaje armado */
+  document.getElementById('form').addEventListener('submit',e=>{
+    e.preventDefault();const f=e.target;
+    const subj=`Rodlabs — ${f.tema.value} — ${f.nombre.value}${f.empresa.value?' ('+f.empresa.value+')':''}`;
+    const body=`${f.mensaje.value}\n\n${f.nombre.value}\n${f.email.value}${f.empresa.value?'\n'+f.empresa.value:''}`;
+    location.href=`mailto:info@hidatai.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    document.getElementById('ok').style.display='block';f.reset();
+  });
 
-  // Formulario (demo: sin backend)
-  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset();});
-
-
-  // ===== Motion =====
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Palabra rotativa en el título (efecto tipeo)
+  /* Red de datos animada en el hero */
   (function(){
-    const el=document.getElementById('rot'),words=['crecimiento','marketing','ventas','growth'];let w=0;
-    if(reduce) return;
-    async function cycle(){
-      await new Promise(r=>setTimeout(r,2600));
-      const cur=words[w];for(let i=cur.length;i>=0;i--){el.textContent=cur.slice(0,i);await new Promise(r=>setTimeout(r,40))}
-      w=(w+1)%words.length;const nx=words[w];
-      for(let i=1;i<=nx.length;i++){el.textContent=nx.slice(0,i);await new Promise(r=>setTimeout(r,70))}
-      cycle();
-    }
-    cycle();
-  })();
-
-  // Red de datos animada en el hero (reacciona al mouse)
-  (function(){
-    const c=document.getElementById('net'),x=c.getContext('2d');let W,H,P=[],pulses=[],mouse={x:-999,y:-999};
-    const dpr=Math.min(devicePixelRatio||1,2);
-    function size(){const r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-      const n=Math.round(Math.min(90,W*H/14000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.8}));}
+    const c=document.getElementById('net'),x=c.getContext('2d');let Wd,H,P=[],pulses=[];const mouse={x:-999,y:-999};
+    const dpr=Math.min(devicePixelRatio||1,2),DIST=150;
+    function size(){const r=c.getBoundingClientRect();Wd=r.width;H=r.height;c.width=Wd*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+      const n=Math.round(Math.min(90,Wd*H/14000));P=Array.from({length:n},()=>({x:Math.random()*Wd,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.8}))}
     size();addEventListener('resize',size);
-    c.parentElement.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
-    c.parentElement.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-999});
-    const D=150;
+    const host=c.parentElement;
+    host.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+    host.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-999});
     function frame(){
-      x.clearRect(0,0,W,H);
+      x.clearRect(0,0,Wd,H);
       for(const p of P){
-        p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>Wd)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
         const dx=p.x-mouse.x,dy=p.y-mouse.y,dm=Math.hypot(dx,dy);
-        if(dm<140){p.x+=dx/dm*1.2;p.y+=dy/dm*1.2}
+        if(dm<140&&dm>0){p.x+=dx/dm*1.2;p.y+=dy/dm*1.2}
       }
       for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
         const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-        if(d<D){x.strokeStyle=`rgba(200,255,46,${(1-d/D)*.42})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
-          if(Math.random()<.0009&&pulses.length<25)pulses.push({a,b,t:0});}
+        if(d<DIST){x.strokeStyle=`rgba(200,255,46,${(1-d/DIST)*.42})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+          if(Math.random()<.0009&&pulses.length<25)pulses.push({a,b,t:0})}
       }
       for(const p of P){x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
       pulses=pulses.filter(q=>(q.t+=.02)<1);
       for(const q of pulses){const px=q.a.x+(q.b.x-q.a.x)*q.t,py=q.a.y+(q.b.y-q.a.y)*q.t;
         x.fillStyle='#C8FF2E';x.shadowColor='#C8FF2E';x.shadowBlur=12;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0}
-      if(mouse.x>0){const g=x.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,180);g.addColorStop(0,'rgba(200,255,46,.12)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H)}
+      if(mouse.x>0){const g=x.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,180);g.addColorStop(0,'rgba(200,255,46,.12)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,Wd,H)}
       requestAnimationFrame(frame);
     }
     if(!reduce) frame();
   })();
 
-  // Barra de progreso de scroll
-  const prog=document.getElementById('progress');
-  addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
-
-  // Glow que sigue el cursor
+  /* Glow que sigue al cursor */
   document.querySelectorAll('.glow').forEach(el=>el.addEventListener('mousemove',e=>{
     const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
   }));
 
-  // Botones magnéticos
-  if(!reduce) document.querySelectorAll('.magnetic, .btn-primary').forEach(b=>{
+  /* Botones magnéticos */
+  if(!reduce) document.querySelectorAll('.magnetic').forEach(b=>{
     b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
     b.addEventListener('mouseleave',()=>b.style.transform='');
   });
 
-  // Reveal escalonado dentro de cada grilla
-  document.querySelectorAll('.pillars,.services,.values,.dna-tags,.bgrid,.paths').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i*.1)+'s')));
-
   document.getElementById('year').textContent=new Date().getFullYear();
+
+  /* Idioma inicial: guardado > navegador > español */
+  let start='es';
+  try{start=localStorage.getItem('rodlabs-lang')||''}catch(e){start=''}
+  if(!start){const n=(navigator.language||'es').slice(0,2);start=D[n]?n:'es'}
+  setLang(start);auto();
+}
 </script>
 </body>
 </html>
