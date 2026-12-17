@@ -94,10 +94,13 @@
   #net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
   .hero-main > *{position:relative;z-index:1}
   .kicker{font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);opacity:0;animation:fadeup 1s .1s forwards}
-  .hero h1{font-size:clamp(2.6rem,7vw,6.8rem);margin-top:1.6rem;line-height:.98;letter-spacing:-.02em;max-width:14ch}
+  .hero h1{font-size:clamp(2.4rem,6.6vw,6.4rem);margin-top:1.6rem;line-height:.98;letter-spacing:-.02em}
   .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
   .hero h1 .ln > span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
-  .hero h1 .ln:nth-child(2) > span{animation-delay:.14s;color:var(--accent)}
+  .hero h1 .ln:nth-child(2) > span{animation-delay:.12s}
+  .hero h1 .ln:nth-child(3) > span{animation-delay:.24s}
+  .rot{color:var(--accent)}
+  .rot::after{content:"";display:inline-block;width:.08em;height:.85em;background:var(--accent);margin-left:.06em;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
   @keyframes rise{to{transform:none}}
   .hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;opacity:0;animation:fadeup 1s .5s forwards}
   @keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -136,13 +139,14 @@
   .kpi{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:1rem}
   .kpi small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
   .kpi b{display:block;font-size:1.6rem;font-weight:500;margin-top:.3rem}
-  .sources{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:.4rem 1rem}
-  .src{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.8rem}
-  .src:last-child{border-bottom:0}
-  .src .ok{color:var(--accent)}
-  .src .t{color:var(--muted)}
-  .src .bar{width:90px;height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-  .src .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .q{color:var(--muted)}
+  .q b{color:var(--violet);font-weight:500}
+  .kpi .up{color:var(--accent);font-size:.75rem}
+  .bars{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.7rem}
+  .bars small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+  .bar{display:grid;grid-template-columns:70px 1fr 44px;align-items:center;gap:.7rem;font-size:.78rem}
+  .bar div{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bar div i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
   .term-foot{color:var(--muted);font-size:.75rem;display:flex;justify-content:space-between}
   .term-foot .cur{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink 1s steps(1) infinite}
 
@@ -271,7 +275,6 @@
     .steps,.row2,.dna-tags,.kpis{grid-template-columns:1fr}
     .menu.open .dd-panel{grid-template-columns:1fr}
     .logo{font-size:1rem}
-    .src .bar{display:none}
   }
 </style>
 </head>
@@ -315,7 +318,7 @@
       <canvas id="net" aria-hidden="true"></canvas>
       <div>
         <p class="kicker" data-i18n="hero_kicker">AI Builders · Data &amp; Automatización</p>
-        <h1><span class="ln"><span data-i18n="hero_h1a">Convertí tus datos en</span></span><span class="ln"><span data-i18n="hero_h1b">tu mayor ventaja</span></span></h1>
+        <h1><span class="ln"><span>Data &amp; AI Lab</span></span><span class="ln"><span><span data-i18n="hero_h1b">para</span> <span class="rot" id="rot">crecimiento</span></span></span><span class="ln"><span data-i18n="hero_h1c">y producto</span></span></h1>
       </div>
       <div class="hero-bottom">
         <div>
@@ -345,15 +348,21 @@
       </ul>
       <a href="#servicios" class="btn btn-ghost"><span data-i18n="cta_serv">Ver servicios</span> <span class="arr">→</span></a>
     </div>
-    <div class="term reveal" aria-label="Vista de ejemplo de un monitor de datos">
-      <div class="term-bar"><i></i><i></i><i></i>&nbsp; rodlabs · data_monitor<span class="live">LIVE</span></div>
+    <div class="term reveal">
+      <div class="term-bar"><i></i><i></i><i></i>&nbsp; unified_data — <span data-i18n="mon_live">consulta en vivo</span><span class="live">LIVE</span></div>
       <div class="term-body">
+        <div class="q">&gt; <b>SELECT</b> revenue, roas <b>FROM</b> rodlabs.growth <b>WHERE</b> week = current</div>
         <div class="kpis">
-          <div class="kpi"><small data-i18n="mon_k1">Fuentes conectadas</small><b><span id="srcs">0</span>/5</b></div>
-          <div class="kpi"><small data-i18n="mon_k2">Calidad de datos</small><b><span id="dq">0</span>%</b></div>
+          <div class="kpi"><small>Revenue</small><b>$<span id="rev">0</span></b><span class="up" data-i18n="mon_rev">▲ +12.6% vs. semana pasada</span></div>
+          <div class="kpi"><small>Time to insight</small><b>&lt; 1 min</b><span class="up" data-i18n="mon_tti">antes: 2 días</span></div>
         </div>
-        <div class="sources" id="sources"></div>
-        <div class="term-foot"><span><span data-i18n="mon_upd">sincronizado hace</span> <span id="ago">2</span>s <span class="cur"></span></span><span data-i18n="mon_demo">vista de ejemplo</span></div>
+        <div class="bars">
+          <small data-i18n="mon_roas">ROAS semanal por canal</small>
+          <div class="bar"><span>Meta</span><div><i data-w="80"></i></div><span>3.9x</span></div>
+          <div class="bar"><span>Google</span><div><i data-w="70"></i></div><span>3.4x</span></div>
+          <div class="bar"><span>TikTok</span><div><i data-w="54"></i></div><span>2.6x</span></div>
+        </div>
+        <div class="term-foot"><span><span data-i18n="mon_upd">último insight hace</span> <span id="ago">2</span>s <span class="cur"></span></span><span data-i18n="mon_demo">vista de ejemplo</span></div>
       </div>
     </div>
   </div>
@@ -581,11 +590,11 @@
       nav_sol:'Solutions',nav_enf:'Approach',nav_how:'How we work',nav_us:'About us',nav_cli:'Clients',
       dd_ds:'Predictive models and machine learning applied to your business.',dd_da:'Dashboards and metrics that turn data into decisions.',dd_de:'Solid data infrastructure, ready to scale.',dd_ai_t:'Artificial Intelligence',dd_ai:'Systems that understand, reason and learn from your data.',
       cta_meet:'Schedule a meeting',cta_serv:'View services',cta_talk:"Let's talk",
-      hero_kicker:'AI Builders · Data & Automation',hero_h1a:'Turn your data into',hero_h1b:'your biggest advantage',
+      hero_kicker:'AI Builders · Data & Automation',hero_h1b:'for',hero_h1c:'and product',
       hero_p:'We turn your information into decisions, products and measurable growth. Unlock the full potential of your data and run your business smarter.',
       enf_eb:'Approach',enf_h2:'All your information, in one place.',enf_p:'We unify the data that today lives scattered across teams, spreadsheets and tools, and turn it into clear, consistent and up-to-date metrics for the whole team.',
       enf_c1:'A single source of truth for every team',enf_c2:'Real-time metrics, not late reports',enf_c3:'Infrastructure built to grow without rebuilding it',
-      mon_k1:'Connected sources',mon_k2:'Data quality',mon_upd:'synced',mon_demo:'sample view',
+      mon_live:'live query',mon_rev:'▲ +12.6% vs. last week',mon_tti:'before: 2 days',mon_roas:'Weekly ROAS by channel',mon_upd:'last insight',mon_demo:'sample view',
       pil_eb:'How we think',pil_h2:'We expand your business potential.',
       pil1_t:'We turn data into decisions',pil1_p:'We build reliable data foundations and surface the insights your team can actually act on.',
       pil2_t:'We design experiences',pil2_p:'We understand user behavior, reduce friction, and design products that drive retention and growth.',
@@ -613,11 +622,11 @@
       nav_sol:'Soluções',nav_enf:'Abordagem',nav_how:'Como trabalhamos',nav_us:'Sobre nós',nav_cli:'Clientes',
       dd_ds:'Modelos preditivos e machine learning aplicados ao seu negócio.',dd_da:'Dashboards e métricas que transformam dados em decisões.',dd_de:'Infraestrutura de dados sólida, pronta para escalar.',dd_ai_t:'Inteligência Artificial',dd_ai:'Sistemas que compreendem, raciocinam e aprendem com os seus dados.',
       cta_meet:'Agende uma reunião',cta_serv:'Ver serviços',cta_talk:'Vamos conversar',
-      hero_kicker:'AI Builders · Dados & Automação',hero_h1a:'Transforme seus dados em',hero_h1b:'sua maior vantagem',
+      hero_kicker:'AI Builders · Dados & Automação',hero_h1b:'para',hero_h1c:'e produto',
       hero_p:'Transformamos suas informações em decisões, produtos e crescimento mensurável. Libere todo o potencial dos seus dados e gerencie seu negócio de forma mais inteligente.',
       enf_eb:'Abordagem',enf_h2:'Todas as suas informações, em um só lugar.',enf_p:'Unificamos os dados que hoje estão espalhados entre áreas, planilhas e ferramentas, e os transformamos em métricas claras, consistentes e atualizadas para toda a equipe.',
       enf_c1:'Uma única fonte de verdade para todas as áreas',enf_c2:'Métricas em tempo real, não relatórios atrasados',enf_c3:'Infraestrutura pensada para crescer sem precisar refazê-la',
-      mon_k1:'Fontes conectadas',mon_k2:'Qualidade dos dados',mon_upd:'sincronizado há',mon_demo:'visualização de exemplo',
+      mon_live:'consulta ao vivo',mon_rev:'▲ +12,6% vs. semana passada',mon_tti:'antes: 2 dias',mon_roas:'ROAS semanal por canal',mon_upd:'último insight há',mon_demo:'visualização de exemplo',
       pil_eb:'Como pensamos',pil_h2:'Expandimos o potencial do seu negócio.',
       pil1_t:'Transformamos dados em decisões',pil1_p:'Construímos bases de dados confiáveis e mostramos os insights nos quais sua equipe pode agir de verdade.',
       pil2_t:'Desenhamos experiências',pil2_p:'Entendemos o comportamento do usuário, reduzimos atritos e desenhamos produtos que impulsionam retenção e crescimento.',
@@ -671,16 +680,25 @@
     ]
   };
 
-  /* Fuentes del monitor de ejemplo */
-  const SRC={es:['Ventas','CRM','Marketing','Finanzas','Operaciones'],en:['Sales','CRM','Marketing','Finance','Operations'],pt:['Vendas','CRM','Marketing','Finanças','Operações']};
-  const W=[96,88,92,99,84];
+  /* Palabras que rotan en el título */
+  const ROT={es:['crecimiento','marketing','ventas','growth'],en:['growth','marketing','sales','revenue'],pt:['crescimento','marketing','vendas','growth']};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lang='es';
 
-  function renderSources(){
-    const box=document.getElementById('sources');
-    const filled=box.dataset.filled==='1';
-    box.innerHTML=SRC[lang].map((s,i)=>`<div class="src"><span><span class="ok">✓</span> ${s}</span><span class="bar"><i style="width:${filled?W[i]:0}%" data-w="${W[i]}"></i></span><span class="t">${W[i]}%</span></div>`).join('');
+  let rotRun=0;
+  function startRot(){
+    const el=document.getElementById('rot'),words=ROT[lang],run=++rotRun;let w=0;
+    el.textContent=words[0];
+    if(reduce) return;
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    (async function cycle(){
+      while(run===rotRun){
+        await wait(2600);if(run!==rotRun) return;
+        const cur=words[w];for(let i=cur.length;i>=0;i--){if(run!==rotRun) return;el.textContent=cur.slice(0,i);await wait(40)}
+        w=(w+1)%words.length;const nx=words[w];
+        for(let i=1;i<=nx.length;i++){if(run!==rotRun) return;el.textContent=nx.slice(0,i);await wait(70)}
+      }
+    })();
   }
 
   function setLang(l){
@@ -693,7 +711,7 @@
     Object.entries(d._ph).forEach(([id,v])=>{const e=document.getElementById(id);if(e) e.placeholder=v});
     document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
     try{localStorage.setItem('rodlabs-lang',l)}catch(e){}
-    renderSources();
+    startRot();
     showT(ti,false);renderTList();
   }
 
@@ -727,20 +745,13 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting) return;
     e.target.classList.add('in');
-    if(e.target.querySelector('#sources')){
-      const box=document.getElementById('sources');box.dataset.filled='1';
-      box.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
-      countUp(document.getElementById('srcs'),5,1200,0);countUp(document.getElementById('dq'),98.7,1600,1);
-    }
+    e.target.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
+    const rev=e.target.querySelector('#rev');
+    if(rev){const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1800,1);rev.textContent=Math.round(248930*(1-Math.pow(1-p,3))).toLocaleString('es-AR');if(p<1)requestAnimationFrame(f)})(t0)}
     io.unobserve(e.target);
   }),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   document.querySelectorAll('.pillars,.services,.dna-tags').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i*.1)+'s')));
-
-  function countUp(el,to,dur,dec){
-    const t0=performance.now();
-    (function f(t){const p=Math.min((t-t0)/dur,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)})(t0);
-  }
 
   let s=2;const ago=document.getElementById('ago');
   setInterval(()=>{s=s>=9?1:s+1;ago.textContent=s},1000);
