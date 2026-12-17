@@ -146,7 +146,9 @@
   .bars small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
   .bar{display:grid;grid-template-columns:70px 1fr 44px;align-items:center;gap:.7rem;font-size:.78rem}
   .bar div{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-  .bar div i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar div i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;transition:width 2.8s cubic-bezier(.25,.8,.25,1)}
+  .bar:nth-of-type(2) div i{transition-delay:.35s}
+  .bar:nth-of-type(3) div i{transition-delay:.7s}
   .term-foot{color:var(--muted);font-size:.75rem;display:flex;justify-content:space-between}
   .term-foot .cur{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink 1s steps(1) infinite}
 
@@ -744,11 +746,14 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting) return;
     e.target.classList.add('in');
-    e.target.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
+    /* El cuadro arranca después de aparecer y carga despacio */
     const rev=e.target.querySelector('#rev');
-    if(rev){const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1800,1);rev.textContent=Math.round(248930*(1-Math.pow(1-p,3))).toLocaleString('es-AR');if(p<1)requestAnimationFrame(f)})(t0)}
+    if(rev) setTimeout(()=>{
+      e.target.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
+      const t0=performance.now();(function f(t){const p=Math.min((t-t0)/3500,1);rev.textContent=Math.round(248930*(1-Math.pow(1-p,2.2))).toLocaleString('es-AR');if(p<1)requestAnimationFrame(f)})(t0);
+    },700);
     io.unobserve(e.target);
-  }),{threshold:.15});
+  }),{threshold:.3});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   document.querySelectorAll('.pillars,.services,.dna-tags').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i*.1)+'s')));
 
