@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rodlabs — AI Builders · Data & Automatización</title>
-<meta name="claude:search" content="Sitio web de Rodlabs, AI builders de datos y automatización. Landing page en español, inglés y portugués con hero verde animado con red de datos, enfoque, servicios de data science, analytics, data engineering e AI, modelos de trabajo, testimonios de clientes y formulario de contacto. Estilo agencia tech oscuro con acentos lima." />
-<meta name="description" content="Rodlabs convierte tus datos en tu mayor ventaja: data science, data analytics, data engineering e inteligencia artificial para decisiones, productos y crecimiento medible." />
+<title>Rodlabs — Datos y AI para laboratorios</title>
+<meta name="claude:search" content="Sitio web de Rodlabs, datos y AI para laboratorios. Landing page en español, inglés y portugués enfocada en la rentabilidad de laboratorios: costo por determinación, lo que pagan obras sociales y prepagas, margen por práctica y rendimiento de reactivos por marca. Incluye más de 400 determinaciones agrupadas en 10 áreas, con ejemplos por área, servicios, preguntas frecuentes y formulario de contacto. Estilo tech oscuro con acentos lima." />
+<meta name="description" content="Rodlabs mide cuánto gana tu laboratorio: lo que te cuesta cada determinación, lo que te paga cada obra social y prepaga, y el margen por práctica, financiador y sede." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -183,6 +183,27 @@
   .chip{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line-2);border-radius:999px;padding:.3rem .7rem;color:#C9CFC3}
   .light .chip{border-color:var(--line-dark);color:var(--ink)}
 
+  .pillars.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .light .tmain,.light .tlist button{color:var(--text)}
+  .light .tlist button.on{background:var(--ink-3)}
+  .contact-main .eyebrow::before{color:rgba(255,255,255,.6)}
+
+  /* Catálogo de determinaciones */
+  .det-total{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-top:40px;font-family:var(--mono)}
+  .det-total b{font-size:clamp(3rem,7vw,5.5rem);font-weight:500;color:var(--accent);line-height:1;letter-spacing:-.03em}
+  .det-total span{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
+  .areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+  .area{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;transition:border-color .3s,transform .3s}
+  .area:hover{border-color:rgba(200,255,46,.45);transform:translateY(-3px)}
+  .area-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+  .area-h h3{font-size:.95rem;letter-spacing:.02em}
+  .area-h em{font-style:normal;font-family:var(--mono);color:var(--accent);font-size:.8rem;white-space:nowrap}
+  .area .chips{margin-top:0}
+  .area .chip{font-size:.7rem;padding:.28rem .65rem;background:var(--ink)}
+  .area .more{border-style:dashed;color:var(--accent)}
+  .area:last-child{grid-column:1/-1}
+  .cat-note{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:1.4rem;letter-spacing:.04em}
+
   /* Modelos */
   .toggle{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:5px;margin-top:1.5rem;background:var(--ink)}
   .toggle button{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;background:none;border:0;color:var(--muted);padding:.7rem 1.2rem;border-radius:999px;cursor:pointer;transition:.2s}
@@ -279,16 +300,18 @@
     .menu.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:76px;left:4vw;right:4vw;border-radius:18px;padding:.6rem;background:var(--ink-2)}
     .dd-panel{grid-template-columns:1fr 1fr;max-height:calc(100vh - 96px);overflow:auto}
     .split,.about-top,.contact,.mode-card,.tslider{grid-template-columns:1fr}
+    .areas{grid-template-columns:1fr 1fr}
+    .area:last-child{grid-column:auto}
     .hero-main{min-height:auto;padding-bottom:96px}
     .hmap{position:relative;right:auto;top:auto;transform:none;width:min(100%,420px);margin:0 auto -1rem;aspect-ratio:1/1.05}
     .hmap .lbl{font-size:4.6px}
-    .pillars,.services{grid-template-columns:1fr}
+    .pillars,.services,.pillars.four{grid-template-columns:1fr}
     .dna-tags{grid-template-columns:1fr 1fr}
     .fgrid{grid-template-columns:1fr 1fr}
     section{padding:84px 0}
   }
   @media (max-width:560px){
-    .steps,.row2,.dna-tags,.kpis{grid-template-columns:1fr}
+    .steps,.row2,.dna-tags,.kpis,.areas{grid-template-columns:1fr}
     .dd-panel{grid-template-columns:1fr}
     .logo{font-size:1rem}
     .bar{grid-template-columns:110px 1fr 46px;font-size:.72rem}
@@ -302,15 +325,15 @@
 <!-- NAV -->
 <header id="top">
   <div class="wrap nav">
-    <a href="#" class="logo" aria-label="Rodlabs"><span class="logo-mark"><i></i><i></i><i></i><b></b></span><span class="logo-txt"><span>Rodlabs<span class="cursor">_</span></span><small>AI Builders</small></span></a>
+    <a href="#" class="logo" aria-label="Rodlabs"><span class="logo-mark"><i></i><i></i><i></i><b></b></span><span class="logo-txt"><span>Rodlabs<span class="cursor">_</span></span><small data-i18n="logo_sub">Lab Data</small></span></a>
     <nav class="menu" id="menu">
       <div class="dd">
         <button type="button" aria-expanded="false"><span data-i18n="nav_sol">Soluciones</span> <small>▼</small></button>
       </div>
       <a href="#enfoque" data-i18n="nav_enf">Enfoque</a>
+      <a href="#determinaciones" data-i18n="nav_det">Determinaciones</a>
       <a href="#modelos" data-i18n="nav_how">Cómo trabajamos</a>
-      <a href="#nosotros" data-i18n="nav_us">Nosotros</a>
-      <a href="#testimonios" data-i18n="nav_cli">Clientes</a>
+      <a href="#preguntas" data-i18n="nav_faq">Preguntas</a>
     </nav>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Idioma">
@@ -321,10 +344,10 @@
     </div>
   </div>
   <div class="dd-panel" id="ddp">
-    <a href="#servicios"><span class="i">◈</span><b>Data Science</b><span data-i18n="dd_ds">Modelos predictivos y machine learning aplicados a tu negocio.</span></a>
-    <a href="#servicios"><span class="i">◎</span><b>Data Analytics</b><span data-i18n="dd_da">Dashboards y métricas que convierten datos en decisiones.</span></a>
-    <a href="#servicios"><span class="i">⬡</span><b>Data Engineering</b><span data-i18n="dd_de">Infraestructura de datos sólida, lista para escalar.</span></a>
-    <a href="#servicios"><span class="i">✦</span><b data-i18n="dd_ai_t">Inteligencia Artificial</b><span data-i18n="dd_ai">Sistemas que comprenden, razonan y aprenden de tus datos.</span></a>
+    <a href="#servicios"><span class="i">◈</span><b data-i18n="s1_t">Rentabilidad por práctica</b><span data-i18n="dd_1">Margen de cada determinación por financiador y sede.</span></a>
+    <a href="#servicios"><span class="i">⬡</span><b data-i18n="s2_t">Facturación y financiadores</b><span data-i18n="dd_2">Cuánto paga cada obra social y prepaga, y cuánto tarda.</span></a>
+    <a href="#servicios"><span class="i">◎</span><b data-i18n="s3_t">Rendimiento por marca</b><span data-i18n="dd_3">Cuántas determinaciones rinde de verdad cada kit, y a qué costo.</span></a>
+    <a href="#servicios"><span class="i">✦</span><b data-i18n="s4_t">Producción y compras</b><span data-i18n="dd_4">Volumen, tiempos y compras proyectadas a 24 meses.</span></a>
   </div>
 </header>
 
@@ -335,11 +358,11 @@
       <canvas id="net" aria-hidden="true"></canvas>
       <a href="#enfoque" class="scroll-cue"><i></i>SCROLL</a>
       <div>
-        <h1 style="margin-top:0"><span class="ln"><span data-i18n="hero_h1a">Hacemos que</span></span><span class="ln"><span data-i18n="hero_h1b">tu empresa</span></span><span class="ln rotln"><span id="rotfit"><span class="rot" id="rot">crezca</span>.</span></span></h1>
+        <h1 style="margin-top:0"><span class="ln"><span data-i18n="hero_h1a">Hacemos que</span></span><span class="ln"><span data-i18n="hero_h1b">tu laboratorio</span></span><span class="ln rotln"><span id="rotfit"><span class="rot" id="rot">gane más</span>.</span></span></h1>
       </div>
       <div class="hero-bottom">
         <div>
-          <p data-i18n="hero_p">Con datos y AI. Unificamos tu información, la convertimos en métricas claras y construimos la AI que te ayuda a decidir.</p>
+          <p data-i18n="hero_p">Datos y AI para laboratorios de análisis clínicos y química. Cruzamos lo que te cuesta cada determinación con lo que te paga cada obra social y prepaga, para que sepas cuánto gana tu laboratorio en cada práctica.</p>
           <div class="hero-ctas">
             <a href="#contacto" class="btn btn-primary magnetic"><span data-i18n="cta_meet">Agendá una reunión</span> <span class="arr">→</span></a>
             <a href="#servicios" class="btn btn-ghost" data-i18n="cta_serv">Ver servicios</a>
@@ -356,29 +379,29 @@
   <div class="wrap split">
     <div class="reveal">
       <span class="eyebrow" data-i18n="enf_eb">Enfoque</span>
-      <h2 data-i18n="enf_h2">Toda tu información, en un solo lugar.</h2>
-      <p class="lead" data-i18n="enf_p">Unificamos los datos que hoy viven dispersos entre áreas, planillas y herramientas, y los convertimos en métricas claras, consistentes y actualizadas para todo el equipo.</p>
+      <h2 data-i18n="enf_h2">Cuánto gana tu laboratorio, determinación por determinación.</h2>
+      <p class="lead" data-i18n="enf_p">Cruzamos el autoanalizador, el LIS, el stock de reactivos, las compras y la facturación. Así ves, para cada práctica y cada financiador, cuánto te pagan, cuánto te cuesta y cuánto te queda.</p>
       <ul class="checks">
-        <li data-i18n="enf_c1">Una sola fuente de verdad para todas las áreas</li>
-        <li data-i18n="enf_c2">Métricas en tiempo real, no reportes atrasados</li>
-        <li data-i18n="enf_c3">Infraestructura pensada para crecer sin rehacerla</li>
+        <li data-i18n="enf_c1">Costo real por determinación, con controles, calibradores, repeticiones y rendimiento de cada marca</li>
+        <li data-i18n="enf_c2">Lo que paga cada obra social y prepaga por práctica, con débitos y días de cobro</li>
+        <li data-i18n="enf_c3">Margen por determinación, financiador y sede: qué deja plata y qué da pérdida</li>
       </ul>
-      <a href="#servicios" class="btn btn-ghost"><span data-i18n="cta_serv">Ver servicios</span> <span class="arr">→</span></a>
+      <a href="#determinaciones" class="btn btn-ghost"><span data-i18n="cta_det">Ver determinaciones</span> <span class="arr">→</span></a>
     </div>
     <div class="term reveal">
-      <div class="term-bar"><i></i><i></i><i></i>&nbsp; finance_dashboard — <span data-i18n="mon_live">consulta en vivo</span><span class="live">LIVE</span></div>
+      <div class="term-bar"><i></i><i></i><i></i>&nbsp; lab_dashboard — <span data-i18n="mon_live">consulta en vivo</span><span class="live">LIVE</span></div>
       <div class="term-body">
-        <div class="q">&gt; <b>SELECT</b> ingresos, ebitda, deuda_neta, roic <b>FROM</b> rodlabs.finanzas <b>WHERE</b> periodo = 'Q3'</div>
+        <div class="q">&gt; <b>SELECT</b> financiador, pago_det, costo_det, margen <b>FROM</b> rodlabs.rentabilidad <b>WHERE</b> determinacion = 'HEMOGRAMA'</div>
         <div class="kpis">
-          <div class="kpi"><small data-i18n="mon_k1">Ingresos netos</small><b>$<span id="rev">0</span></b><span class="up" data-i18n="mon_rev">▲ +8.3% vs. trimestre anterior</span></div>
-          <div class="kpi"><small data-i18n="mon_k2">Margen EBITDA</small><b><span id="ebitda">0.0</span>%</b><span class="up" data-i18n="mon_ebitda">▲ +2.1 pp interanual</span></div>
+          <div class="kpi"><small data-i18n="mon_k1">Pago promedio por determinación</small><b>US$ <span id="rev">0.00</span></b><span class="up" data-i18n="mon_rev">▲ margen de 38% por práctica</span></div>
+          <div class="kpi"><small data-i18n="mon_k2">Costo por determinación</small><b>US$ <span id="ebitda">0.00</span></b><span class="up" data-i18n="mon_ebitda">▼ −9% cambiando de marca</span></div>
         </div>
         <div class="bars">
-          <small data-i18n="mon_roas">KPIs financieros</small>
-          <div class="bar"><span data-i18n="mon_b1">Deuda neta / EBITDA</span><div><i data-w="35"></i></div><span>1.4x</span></div>
-          <div class="bar"><span>ROIC</span><div><i data-w="61"></i></div><span>18.2%</span></div>
-          <div class="bar"><span data-i18n="mon_b2">Conversión de caja</span><div><i data-w="86"></i></div><span>86%</span></div>
-          <div class="bar"><span>Current ratio</span><div><i data-w="72"></i></div><span>1.8x</span></div>
+          <small data-i18n="mon_roas">Margen por financiador · Hemograma</small>
+          <div class="bar"><span data-i18n="mon_b1">Prepaga A</span><div><i data-w="52"></i></div><span>52%</span></div>
+          <div class="bar"><span data-i18n="mon_b2">Obra social B</span><div><i data-w="41"></i></div><span>41%</span></div>
+          <div class="bar"><span data-i18n="mon_b3">Obra social C</span><div><i data-w="27"></i></div><span>27%</span></div>
+          <div class="bar"><span data-i18n="mon_b4">Obra social D</span><div><i data-w="12"></i></div><span>12%</span></div>
         </div>
         <div class="term-foot"><span><span data-i18n="mon_upd">actualizado hace</span> <span id="ago">2</span>s <span class="cur"></span></span><span data-i18n="mon_demo">vista de ejemplo</span></div>
       </div>
@@ -390,24 +413,24 @@
 <section class="dark-grid">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow" data-i18n="pil_eb">Cómo pensamos</span>
-      <h2 data-i18n="pil_h2">Expandimos el potencial de tu negocio.</h2>
+      <span class="eyebrow" data-i18n="pil_eb">Qué medimos</span>
+      <h2 data-i18n="pil_h2">Tres números que definen cuánto ganás.</h2>
     </div>
     <div class="pillars">
       <div class="pillar reveal glow">
-        <div class="ico">◆</div>
-        <h3 data-i18n="pil1_t">Convertimos datos en decisiones</h3>
-        <p data-i18n="pil1_p">Construimos bases de datos confiables y mostramos los insights sobre los que tu equipo puede actuar.</p>
+        <div class="ico">$</div>
+        <h3 data-i18n="pil1_t">Lo que te cuesta</h3>
+        <p data-i18n="pil1_p">No el precio del kit: lo que cuesta cada resultado informado, con controles, calibraciones, repeticiones, vencimientos y el rendimiento real de cada marca.</p>
       </div>
       <div class="pillar reveal glow">
-        <div class="ico">◎</div>
-        <h3 data-i18n="pil2_t">Diseñamos experiencias</h3>
-        <p data-i18n="pil2_p">Entendemos el comportamiento del usuario, reducimos fricción y diseñamos productos que impulsan retención y crecimiento.</p>
+        <div class="ico">%</div>
+        <h3 data-i18n="pil2_t">Lo que te pagan</h3>
+        <p data-i18n="pil2_p">El arancel real de cada obra social y prepaga por práctica, después de débitos y rechazos, y cuántos días tardan en pagar.</p>
       </div>
       <div class="pillar reveal glow">
-        <div class="ico">✦</div>
-        <h3 data-i18n="pil3_t">Capa de AI transversal</h3>
-        <p data-i18n="pil3_p">Integramos AI en todo el producto para pasar del reporte reactivo a la decisión predictiva y automatizada.</p>
+        <div class="ico">↗</div>
+        <h3 data-i18n="pil3_t">Lo que te queda</h3>
+        <p data-i18n="pil3_p">El margen por determinación, financiador y sede. Qué prácticas sostienen al laboratorio y cuáles hacés a pérdida sin saberlo.</p>
       </div>
     </div>
   </div>
@@ -418,53 +441,69 @@
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow" data-i18n="srv_eb">Lo que hacemos</span>
-      <h2 data-i18n="srv_h2">Cuatro disciplinas, un mismo objetivo: tus datos trabajando para vos.</h2>
-      <p class="lead" data-i18n="srv_p">Cubrimos todo el ciclo de vida del dato, desde la infraestructura que lo captura hasta la inteligencia que lo convierte en ventaja.</p>
+      <h2 data-i18n="srv_h2">Del autoanalizador a la rentabilidad.</h2>
+      <p class="lead" data-i18n="srv_p">Trabajamos con los datos que tu laboratorio ya genera: equipos, LIS, stock, compras y facturación. Los unificamos y los convertimos en tableros y modelos que usa todo el equipo.</p>
     </div>
     <div class="services">
       <article class="service reveal glow">
         <div>
-          <span class="num">01 / DATA SCIENCE</span>
-          <h3>Data Science</h3>
-          <p data-i18n="srv1_p">Transformamos tus datos en conocimiento accionable mediante análisis estadístico, modelado predictivo y aprendizaje automático aplicado a tu realidad de negocio.</p>
+          <span class="num" data-i18n="s1_n">01 / RENTABILIDAD</span>
+          <h3 data-i18n="s1_t">Rentabilidad por práctica</h3>
+          <p data-i18n="s1_p">Margen de cada determinación por financiador y sede. Encontramos las prácticas que dan pérdida y simulamos qué pasa si cambiás aranceles, marcas o volumen.</p>
         </div>
-        <div class="chips"><span class="chip">Forecasting</span><span class="chip">Churn</span><span class="chip">LTV</span><span class="chip" data-i18n="chip_seg">Segmentación</span></div>
+        <div class="chips"><span class="chip" data-i18n="ch_prod">Margen por práctica</span><span class="chip" data-i18n="ch_rep">Margen por financiador</span><span class="chip" data-i18n="ch_reac">Prácticas a pérdida</span><span class="chip" data-i18n="ch_cal">Simulaciones</span></div>
       </article>
       <article class="service reveal glow">
         <div>
-          <span class="num">02 / DATA ANALYTICS</span>
-          <h3>Data Analytics</h3>
-          <p data-i18n="srv2_p">Con visualización de datos y métodos estadísticos extraemos información valiosa de datos en bruto, habilitando decisiones informadas y mejores resultados.</p>
+          <span class="num" data-i18n="s2_n">02 / FACTURACIÓN Y FINANCIADORES</span>
+          <h3 data-i18n="s2_t">Facturación y financiadores</h3>
+          <p data-i18n="s2_p">Cuánto paga cada obra social y prepaga, cuánto te debitan y cuánto tardan. Comparamos aranceles contra el nomenclador y te damos argumentos para negociar.</p>
         </div>
-        <div class="chips"><span class="chip">Dashboards</span><span class="chip">KPIs</span><span class="chip">Reporting</span><span class="chip">Product Analytics</span></div>
+        <div class="chips"><span class="chip" data-i18n="ch_cc">Aranceles</span><span class="chip" data-i18n="ch_kit">Débitos</span><span class="chip" data-i18n="ch_cost">Días de cobro</span><span class="chip" data-i18n="ch_met">Nomenclador</span></div>
       </article>
       <article class="service reveal glow">
         <div>
-          <span class="num">03 / DATA ENGINEERING</span>
-          <h3>Data Engineering</h3>
-          <p data-i18n="srv3_p">Construimos bases sólidas y eficientes para la recolección, transformación y almacenamiento de datos, listas para escalar.</p>
+          <span class="num" data-i18n="s3_n">03 / RENDIMIENTO POR MARCA</span>
+          <h3 data-i18n="s3_t">Rendimiento por marca</h3>
+          <p data-i18n="s3_p">Comparamos marcas y métodos para cada analito: determinaciones reales por kit, costo efectivo por resultado y diferencias entre equipos.</p>
         </div>
-        <div class="chips"><span class="chip">Pipelines</span><span class="chip">Data Warehouse</span><span class="chip" data-i18n="chip_mig">Migraciones</span><span class="chip">Data Quality</span></div>
+        <div class="chips"><span class="chip" data-i18n="ch_q">Det. por kit</span><span class="chip" data-i18n="ch_lpu">Costo efectivo</span><span class="chip" data-i18n="ch_fx">Métodos</span><span class="chip" data-i18n="ch_ai">Benchmark</span></div>
       </article>
       <article class="service reveal glow">
         <div>
-          <span class="num" data-i18n="srv4_n">04 / INTELIGENCIA ARTIFICIAL</span>
-          <h3 data-i18n="dd_ai_t">Inteligencia Artificial</h3>
-          <p data-i18n="srv4_p">Aprovechamos algoritmos de AI y machine learning avanzado para crear sistemas capaces de comprender, razonar y aprender de tus datos.</p>
+          <span class="num" data-i18n="s4_n">04 / PRODUCCIÓN Y COMPRAS</span>
+          <h3 data-i18n="s4_t">Producción y compras</h3>
+          <p data-i18n="s4_p">Volumen por sección, equipo y sede, tiempos de respuesta y repeticiones. Proyectamos la demanda a 24 meses para comprar lo justo.</p>
         </div>
-        <div class="chips"><span class="chip">LLMs</span><span class="chip" data-i18n="chip_ag">Agentes</span><span class="chip">RAG</span><span class="chip" data-i18n="chip_auto">Automatización</span></div>
+        <div class="chips"><span class="chip" data-i18n="ch_e1">Producción</span><span class="chip" data-i18n="ch_e2">Repeticiones</span><span class="chip" data-i18n="ch_e3">Stock</span><span class="chip" data-i18n="ch_e4">AI / forecasting</span></div>
       </article>
     </div>
   </div>
 </section>
 
+<!-- DETERMINACIONES -->
+<section id="determinaciones" class="dark-grid">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="det_eb">Determinaciones</span>
+      <h2 data-i18n="det_h2">Hablamos el idioma de tu mesa de trabajo.</h2>
+      <p class="lead" data-i18n="det_p">Organizamos los datos con los mismos nombres que usás en el laboratorio, de la glucosa a la secuenciación genética.</p>
+    </div>
+    <div class="reveal">
+      <div class="det-total"><b id="det-sum">+400</b><span data-i18n="det_tot">determinaciones en 10 áreas del laboratorio</span></div>
+      <div class="areas" id="areas"></div>
+      <p class="cat-note" data-i18n="det_note">Algunos ejemplos por área. Trabajamos con el listado completo de tu laboratorio, sea cual sea.</p>
+    </div>
+  </div>
+</section>
+
 <!-- CÓMO TRABAJAMOS -->
-<section id="modelos" class="dark-grid">
+<section id="modelos" class="light">
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow" data-i18n="nav_how">Cómo trabajamos</span>
-      <h2 data-i18n="mod_h2">Nos adaptamos a tu momento.</h2>
-      <p class="lead" data-i18n="mod_p">Podemos sumarnos a tu equipo de forma continua o resolver un proyecto puntual de punta a punta.</p>
+      <h2 data-i18n="mod_h2">Nos adaptamos a tu laboratorio.</h2>
+      <p class="lead" data-i18n="mod_p">Podemos sumarnos a tu equipo de forma continua o resolver un proyecto puntual, como un análisis de rentabilidad o una negociación con un financiador.</p>
       <div class="toggle" role="tablist">
         <button class="on" data-mode="team" data-i18n="mod_t1">Equipo dedicado</button>
         <button data-mode="project" data-i18n="mod_t2">Proyecto puntual</button>
@@ -474,29 +513,29 @@
       <div class="mode-card">
         <div>
           <h3 data-i18n="mod1_h">Una extensión de tu equipo.</h3>
-          <p class="lead" data-i18n="mod1_p">Trabajamos a la par tuyo de forma continua, con objetivos claros y entregas frecuentes, uniendo datos, producto y crecimiento.</p>
+          <p class="lead" data-i18n="mod1_p">Trabajamos a la par de la dirección técnica, administración y compras, con tableros que se actualizan solos y revisiones mensuales.</p>
           <a href="#contacto" class="btn btn-ghost" style="margin-top:2rem"><span data-i18n="cta_talk">Hablemos</span> <span class="arr">→</span></a>
         </div>
         <div class="steps">
-          <div class="step"><h4 data-i18n="m1s1_t">Objetivos</h4><p data-i18n="m1s1_p">Definimos juntos las métricas de negocio a mover.</p></div>
-          <div class="step"><h4 data-i18n="m1s2_t">Entregas</h4><p data-i18n="m1s2_p">Avances concretos cada pocas semanas.</p></div>
-          <div class="step"><h4 data-i18n="m1s3_t">Medición</h4><p data-i18n="m1s3_p">Seguimos el impacto real de cada cambio.</p></div>
-          <div class="step"><h4 data-i18n="m1s4_t">Mejora continua</h4><p data-i18n="m1s4_p">Ajustamos prioridades según los resultados.</p></div>
+          <div class="step"><h4 data-i18n="m1s1_t">Conexión</h4><p data-i18n="m1s1_p">Integramos equipos, LIS, stock, compras y facturación.</p></div>
+          <div class="step"><h4 data-i18n="m1s2_t">Tableros</h4><p data-i18n="m1s2_p">Margen, costos y cobros siempre al día.</p></div>
+          <div class="step"><h4 data-i18n="m1s3_t">Alertas</h4><p data-i18n="m1s3_p">Avisos de prácticas a pérdida, débitos altos y lotes que rinden menos.</p></div>
+          <div class="step"><h4 data-i18n="m1s4_t">Revisión mensual</h4><p data-i18n="m1s4_p">Qué aranceles, marcas y prácticas conviene ajustar.</p></div>
         </div>
       </div>
     </div>
     <div class="mode" id="mode-project">
       <div class="mode-card">
         <div>
-          <h3 data-i18n="mod2_h">Un desafío concreto, resuelto.</h3>
-          <p class="lead" data-i18n="mod2_p">Ideal cuando ya sabés qué necesitás: entendemos tu negocio, construimos la solución y dejamos a tu equipo autónomo.</p>
+          <h3 data-i18n="mod2_h">Una pregunta concreta, respondida.</h3>
+          <p class="lead" data-i18n="mod2_p">Ideal para revisar la rentabilidad, preparar una negociación con una obra social o cambiar de proveedor: entramos, resolvemos y te dejamos el modelo funcionando.</p>
           <a href="#contacto" class="btn btn-ghost" style="margin-top:2rem"><span data-i18n="cta_talk">Hablemos</span> <span class="arr">→</span></a>
         </div>
         <div class="steps">
-          <div class="step"><h4 data-i18n="m2s1_t">Diagnóstico</h4><p data-i18n="m2s1_p">Entendemos cómo operás y dónde están tus datos.</p></div>
-          <div class="step"><h4 data-i18n="m2s2_t">Construcción</h4><p data-i18n="m2s2_p">Armamos la infraestructura, modelos o dashboards.</p></div>
-          <div class="step"><h4 data-i18n="m2s3_t">Puesta en marcha</h4><p data-i18n="m2s3_p">Lo dejamos funcionando con tus datos reales.</p></div>
-          <div class="step"><h4 data-i18n="m2s4_t">Traspaso</h4><p data-i18n="m2s4_p">Documentación y capacitación para tu equipo.</p></div>
+          <div class="step"><h4 data-i18n="m2s1_t">Relevamiento</h4><p data-i18n="m2s1_p">Prácticas, financiadores, equipos, marcas y dónde están los datos.</p></div>
+          <div class="step"><h4 data-i18n="m2s2_t">Análisis</h4><p data-i18n="m2s2_p">Costo, pago y margen real por determinación.</p></div>
+          <div class="step"><h4 data-i18n="m2s3_t">Propuesta</h4><p data-i18n="m2s3_p">Escenarios de aranceles, marcas y volumen, con el impacto en tu margen.</p></div>
+          <div class="step"><h4 data-i18n="m2s4_t">Traspaso</h4><p data-i18n="m2s4_p">Planilla o tablero documentado para tu equipo.</p></div>
         </div>
       </div>
     </div>
@@ -504,35 +543,35 @@
 </section>
 
 <!-- NOSOTROS -->
-<section id="nosotros" class="light">
+<section id="nosotros" class="dark-grid">
   <div class="wrap">
     <div class="about-top">
       <div class="reveal">
         <span class="eyebrow" data-i18n="dna_eb">Nuestro ADN</span>
-        <p class="quote-big" data-i18n="dna_h">Los datos solos no cambian los resultados.</p>
+        <p class="quote-big" data-i18n="dna_h">Facturar mucho no es lo mismo que ganar.</p>
       </div>
       <div class="reveal">
-        <p class="lead" data-i18n="dna_p">Un modelo de churn no retiene a un cliente y un dashboard no genera ingresos por sí solo. Trabajamos como una extensión de tu equipo, uniendo datos, producto y crecimiento para convertir insights en resultados reales.</p>
+        <p class="lead" data-i18n="dna_p">Un laboratorio puede crecer en volumen y perder plata: alcanza con que un financiador grande pague poco o que una marca rinda menos de lo que promete. Unimos bioquímica, datos y administración para que sepas cuánto ganás en cada práctica.</p>
       </div>
     </div>
-    <div class="dna-tags">
-      <div class="dna-tag reveal glow"><span class="ico">↗</span><b data-i18n="dna1_t">De reactivo a proactivo</b><small data-i18n="dna1_p">Anticipamos en lugar de solo reportar.</small></div>
-      <div class="dna-tag reveal glow"><span class="ico">◇</span><b data-i18n="dna2_t">Interdisciplinario por diseño</b><small data-i18n="dna2_p">Ingeniería, análisis, AI y producto en un mismo equipo.</small></div>
-      <div class="dna-tag reveal glow"><span class="ico">◎</span><b data-i18n="dna3_t">Guiado por el negocio</b><small data-i18n="dna3_p">Cada proyecto empieza por un resultado a mover.</small></div>
-      <div class="dna-tag reveal glow"><span class="ico">✦</span><b data-i18n="dna4_t">Partnership hands-on</b><small data-i18n="dna4_p">Nos involucramos en el detalle de cómo operás.</small></div>
+    <div class="pillars four">
+      <div class="pillar reveal glow"><div class="ico">⚗</div><h3 data-i18n="dna1_t">Hechos para laboratorios</h3><p data-i18n="dna1_p">Conocemos determinaciones, métodos y equipos.</p></div>
+      <div class="pillar reveal glow"><div class="ico">◇</div><h3 data-i18n="dna2_t">Neutrales con las marcas</h3><p data-i18n="dna2_p">No vendemos reactivos ni trabajamos para financiadores: medimos.</p></div>
+      <div class="pillar reveal glow"><div class="ico">◎</div><h3 data-i18n="dna3_t">Público y privado</h3><p data-i18n="dna3_p">Hospitales, redes y laboratorios independientes.</p></div>
+      <div class="pillar reveal glow"><div class="ico">✦</div><h3 data-i18n="dna4_t">AI aplicada</h3><p data-i18n="dna4_p">Proyecciones de demanda y detección de desvíos.</p></div>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIOS (fuente: hidatai.com) -->
-<section id="testimonios" class="dark-grid">
+<!-- PREGUNTAS QUE RESPONDEMOS -->
+<section id="preguntas" class="light">
   <div class="wrap">
     <div class="thead reveal">
       <div>
-        <span class="eyebrow" data-i18n="tst_eb">Lo que dicen</span>
-        <h2 data-i18n="tst_h2">Resultados, no teoría.</h2>
+        <span class="eyebrow" data-i18n="tst_eb">Preguntas que respondemos</span>
+        <h2 data-i18n="tst_h2">Lo que tu laboratorio quiere saber.</h2>
       </div>
-      <div class="tnav"><button id="t-prev" aria-label="←">←</button><button id="t-next" aria-label="→">→</button></div>
+      <div class="tnav"><button id="t-prev" aria-label="←" style="color:var(--ink);border-color:var(--line-dark)">←</button><button id="t-next" aria-label="→" style="color:var(--ink);border-color:var(--line-dark)">→</button></div>
     </div>
     <div class="tslider reveal">
       <div class="tmain">
@@ -545,17 +584,17 @@
   </div>
 </section>
 
-<!-- CONTACTO (datos de hidatai.com) -->
-<section id="contacto" style="padding-top:0">
+<!-- CONTACTO -->
+<section id="contacto" class="light" style="padding-top:0">
   <div class="wrap">
     <div class="frame contact reveal" style="border-color:var(--line-2)">
       <div class="contact-main">
         <div>
           <span class="eyebrow" style="color:#fff" data-i18n="ct_eb">Empecemos</span>
-          <h2 style="margin-top:1rem" data-i18n="ct_h2">¿Listo para que tu empresa sea data-driven?</h2>
-          <p data-i18n="ct_p">Contanos tu desafío y diseñamos juntos la solución. Sin vueltas, con foco en el impacto real para tu negocio.</p>
+          <h2 style="margin-top:1rem;color:#fff" data-i18n="ct_h2">¿Cuánto gana, de verdad, tu laboratorio?</h2>
+          <p data-i18n="ct_p">Contanos cómo trabaja tu laboratorio y con qué financiadores, y te mostramos qué podemos medir con los datos que ya tenés.</p>
         </div>
-        <div class="contact-links">
+        <div class="contact-links" style="color:#fff">
           <a href="mailto:info@hidatai.com"><span>✉</span>info@hidatai.com</a>
           <a href="tel:+5491136337877"><span>☎</span>+54 9 11 3633-7877</a>
         </div>
@@ -563,15 +602,15 @@
       <form id="form">
         <div class="row2">
           <label><span data-i18n="f_name">Nombre</span><input required id="f-nombre" name="nombre" /></label>
-          <label><span data-i18n="f_comp">Empresa</span><input id="f-empresa" name="empresa" /></label>
+          <label><span data-i18n="f_comp">Laboratorio</span><input id="f-empresa" name="empresa" /></label>
         </div>
         <label>Email<input required type="email" id="f-email" name="email" /></label>
         <label><span data-i18n="f_need">¿Qué necesitás?</span>
           <select name="tema" id="tema">
-            <option value="Data Science">Data Science</option>
-            <option value="Data Analytics">Data Analytics</option>
-            <option value="Data Engineering">Data Engineering</option>
-            <option value="AI" data-i18n="dd_ai_t">Inteligencia Artificial</option>
+            <option value="Rentabilidad por práctica" data-i18n="s1_t">Rentabilidad por práctica</option>
+            <option value="Facturación y financiadores" data-i18n="s2_t">Facturación y financiadores</option>
+            <option value="Rendimiento por marca" data-i18n="s3_t">Rendimiento por marca</option>
+            <option value="Producción y compras" data-i18n="s4_t">Producción y compras</option>
             <option value="Otro" data-i18n="f_other">Otro / No estoy seguro</option>
           </select>
         </label>
@@ -588,11 +627,11 @@
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a href="#" class="logo"><span class="logo-mark"><i></i><i></i><i></i><b></b></span><span class="logo-txt"><span>Rodlabs<span class="cursor">_</span></span><small>AI Builders</small></span></a>
-        <p style="color:var(--muted);margin-top:1rem;max-width:32ch" data-i18n="ft_p">Tu socio en soluciones de datos para elevar tu negocio.</p>
+        <a href="#" class="logo"><span class="logo-mark"><i></i><i></i><i></i><b></b></span><span class="logo-txt"><span>Rodlabs<span class="cursor">_</span></span><small data-i18n="logo_sub">Lab Data</small></span></a>
+        <p style="color:var(--muted);margin-top:1rem;max-width:32ch" data-i18n="ft_p">Datos y AI para que tu laboratorio sepa cuánto gana en cada determinación.</p>
       </div>
-      <div><h4 data-i18n="nav_sol">Soluciones</h4><ul><li><a href="#servicios">Data Science</a></li><li><a href="#servicios">Data Analytics</a></li><li><a href="#servicios">Data Engineering</a></li><li><a href="#servicios" data-i18n="dd_ai_t">Inteligencia Artificial</a></li></ul></div>
-      <div><h4 data-i18n="ft_nav">Navegación</h4><ul><li><a href="#enfoque" data-i18n="nav_enf">Enfoque</a></li><li><a href="#modelos" data-i18n="nav_how">Cómo trabajamos</a></li><li><a href="#nosotros" data-i18n="nav_us">Nosotros</a></li><li><a href="#testimonios" data-i18n="nav_cli">Clientes</a></li></ul></div>
+      <div><h4 data-i18n="nav_sol">Soluciones</h4><ul><li><a href="#servicios" data-i18n="s1_t">Rentabilidad por práctica</a></li><li><a href="#servicios" data-i18n="s2_t">Facturación y financiadores</a></li><li><a href="#servicios" data-i18n="s3_t">Rendimiento por marca</a></li><li><a href="#servicios" data-i18n="s4_t">Producción y compras</a></li></ul></div>
+      <div><h4 data-i18n="ft_nav">Navegación</h4><ul><li><a href="#enfoque" data-i18n="nav_enf">Enfoque</a></li><li><a href="#determinaciones" data-i18n="nav_det">Determinaciones</a></li><li><a href="#modelos" data-i18n="nav_how">Cómo trabajamos</a></li><li><a href="#preguntas" data-i18n="nav_faq">Preguntas</a></li></ul></div>
       <div><h4 data-i18n="ft_ct">Contacto</h4><ul><li><a href="mailto:info@hidatai.com">info@hidatai.com</a></li><li><a href="tel:+5491136337877">+54 9 11 3633-7877</a></li></ul></div>
     </div>
     <div class="wordmark">Rodlabs_</div>
@@ -605,101 +644,131 @@
   /* ===== Traducciones (el español se toma del HTML) ===== */
   const D={
     en:{
-      nav_sol:'Solutions',nav_enf:'Approach',nav_how:'How we work',nav_us:'About us',nav_cli:'Clients',
-      dd_ds:'Predictive models and machine learning applied to your business.',dd_da:'Dashboards and metrics that turn data into decisions.',dd_de:'Solid data infrastructure, ready to scale.',dd_ai_t:'Artificial Intelligence',dd_ai:'Systems that understand, reason and learn from your data.',
-      cta_meet:'Schedule a meeting',cta_serv:'View services',cta_talk:"Let's talk",
-      hero_h1a:'We make',hero_h1b:'your company',
-      hero_p:'With data and AI. We unify your information, turn it into clear metrics and build the AI that helps you decide.',
-      enf_eb:'Approach',enf_h2:'All your information, in one place.',enf_p:'We unify the data that today lives scattered across teams, spreadsheets and tools, and turn it into clear, consistent and up-to-date metrics for the whole team.',
-      enf_c1:'A single source of truth for every team',enf_c2:'Real-time metrics, not late reports',enf_c3:'Infrastructure built to grow without rebuilding it',
-      mon_live:'live query',mon_k1:'Net revenue',mon_k2:'EBITDA margin',mon_rev:'▲ +8.3% vs. previous quarter',mon_ebitda:'▲ +2.1 pp year over year',mon_roas:'Financial KPIs',mon_b1:'Net debt / EBITDA',mon_b2:'Cash conversion',mon_upd:'updated',mon_demo:'sample view',
-      pil_eb:'How we think',pil_h2:'We expand your business potential.',
-      pil1_t:'We turn data into decisions',pil1_p:'We build reliable data foundations and surface the insights your team can actually act on.',
-      pil2_t:'We design experiences',pil2_p:'We understand user behavior, reduce friction, and design products that drive retention and growth.',
-      pil3_t:'Transversal AI layer',pil3_p:'We embed AI across the product to move from reactive reporting to predictive, automated decisions.',
-      srv_eb:'What we do',srv_h2:'Four disciplines, one goal: your data working for you.',srv_p:'We cover the entire data lifecycle, from the infrastructure that captures it to the intelligence that turns it into an advantage.',
-      srv1_p:'We turn your data into actionable knowledge through statistical analysis, predictive modeling and machine learning applied to your business reality.',
-      srv2_p:'Using data visualization and statistical methods, we extract valuable insights from raw data, enabling informed decisions and better outcomes.',
-      srv3_p:'We build solid, efficient foundations for collecting, transforming and storing data, ready to scale.',
-      srv4_n:'04 / ARTIFICIAL INTELLIGENCE',srv4_p:'We leverage AI algorithms and advanced machine learning to build systems that can understand, reason and learn from your data.',
-      chip_seg:'Segmentation',chip_mig:'Migrations',chip_ag:'Agents',chip_auto:'Automation',
-      mod_h2:'We adapt to where you are.',mod_p:'We can join your team on an ongoing basis or deliver a specific project end to end.',mod_t1:'Dedicated team',mod_t2:'Specific project',
-      mod1_h:'An extension of your team.',mod1_p:'We work alongside you on an ongoing basis, with clear goals and frequent deliveries, uniting data, product and growth.',
-      m1s1_t:'Goals',m1s1_p:'We define together the business metrics to move.',m1s2_t:'Deliveries',m1s2_p:'Concrete progress every few weeks.',m1s3_t:'Measurement',m1s3_p:'We track the real impact of every change.',m1s4_t:'Continuous improvement',m1s4_p:'We adjust priorities based on results.',
-      mod2_h:'A concrete challenge, solved.',mod2_p:'Ideal when you already know what you need: we understand your business, build the solution and leave your team autonomous.',
-      m2s1_t:'Assessment',m2s1_p:'We learn how you operate and where your data lives.',m2s2_t:'Build',m2s2_p:'We set up the infrastructure, models or dashboards.',m2s3_t:'Go live',m2s3_p:'We leave it running on your real data.',m2s4_t:'Handover',m2s4_p:'Documentation and training for your team.',
-      dna_eb:'Our DNA',dna_h:"Data alone doesn't change outcomes.",dna_p:"A churn model won't retain a customer, and a dashboard won't drive revenue on its own. We work as an extension of your team, uniting data, product and growth to turn insights into real results.",
-      dna1_t:'From reactive to proactive',dna1_p:'We anticipate instead of just reporting.',dna2_t:'Interdisciplinary by design',dna2_p:'Engineering, analytics, AI and product in one team.',dna3_t:'Business-led',dna3_p:'Every project starts with an outcome to move.',dna4_t:'Hands-on partnership',dna4_p:'We get into the details of how you operate.',
-      tst_eb:'What they say',tst_h2:'Results, not theory.',
-      ct_eb:"Let's start",ct_h2:'Ready to make your company data-driven?',ct_p:"Tell us your challenge and we'll design the solution together. No fuss, focused on real impact for your business.",
-      f_name:'Name',f_comp:'Company',f_need:'What do you need?',f_other:'Other / Not sure',f_msg:'Message',f_send:'Send message',f_ok:'✓ We opened your email with the message ready to send.',
-      ft_p:'Your partner in data solutions to take your business further.',ft_nav:'Navigation',ft_ct:'Contact',ft_rights:'All rights reserved',
-      _title:'Rodlabs — AI Builders · Data & Automation',_ph:{'f-nombre':'Your name','f-empresa':'Your company','f-email':'you@company.com','f-mensaje':'Briefly tell us your challenge'}
+      logo_sub:'Lab Data',nav_sol:'Solutions',nav_enf:'Approach',nav_det:'Tests',nav_how:'How we work',nav_faq:'Questions',
+      dd_1:'Margin of every test by payer and site.',dd_2:'What each insurer pays, and how long it takes.',dd_3:'How many tests each kit really yields, and at what cost.',dd_4:'Volume, turnaround and purchases forecast 24 months out.',
+      cta_meet:'Schedule a meeting',cta_serv:'View services',cta_talk:"Let's talk",cta_det:'View tests',
+      hero_h1a:'We make',hero_h1b:'your lab',
+      hero_p:'Data and AI for clinical and chemistry labs. We match what each test costs you with what each insurer pays you, so you know how much your lab makes on every test.',
+      enf_eb:'Approach',enf_h2:'How much your lab makes, test by test.',enf_p:'We connect the analyzer, the LIS, reagent stock, purchasing and billing. So for every test and every payer you see what they pay you, what it costs you and what you keep.',
+      enf_c1:'Real cost per test, with controls, calibrators, reruns and each brand’s yield',enf_c2:'What each insurer pays per test, with claim denials and days to collect',enf_c3:'Margin by test, payer and site: what makes money and what loses it',
+      mon_live:'live query',mon_k1:'Average payment per test',mon_k2:'Cost per test',mon_rev:'▲ 38% margin per test',mon_ebitda:'▼ −9% by switching brand',mon_roas:'Margin by payer · CBC',mon_b1:'Insurer A',mon_b2:'Payer B',mon_b3:'Payer C',mon_b4:'Payer D',mon_upd:'updated',mon_demo:'sample view',
+      pil_eb:'What we measure',pil_h2:'Three numbers that decide what you make.',
+      pil1_t:'What it costs you',pil1_p:'Not the kit price: what each reported result costs, with controls, calibrations, reruns, expiries and each brand’s real yield.',
+      pil2_t:'What you get paid',pil2_p:'Each insurer’s real fee per test, after denials and rejections, and how many days they take to pay.',
+      pil3_t:'What you keep',pil3_p:'Margin by test, payer and site. Which tests keep the lab running and which ones you run at a loss without knowing.',
+      srv_eb:'What we do',srv_h2:'From the analyzer to profitability.',srv_p:'We work with the data your lab already produces: instruments, LIS, stock, purchasing and billing. We unify it and turn it into dashboards and models the whole team uses.',
+      s1_n:'01 / PROFITABILITY',s1_t:'Profitability per test',s1_p:'Margin of every test by payer and site. We find the tests that lose money and simulate what happens if you change fees, brands or volume.',
+      s2_n:'02 / BILLING & PAYERS',s2_t:'Billing & payers',s2_p:'How much each insurer pays, how much they deny and how long they take. We compare fees against the fee schedule and give you arguments to negotiate.',
+      s3_n:'03 / YIELD BY BRAND',s3_t:'Yield by brand',s3_p:'We compare brands and methods for every analyte: real tests per kit, effective cost per result and differences between instruments.',
+      s4_n:'04 / OUTPUT & PURCHASING',s4_t:'Output & purchasing',s4_p:'Volume by section, instrument and site, turnaround times and reruns. We forecast demand 24 months out so you buy just what you need.',
+      ch_prod:'Margin per test',ch_rep:'Margin per payer',ch_reac:'Loss-making tests',ch_cal:'Simulations',ch_cc:'Fees',ch_kit:'Denials',ch_cost:'Days to collect',ch_met:'Fee schedule',ch_q:'Tests per kit',ch_lpu:'Effective cost',ch_fx:'Methods',ch_ai:'Benchmark',
+      det_eb:'Tests',det_h2:'We speak your bench’s language.',det_p:'We organize data with the same test names you use in the lab, from glucose to genetic sequencing.',det_tot:'tests across 10 lab areas',det_note:'A few examples per area. We work with your lab’s full test menu, whatever it is.',
+      mod_h2:'We adapt to your lab.',mod_p:'We can join your team on an ongoing basis or solve a specific project, like a profitability review or a negotiation with a payer.',mod_t1:'Dedicated team',mod_t2:'Specific project',
+      mod1_h:'An extension of your team.',mod1_p:'We work alongside technical management, administration and purchasing, with dashboards that update themselves and monthly reviews.',
+      m1s1_t:'Connection',m1s1_p:'We integrate instruments, LIS, stock, purchasing and billing.',m1s2_t:'Dashboards',m1s2_p:'Margin, costs and collections, always up to date.',m1s3_t:'Alerts',m1s3_p:'Warnings on loss-making tests, high denials and lots that yield less.',m1s4_t:'Monthly review',m1s4_p:'Which fees, brands and tests are worth adjusting.',
+      mod2_h:'A concrete question, answered.',mod2_p:'Ideal to review profitability, prepare a negotiation with an insurer or change supplier: we come in, solve it and leave the model running.',
+      m2s1_t:'Survey',m2s1_p:'Tests, payers, instruments, brands and where the data lives.',m2s2_t:'Analysis',m2s2_p:'Real cost, payment and margin per test.',m2s3_t:'Proposal',m2s3_p:'Scenarios for fees, brands and volume, with the impact on your margin.',m2s4_t:'Handover',m2s4_p:'Documented spreadsheet or dashboard for your team.',
+      dna_eb:'Our DNA',dna_h:'Billing a lot is not the same as making money.',dna_p:'A lab can grow in volume and lose money: all it takes is a big payer paying too little or a brand yielding less than it promises. We bring together biochemistry, data and administration so you know what you make on every test.',
+      dna1_t:'Built for labs',dna1_p:'We know tests, methods and instruments.',dna2_t:'Brand-neutral',dna2_p:'We don’t sell reagents or work for payers: we measure.',dna3_t:'Public and private',dna3_p:'Hospitals, networks and independent labs.',dna4_t:'Applied AI',dna4_p:'Demand forecasts and deviation detection.',
+      tst_eb:'Questions we answer',tst_h2:'What your lab wants to know.',
+      ct_eb:"Let's start",ct_h2:'How much does your lab really make?',ct_p:'Tell us how your lab works and which payers you bill, and we will show you what we can measure with the data you already have.',
+      f_name:'Name',f_comp:'Laboratory',f_need:'What do you need?',f_other:'Other / Not sure',f_msg:'Message',f_send:'Send message',f_ok:'✓ We opened your email with the message ready to send.',
+      ft_p:'Data and AI so your lab knows what it makes on every test.',ft_nav:'Navigation',ft_ct:'Contact',ft_rights:'All rights reserved',
+      ch_e1:'Output',
+      ch_e2:'Reruns',
+      ch_e3:'Stock',
+      ch_e4:'AI / forecasting',
+      _title:'Rodlabs — Data & AI for laboratories',_ph:{'f-nombre':'Your name','f-empresa':'Your lab','f-email':'you@lab.com','f-mensaje':'Which tests, instruments or brands do you want to analyze?'}
     },
     pt:{
-      nav_sol:'Soluções',nav_enf:'Abordagem',nav_how:'Como trabalhamos',nav_us:'Sobre nós',nav_cli:'Clientes',
-      dd_ds:'Modelos preditivos e machine learning aplicados ao seu negócio.',dd_da:'Dashboards e métricas que transformam dados em decisões.',dd_de:'Infraestrutura de dados sólida, pronta para escalar.',dd_ai_t:'Inteligência Artificial',dd_ai:'Sistemas que compreendem, raciocinam e aprendem com os seus dados.',
-      cta_meet:'Agende uma reunião',cta_serv:'Ver serviços',cta_talk:'Vamos conversar',
-      hero_h1a:'Fazemos',hero_h1b:'sua empresa',
-      hero_p:'Com dados e AI. Unificamos suas informações, transformamos tudo em métricas claras e construímos a AI que ajuda você a decidir.',
-      enf_eb:'Abordagem',enf_h2:'Todas as suas informações, em um só lugar.',enf_p:'Unificamos os dados que hoje estão espalhados entre áreas, planilhas e ferramentas, e os transformamos em métricas claras, consistentes e atualizadas para toda a equipe.',
-      enf_c1:'Uma única fonte de verdade para todas as áreas',enf_c2:'Métricas em tempo real, não relatórios atrasados',enf_c3:'Infraestrutura pensada para crescer sem precisar refazê-la',
-      mon_live:'consulta ao vivo',mon_k1:'Receita líquida',mon_k2:'Margem EBITDA',mon_rev:'▲ +8,3% vs. trimestre anterior',mon_ebitda:'▲ +2,1 pp interanual',mon_roas:'KPIs financeiros',mon_b1:'Dívida líquida / EBITDA',mon_b2:'Conversão de caixa',mon_upd:'atualizado há',mon_demo:'visualização de exemplo',
-      pil_eb:'Como pensamos',pil_h2:'Expandimos o potencial do seu negócio.',
-      pil1_t:'Transformamos dados em decisões',pil1_p:'Construímos bases de dados confiáveis e mostramos os insights nos quais sua equipe pode agir de verdade.',
-      pil2_t:'Desenhamos experiências',pil2_p:'Entendemos o comportamento do usuário, reduzimos atritos e desenhamos produtos que impulsionam retenção e crescimento.',
-      pil3_t:'Camada de AI transversal',pil3_p:'Integramos AI em todo o produto para passar de relatórios reativos a decisões preditivas e automatizadas.',
-      srv_eb:'O que fazemos',srv_h2:'Quatro disciplinas, um mesmo objetivo: seus dados trabalhando para você.',srv_p:'Cobrimos todo o ciclo de vida do dado, desde a infraestrutura que o captura até a inteligência que o transforma em vantagem.',
-      srv1_p:'Transformamos seus dados em conhecimento acionável por meio de análise estatística, modelagem preditiva e aprendizado de máquina aplicados à realidade do seu negócio.',
-      srv2_p:'Com visualização de dados e métodos estatísticos, extraímos informações valiosas de dados brutos, possibilitando decisões informadas e melhores resultados.',
-      srv3_p:'Construímos bases sólidas e eficientes para coletar, transformar e armazenar dados, prontas para escalar.',
-      srv4_n:'04 / INTELIGÊNCIA ARTIFICIAL',srv4_p:'Aproveitamos algoritmos de AI e aprendizado de máquina avançado para criar sistemas capazes de compreender, raciocinar e aprender com os seus dados.',
-      chip_seg:'Segmentação',chip_mig:'Migrações',chip_ag:'Agentes',chip_auto:'Automação',
-      mod_h2:'Nos adaptamos ao seu momento.',mod_p:'Podemos nos juntar à sua equipe de forma contínua ou resolver um projeto pontual de ponta a ponta.',mod_t1:'Equipe dedicada',mod_t2:'Projeto pontual',
-      mod1_h:'Uma extensão da sua equipe.',mod1_p:'Trabalhamos lado a lado com você de forma contínua, com objetivos claros e entregas frequentes, unindo dados, produto e crescimento.',
-      m1s1_t:'Objetivos',m1s1_p:'Definimos juntos as métricas de negócio a mover.',m1s2_t:'Entregas',m1s2_p:'Avanços concretos a cada poucas semanas.',m1s3_t:'Medição',m1s3_p:'Acompanhamos o impacto real de cada mudança.',m1s4_t:'Melhoria contínua',m1s4_p:'Ajustamos prioridades conforme os resultados.',
-      mod2_h:'Um desafio concreto, resolvido.',mod2_p:'Ideal quando você já sabe o que precisa: entendemos seu negócio, construímos a solução e deixamos sua equipe autônoma.',
-      m2s1_t:'Diagnóstico',m2s1_p:'Entendemos como você opera e onde estão seus dados.',m2s2_t:'Construção',m2s2_p:'Montamos a infraestrutura, modelos ou dashboards.',m2s3_t:'Implantação',m2s3_p:'Deixamos tudo funcionando com seus dados reais.',m2s4_t:'Transferência',m2s4_p:'Documentação e capacitação para sua equipe.',
-      dna_eb:'Nosso DNA',dna_h:'Dados sozinhos não mudam resultados.',dna_p:'Um modelo de churn não retém um cliente, e um dashboard não gera receita sozinho. Trabalhamos como uma extensão da sua equipe, unindo dados, produto e crescimento para transformar insights em resultados reais.',
-      dna1_t:'De reativo a proativo',dna1_p:'Antecipamos em vez de apenas reportar.',dna2_t:'Interdisciplinar por design',dna2_p:'Engenharia, análise, AI e produto em uma só equipe.',dna3_t:'Guiado pelo negócio',dna3_p:'Cada projeto começa por um resultado a mover.',dna4_t:'Parceria prática',dna4_p:'Entramos nos detalhes de como você opera.',
-      tst_eb:'O que dizem',tst_h2:'Resultados, não teoria.',
-      ct_eb:'Vamos começar',ct_h2:'Pronto para tornar sua empresa orientada por dados?',ct_p:'Conte para nós seu desafio e desenhamos a solução juntos. Sem rodeios, com foco no impacto real para o seu negócio.',
-      f_name:'Nome',f_comp:'Empresa',f_need:'Do que você precisa?',f_other:'Outro / Não tenho certeza',f_msg:'Mensagem',f_send:'Enviar mensagem',f_ok:'✓ Abrimos seu e-mail com a mensagem pronta para enviar.',
-      ft_p:'Seu parceiro em soluções de dados para elevar o seu negócio.',ft_nav:'Navegação',ft_ct:'Contato',ft_rights:'Todos os direitos reservados',
-      _title:'Rodlabs — AI Builders · Dados & Automação',_ph:{'f-nombre':'Seu nome','f-empresa':'Sua empresa','f-email':'voce@empresa.com','f-mensaje':'Conte brevemente seu desafio'}
+      logo_sub:'Lab Data',nav_sol:'Soluções',nav_enf:'Abordagem',nav_det:'Determinações',nav_how:'Como trabalhamos',nav_faq:'Perguntas',
+      dd_1:'Margem de cada determinação por convênio e unidade.',dd_2:'Quanto paga cada convênio e operadora, e quanto demora.',dd_3:'Quantas determinações cada kit rende de verdade, e a que custo.',dd_4:'Volume, tempos e compras projetadas a 24 meses.',
+      cta_meet:'Agende uma reunião',cta_serv:'Ver serviços',cta_talk:'Vamos conversar',cta_det:'Ver determinações',
+      hero_h1a:'Fazemos',hero_h1b:'seu laboratório',
+      hero_p:'Dados e AI para laboratórios de análises clínicas e química. Cruzamos quanto custa cada determinação com quanto paga cada convênio e operadora, para você saber quanto seu laboratório ganha em cada exame.',
+      enf_eb:'Abordagem',enf_h2:'Quanto seu laboratório ganha, determinação por determinação.',enf_p:'Cruzamos o autoanalisador, o LIS, o estoque de reagentes, as compras e o faturamento. Assim você vê, para cada exame e cada convênio, quanto pagam, quanto custa e quanto sobra.',
+      enf_c1:'Custo real por determinação, com controles, calibradores, repetições e rendimento de cada marca',enf_c2:'Quanto cada convênio e operadora paga por exame, com glosas e prazo de recebimento',enf_c3:'Margem por determinação, convênio e unidade: o que dá lucro e o que dá prejuízo',
+      mon_live:'consulta ao vivo',mon_k1:'Pagamento médio por determinação',mon_k2:'Custo por determinação',mon_rev:'▲ margem de 38% por exame',mon_ebitda:'▼ −9% trocando de marca',mon_roas:'Margem por convênio · Hemograma',mon_b1:'Operadora A',mon_b2:'Convênio B',mon_b3:'Convênio C',mon_b4:'Convênio D',mon_upd:'atualizado há',mon_demo:'visualização de exemplo',
+      pil_eb:'O que medimos',pil_h2:'Três números que definem quanto você ganha.',
+      pil1_t:'Quanto custa',pil1_p:'Não o preço do kit: quanto custa cada resultado liberado, com controles, calibrações, repetições, vencimentos e o rendimento real de cada marca.',
+      pil2_t:'Quanto pagam',pil2_p:'O valor real de cada convênio e operadora por exame, depois de glosas e recusas, e quantos dias levam para pagar.',
+      pil3_t:'Quanto sobra',pil3_p:'A margem por determinação, convênio e unidade. Quais exames sustentam o laboratório e quais você faz no prejuízo sem saber.',
+      srv_eb:'O que fazemos',srv_h2:'Do autoanalisador à rentabilidade.',srv_p:'Trabalhamos com os dados que seu laboratório já gera: equipamentos, LIS, estoque, compras e faturamento. Unificamos tudo e transformamos em painéis e modelos que toda a equipe usa.',
+      s1_n:'01 / RENTABILIDADE',s1_t:'Rentabilidade por exame',s1_p:'Margem de cada determinação por convênio e unidade. Encontramos os exames que dão prejuízo e simulamos o que acontece se você muda valores, marcas ou volume.',
+      s2_n:'02 / FATURAMENTO E CONVÊNIOS',s2_t:'Faturamento e convênios',s2_p:'Quanto paga cada convênio e operadora, quanto glosam e quanto demoram. Comparamos valores com a tabela de referência e damos argumentos para negociar.',
+      s3_n:'03 / RENDIMENTO POR MARCA',s3_t:'Rendimento por marca',s3_p:'Comparamos marcas e métodos para cada analito: determinações reais por kit, custo efetivo por resultado e diferenças entre equipamentos.',
+      s4_n:'04 / PRODUÇÃO E COMPRAS',s4_t:'Produção e compras',s4_p:'Volume por setor, equipamento e unidade, tempos de resposta e repetições. Projetamos a demanda a 24 meses para comprar o necessário.',
+      ch_prod:'Margem por exame',ch_rep:'Margem por convênio',ch_reac:'Exames no prejuízo',ch_cal:'Simulações',ch_cc:'Valores',ch_kit:'Glosas',ch_cost:'Prazo de recebimento',ch_met:'Tabela de referência',ch_q:'Det. por kit',ch_lpu:'Custo efetivo',ch_fx:'Métodos',ch_ai:'Benchmark',
+      det_eb:'Determinações',det_h2:'Falamos a língua da sua bancada.',det_p:'Organizamos os dados com os mesmos nomes que você usa no laboratório, da glicose ao sequenciamento genético.',det_tot:'determinações em 10 áreas do laboratório',det_note:'Alguns exemplos por área. Trabalhamos com a lista completa do seu laboratório, seja qual for.',
+      mod_h2:'Nos adaptamos ao seu laboratório.',mod_p:'Podemos nos juntar à sua equipe de forma contínua ou resolver um projeto pontual, como uma análise de rentabilidade ou uma negociação com um convênio.',mod_t1:'Equipe dedicada',mod_t2:'Projeto pontual',
+      mod1_h:'Uma extensão da sua equipe.',mod1_p:'Trabalhamos lado a lado com a direção técnica, a administração e as compras, com painéis que se atualizam sozinhos e revisões mensais.',
+      m1s1_t:'Conexão',m1s1_p:'Integramos equipamentos, LIS, estoque, compras e faturamento.',m1s2_t:'Painéis',m1s2_p:'Margem, custos e recebimentos sempre em dia.',m1s3_t:'Alertas',m1s3_p:'Avisos de exames no prejuízo, glosas altas e lotes que rendem menos.',m1s4_t:'Revisão mensal',m1s4_p:'Quais valores, marcas e exames vale ajustar.',
+      mod2_h:'Uma pergunta concreta, respondida.',mod2_p:'Ideal para revisar a rentabilidade, preparar uma negociação com um convênio ou trocar de fornecedor: entramos, resolvemos e deixamos o modelo funcionando.',
+      m2s1_t:'Levantamento',m2s1_p:'Exames, convênios, equipamentos, marcas e onde estão os dados.',m2s2_t:'Análise',m2s2_p:'Custo, pagamento e margem real por determinação.',m2s3_t:'Proposta',m2s3_p:'Cenários de valores, marcas e volume, com o impacto na sua margem.',m2s4_t:'Transferência',m2s4_p:'Planilha ou painel documentado para sua equipe.',
+      dna_eb:'Nosso DNA',dna_h:'Faturar muito não é o mesmo que ganhar.',dna_p:'Um laboratório pode crescer em volume e perder dinheiro: basta um convênio grande pagar pouco ou uma marca render menos do que promete. Unimos bioquímica, dados e administração para você saber quanto ganha em cada exame.',
+      dna1_t:'Feitos para laboratórios',dna1_p:'Conhecemos determinações, métodos e equipamentos.',dna2_t:'Neutros com as marcas',dna2_p:'Não vendemos reagentes nem trabalhamos para convênios: medimos.',dna3_t:'Público e privado',dna3_p:'Hospitais, redes e laboratórios independentes.',dna4_t:'AI aplicada',dna4_p:'Projeções de demanda e detecção de desvios.',
+      tst_eb:'Perguntas que respondemos',tst_h2:'O que seu laboratório quer saber.',
+      ct_eb:'Vamos começar',ct_h2:'Quanto seu laboratório ganha, de verdade?',ct_p:'Conte como seu laboratório trabalha e com quais convênios, e mostramos o que podemos medir com os dados que você já tem.',
+      f_name:'Nome',f_comp:'Laboratório',f_need:'Do que você precisa?',f_other:'Outro / Não tenho certeza',f_msg:'Mensagem',f_send:'Enviar mensagem',f_ok:'✓ Abrimos seu e-mail com a mensagem pronta para enviar.',
+      ft_p:'Dados e AI para seu laboratório saber quanto ganha em cada determinação.',ft_nav:'Navegação',ft_ct:'Contato',ft_rights:'Todos os direitos reservados',
+      ch_e1:'Produção',
+      ch_e2:'Repetições',
+      ch_e3:'Estoque',
+      ch_e4:'AI / forecasting',
+      _title:'Rodlabs — Dados e AI para laboratórios',_ph:{'f-nombre':'Seu nome','f-empresa':'Seu laboratório','f-email':'voce@laboratorio.com','f-mensaje':'Quais exames, equipamentos ou marcas você quer analisar?'}
     }
   };
-  const ES={_ph:{'f-nombre':'Tu nombre','f-empresa':'Tu empresa','f-email':'vos@empresa.com','f-mensaje':'Contanos brevemente tu desafío'},_title:document.title};
+  const ES={_ph:{'f-nombre':'Tu nombre','f-empresa':'Tu laboratorio','f-email':'vos@laboratorio.com','f-mensaje':'¿Qué determinaciones, equipos o marcas querés analizar?'},_title:document.title};
   document.querySelectorAll('[data-i18n]').forEach(el=>{ES[el.dataset.i18n]??=el.innerHTML});
   D.es=ES;
 
-  /* Testimonios de hidatai.com (sin nombres de empresa) */
+  /* Preguntas que respondemos (se muestran en el slider) */
   const T={
     es:[
-      {n:'Yari',r:'CEO',q:'Ordenaron nuestros datos de punta a punta. Antes cada área manejaba su propia versión de la verdad, y hoy todo el equipo toma decisiones con la misma información, actualizada y confiable.'},
-      {n:'Walter',r:'CEO',q:'Nos armaron dashboards que por fin hablan el mismo idioma que el negocio. Dejamos de perder horas cruzando planillas a mano y ahora tenemos una sola fuente de verdad para seguir la operación día a día.'},
-      {n:'Gonzalo',r:'CEO',q:'Se metieron en el detalle de cómo operamos y construyeron una infraestructura de datos sólida, pensada para acompañar nuestro crecimiento en los próximos años sin necesidad de rehacerla.'},
-      {n:'Ricardo',r:'CEO',q:'Pasamos de reportes que llegaban tarde y ya obsoletos a métricas en tiempo real que realmente usamos para operar. El equipo de Rodlabs se tomó el trabajo de entender nuestro negocio antes de tocar una sola línea de código, y eso se nota en el resultado.'},
-      {n:'Ramiro',r:'CMO',q:'Nos ayudaron a ordenar y unificar información que antes estaba dispersa entre distintas áreas. Hoy tenemos métricas claras y consistentes que usamos todo el equipo para tomar mejores decisiones.'}
+      {n:'Margen',r:'Dirección',q:'¿Cuánto gana el laboratorio en cada determinación, y cuáles estoy haciendo a pérdida sin saberlo?'},
+      {n:'Financiadores',r:'Administración',q:'¿Qué obra social o prepaga me paga menos que lo que me cuesta el hemograma, la TSH o la hemoglobina glicosilada?'},
+      {n:'Cobranza',r:'Facturación',q:'¿Cuánto me debita cada financiador, por qué motivos y cuántos días tarda en pagarme?'},
+      {n:'Costo',r:'Química clínica',q:'Si sumo controles, calibradores, repeticiones y el rendimiento real de cada marca, ¿cuánto me cuesta cada resultado que informo?'},
+      {n:'Escenarios',r:'Negociación',q:'Si el financiador más grande sube el arancel un 10% o cambio de marca de reactivo, ¿cuánto cambia mi margen?'}
     ],
     en:[
-      {n:'Yari',r:'CEO',q:'They got our data in order end-to-end. Before, every area kept its own version of the truth — today the whole team makes decisions with the same, up-to-date, reliable information.'},
-      {n:'Walter',r:'CEO',q:'They built us dashboards that finally speak the same language as the business. We stopped losing hours cross-referencing spreadsheets by hand, and now we have a single source of truth to track the operation day to day.'},
-      {n:'Gonzalo',r:'CEO',q:'They dug into the details of how we operate and built a solid data infrastructure designed to support our growth for years to come without needing to rebuild it.'},
-      {n:'Ricardo',r:'CEO',q:"We went from reports that arrived late and already outdated to real-time metrics we actually use to run the business. Rodlabs' team took the time to understand our business before writing a single line of code, and it shows in the result."},
-      {n:'Ramiro',r:'CMO',q:'They helped us organize and unify information that used to be scattered across different areas. Today we have clear, consistent metrics that the whole team uses to make better decisions.'}
+      {n:'Margin',r:'Management',q:'How much does the lab make on each test, and which ones am I running at a loss without knowing?'},
+      {n:'Payers',r:'Administration',q:'Which insurer pays me less than what a CBC, a TSH or an HbA1c costs me?'},
+      {n:'Collections',r:'Billing',q:'How much does each payer deny, for what reasons, and how many days do they take to pay me?'},
+      {n:'Cost',r:'Clinical chemistry',q:'Adding controls, calibrators, reruns and each brand’s real yield, what does each result I report cost me?'},
+      {n:'Scenarios',r:'Negotiation',q:'If my largest payer raises its fee by 10% or I switch reagent brand, how much does my margin change?'}
     ],
     pt:[
-      {n:'Yari',r:'CEO',q:'Organizaram nossos dados de ponta a ponta. Antes, cada área tinha a sua própria versão da verdade; hoje toda a equipe toma decisões com as mesmas informações, atualizadas e confiáveis.'},
-      {n:'Walter',r:'CEO',q:'Criaram dashboards que finalmente falam a mesma língua do negócio. Deixamos de perder horas cruzando planilhas à mão e agora temos uma única fonte de verdade para acompanhar a operação no dia a dia.'},
-      {n:'Gonzalo',r:'CEO',q:'Entraram nos detalhes de como operamos e construíram uma infraestrutura de dados sólida, pensada para acompanhar nosso crescimento nos próximos anos sem precisar refazê-la.'},
-      {n:'Ricardo',r:'CEO',q:'Passamos de relatórios que chegavam atrasados e já desatualizados a métricas em tempo real que realmente usamos para gerir o negócio. A equipe da Rodlabs se dedicou a entender nosso negócio antes de escrever uma única linha de código, e isso se nota no resultado.'},
-      {n:'Ramiro',r:'CMO',q:'Nos ajudaram a organizar e unificar informações que antes estavam espalhadas entre diferentes áreas. Hoje temos métricas claras e consistentes que toda a equipe usa para tomar decisões melhores.'}
+      {n:'Margem',r:'Direção',q:'Quanto o laboratório ganha em cada determinação, e quais estou fazendo no prejuízo sem saber?'},
+      {n:'Convênios',r:'Administração',q:'Qual convênio ou operadora me paga menos do que me custa o hemograma, o TSH ou a hemoglobina glicada?'},
+      {n:'Recebimento',r:'Faturamento',q:'Quanto cada convênio glosa, por quais motivos e quantos dias demora para me pagar?'},
+      {n:'Custo',r:'Química clínica',q:'Somando controles, calibradores, repetições e o rendimento real de cada marca, quanto me custa cada resultado que libero?'},
+      {n:'Cenários',r:'Negociação',q:'Se o maior convênio sobe o valor em 10% ou eu troco de marca de reagente, quanto muda minha margem?'}
     ]
   };
 
+  /* Determinaciones por área: total por área + algunos ejemplos */
+  const AREAS=[
+    {t:{es:'Química clínica',en:'Clinical chemistry',pt:'Química clínica'},n:72,d:['Glucosa','Urea','Creatinina','Ionograma','Colesterol HDL','GOT / GPT','Hemoglobina glicosilada','PCR']},
+    {t:{es:'Endocrinología',en:'Endocrinology',pt:'Endocrinologia'},n:54,d:['TSH','T4 libre','Insulina','Cortisol','PTH','Prolactina','Vitamina D','Estradiol']},
+    {t:{es:'Hematología y hemostasia',en:'Hematology & hemostasis',pt:'Hematologia e hemostasia'},n:46,d:['Hemograma','Eritrosedimentación','Reticulocitos','TP / KPTT','Fibrinógeno','Dímero D','Factor VIII']},
+    {t:{es:'Serología e infectología',en:'Serology & infectious disease',pt:'Sorologia e infectologia'},n:64,d:['HBsAg','Anti-HCV','HIV Ag/Ac','Chagas','VDRL','Toxoplasmosis IgG / IgM','Citomegalovirus IgM']},
+    {t:{es:'Inmunología y autoinmunidad',en:'Immunology & autoimmunity',pt:'Imunologia e autoimunidade'},n:58,d:['FAN','Anti-DNA','ANCA','Anti-CCP','Anti-transglutaminasa IgA','C3 / C4','IgE total']},
+    {t:{es:'Marcadores',en:'Markers',pt:'Marcadores'},n:32,d:['Troponina','NT-proBNP','Procalcitonina','PSA','CEA','CA 125','CA 19-9']},
+    {t:{es:'Drogas y toxicología',en:'Drugs & toxicology',pt:'Drogas e toxicologia'},n:38,d:['Vancomicina','Tacrolimus','Litio','Ácido valproico','Digoxina','Cannabinoides','Cocaína']},
+    {t:{es:'Orina y líquidos',en:'Urine & body fluids',pt:'Urina e líquidos'},n:30,d:['Orina completa','Proteinuria 24 h','Microalbuminuria','Clearance de creatinina','LCR físico-químico','Líquido pleural']},
+    {t:{es:'Microbiología',en:'Microbiology',pt:'Microbiologia'},n:36,d:['Urocultivo','Hemocultivo','Coprocultivo','Antibiograma','Exudado faríngeo','Baciloscopía']},
+    {t:{es:'Biología molecular',en:'Molecular biology',pt:'Biologia molecular'},n:28,d:['PCR SARS-CoV-2','Carga viral HIV','Carga viral HCV','HPV genotipificación','Panel respiratorio','BCR-ABL']}
+  ];
+  const MORE={es:n=>`+${n} más`,en:n=>`+${n} more`,pt:n=>`+${n} mais`},CNT={es:'det.',en:'tests',pt:'det.'};
+  function renderCat(){
+    const tot=AREAS.reduce((a,x)=>a+x.n,0);
+    document.getElementById('det-sum').textContent='+'+Math.floor(tot/50)*50;
+    document.getElementById('areas').innerHTML=AREAS.map(a=>`<div class="area glow"><div class="area-h"><h3>${a.t[lang]}</h3><em>${a.n} ${CNT[lang]}</em></div><div class="chips">${a.d.map(x=>`<span class="chip">${x}</span>`).join('')}<span class="chip more">${MORE[lang](a.n-a.d.length)}</span></div></div>`).join('');
+  }
+
   /* Palabras que rotan en el título */
-  const ROT={es:['crezca','reduzca costos','decida mejor','venda más','retenga clientes'],en:['grow','cut costs','decide better','sell more','keep customers'],pt:['crescer','reduzir custos','decidir melhor','vender mais','reter clientes']};
+  const ROT={es:['gane más','cobre mejor','gaste menos','negocie mejor','rinda más'],en:['earn more','get paid better','spend less','negotiate better','yield more'],pt:['ganhe mais','receba melhor','gaste menos','negocie melhor','renda mais']};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lang='es';
 
@@ -740,7 +809,7 @@
     document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
     try{localStorage.setItem('rodlabs-lang',l)}catch(e){}
     startRot();
-    showT(ti,false);renderTList();
+    showT(ti,false);renderTList();renderCat();
   }
 
   /* Header */
@@ -778,12 +847,12 @@
     const rev=e.target.querySelector('#rev');
     if(rev) setTimeout(()=>{
       e.target.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
-      const t0=performance.now();(function f(t){const p=Math.min((t-t0)/3500,1);const k=1-Math.pow(1-p,2.2);rev.textContent=Math.round(4820350*k).toLocaleString(lang==='en'?'en-US':'es-AR');document.getElementById('ebitda').textContent=(21.4*k).toFixed(1);if(p<1)requestAnimationFrame(f)})(t0);
+      const t0=performance.now();(function f(t){const p=Math.min((t-t0)/3500,1);const k=1-Math.pow(1-p,2.2);rev.textContent=(1.41*k).toFixed(2);document.getElementById('ebitda').textContent=(0.87*k).toFixed(2);if(p<1)requestAnimationFrame(f)})(t0);
     },700);
     io.unobserve(e.target);
   }),{threshold:.3});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  document.querySelectorAll('.pillars,.services,.dna-tags').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i*.1)+'s')));
+  document.querySelectorAll('.pillars,.services').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--d',(i*.1)+'s')));
 
   let s=2;const ago=document.getElementById('ago');
   setInterval(()=>{s=s>=9?1:s+1;ago.textContent=s},1000);
