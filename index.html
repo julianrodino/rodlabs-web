@@ -59,7 +59,9 @@
   .logo{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
   .logo-mark{width:28px;height:28px;position:relative;flex:none}
   .logo-mark i{position:absolute;left:0;right:0;height:8px;border-radius:3px;background:var(--accent)}
-  .logo-mark i:nth-child(1){top:0}
+  .logo-mark i:nth-child(1){top:0;right:auto;width:72%}
+  .logo-mark b{position:absolute;right:0;top:0;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:dotpulse 2s ease-in-out infinite}
+  @keyframes dotpulse{50%{transform:scale(.6);opacity:.6}}
   .logo-mark i:nth-child(2){top:10px;opacity:.72}
   .logo-mark i:nth-child(3){top:20px;opacity:.42}
   .logo .cursor{color:var(--accent);animation:blink 1s steps(1) infinite}
@@ -300,7 +302,7 @@
 <!-- NAV -->
 <header id="top">
   <div class="wrap nav">
-    <a href="#" class="logo" aria-label="Rodlabs"><span class="logo-mark"><i></i><i></i><i></i></span><span class="logo-txt"><span>Rodlabs<span class="cursor">_</span></span><small>AI Builders</small></span></a>
+    <a href="#" class="logo" aria-label="Rodlabs"><span class="logo-mark"><i></i><i></i><i></i><b></b></span><span class="logo-txt"><span>Rodlabs<span class="cursor">_</span></span><small>AI Builders</small></span></a>
     <nav class="menu" id="menu">
       <div class="dd">
         <button type="button" aria-expanded="false"><span data-i18n="nav_sol">Soluciones</span> <small>▼</small></button>
@@ -586,7 +588,7 @@
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a href="#" class="logo"><span class="logo-mark"><i></i><i></i><i></i></span><span class="logo-txt"><span>Rodlabs<span class="cursor">_</span></span><small>AI Builders</small></span></a>
+        <a href="#" class="logo"><span class="logo-mark"><i></i><i></i><i></i><b></b></span><span class="logo-txt"><span>Rodlabs<span class="cursor">_</span></span><small>AI Builders</small></span></a>
         <p style="color:var(--muted);margin-top:1rem;max-width:32ch" data-i18n="ft_p">Tu socio en soluciones de datos para elevar tu negocio.</p>
       </div>
       <div><h4 data-i18n="nav_sol">Soluciones</h4><ul><li><a href="#servicios">Data Science</a></li><li><a href="#servicios">Data Analytics</a></li><li><a href="#servicios">Data Engineering</a></li><li><a href="#servicios" data-i18n="dd_ai_t">Inteligencia Artificial</a></li></ul></div>
